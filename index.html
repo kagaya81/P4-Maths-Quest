@@ -139,7 +139,7 @@ input.right{border-color:var(--good)!important;background:var(--goodBg)!importan
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.1;margin:0 .12em}
 .fr i{font-style:normal;padding:0 .18em}.fr i:first-child{border-bottom:2px solid currentColor}
 .bignum .fr{font-size:.6em}
-.qfig{display:flex;justify-content:center;margin:10px 0;overflow-x:auto}.qfig svg{max-width:100%;height:auto}.qfig.col{flex-direction:column;align-items:center;gap:8px}
+.qfig{display:flex;justify-content:safe center;margin:10px 0;overflow-x:auto}.qfig svg{max-width:100%;height:auto}.qfig.col{flex-direction:column;align-items:center;gap:8px}
 .brow{display:flex;align-items:center;gap:10px;font:600 20px Fredoka,sans-serif}.brow svg{max-width:70vw;height:auto}
 .opt.pic{min-height:auto;padding:12px 8px 8px}.opt.pic svg{max-width:100%;height:auto;display:block;margin:0 auto}
 .opt.txt{font:700 17px/1.3 Nunito,sans-serif;padding:14px 12px 12px;min-height:60px}.opts.txt{grid-template-columns:minmax(0,1fr)}
@@ -161,12 +161,21 @@ input.right{border-color:var(--good)!important;background:var(--goodBg)!importan
 .nf{fill:light-dark(#fff3e0,#3a2d1a);stroke:var(--ink);stroke-width:2}.nlab{font:700 20px Fredoka,sans-serif;fill:var(--ink);text-anchor:middle}.nlab.sm{font-size:13px}
 .sd{fill:light-dark(#eef7ff,#1b2d4a);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.sdh{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5}
 .ag{fill:var(--ma);stroke:var(--card);stroke-width:1.5}.agb{fill:none;stroke:var(--acc);stroke-width:4}
-.dtbl{border-collapse:collapse;font-size:16px;min-width:300px}.dtbl th,.dtbl td{border:2px solid var(--line);padding:8px 12px;text-align:left}.dtbl th{background:var(--bg)}.dtbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.dtbl{border-collapse:collapse;font-size:16px;min-width:300px}.dtbl th,.dtbl td{border:2px solid var(--line);padding:8px 12px;text-align:left}.dtbl th{background:var(--bg)}.dtbl td.n{text-align:right;font-variant-numeric:tabular-nums}.dtbl.txt td.n{text-align:left}.dtbl.txt{font-size:14px;min-width:0}.dtbl.txt th,.dtbl.txt td{padding:6px 8px;vertical-align:top}
 .ttl{text-align:center;font-weight:800;margin:0 0 6px}.qfig:has(.ttl){flex-direction:column;align-items:center}
 .ttl2{font:700 16px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}.lgg{stroke:var(--line);stroke-width:1}.lgy{font:600 12px Nunito,sans-serif;fill:var(--mute);text-anchor:end}
 .lgx{font:700 13px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}.lgl{fill:none;stroke:var(--acc);stroke-width:3}.lgp{fill:var(--acc);stroke:var(--card);stroke-width:2}
 .pie{stroke:var(--card);stroke-width:2}.pleg{font:700 15px Nunito,sans-serif;fill:var(--ink)}
 .pk{fill:var(--ink)}
+
+.tiles.wide{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}.tiles.wide .tile{font:700 17px/1.2 Nunito,sans-serif;padding:8px}
+.soil2{fill:light-dark(#d9c2a0,#4a3a28)}.root{fill:none;stroke:#8a5a36;stroke-width:4;stroke-linecap:round}.stem{stroke:#2a7d39;stroke-width:7;stroke-linecap:round}.leaf{fill:#46ad4b;stroke:#2a7d39;stroke-width:2}.flw{fill:#f4a261;stroke:#b05a1a;stroke-width:2}
+.root.hl,.stem.hl{stroke:var(--acc);stroke-width:8}.leaf.hl{fill:var(--acc)}
+.plab line{stroke:var(--ink);stroke-width:1.5}.plab text{font:700 20px Fredoka,sans-serif;fill:var(--ink)}
+.bodyo{fill:light-dark(#fde7d4,#3a2c22);stroke:var(--mute);stroke-width:2}.org{stroke:#c0565b;fill:none;stroke-linecap:round;stroke-linejoin:round}.org.fillo{fill:#e88a8f;stroke-width:3}.org.hl{stroke:var(--acc)}.org.fillo.hl{fill:var(--acc)}
+.th{fill:var(--card);stroke:var(--ink);stroke-width:2}.thb{fill:#e8445a;stroke:var(--ink);stroke-width:2}.thl{fill:#e8445a}.tht{stroke:var(--ink);stroke-width:1.5}.thn{font:700 14px Nunito,sans-serif;fill:var(--ink)}
+.scr{fill:var(--line)}.shd{fill:var(--ink)}.ray{stroke:#ffb02e;stroke-width:2;stroke-dasharray:6 5}.trc{fill:#ffd23f;stroke:var(--ink);stroke-width:2}.toy{fill:#2f7fe0}
+.hlab{font:700 18px Fredoka,sans-serif;fill:#14263a;text-anchor:middle}.harr{stroke:#e8445a;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -178,9 +187,9 @@ input.right{border-color:var(--good)!important;background:var(--goodBg)!importan
 <main>
 <section id="home">
   <h1 class="hello">Hi there! Where shall we explore?</h1>
-  <p class="lead">Practice games for Singapore Primary 4 maths. Each world is a topic. Learn how it works, then take on the challenges to win points, stars and new ranks. All your points add up together.</p>
+  <p class="lead">Practice games for Singapore Primary 4 maths and science. Each world is a topic. Learn how it works, then take on the challenges to win points, stars and new ranks. All your points add up together.</p>
   <div class="worlds" id="worlds"></div>
-  <p class="small center" style="margin-top:18px">Topics follow the MOE 2021 Primary Mathematics syllabus for Primary 4.</p>
+  <p class="small center" style="margin-top:18px">Maths topics follow the MOE 2021 Primary Mathematics syllabus for Primary 4. Science Lab follows the MOE 2023 Primary Science syllabus for Primary 4.</p>
   <div class="foot"><button class="link" id="reset">Reset points</button></div>
 </section>
 <section id="world" hidden>
@@ -1370,7 +1379,7 @@ function shapeInit(){const a=$('#aslide');a.value=ANG;a.addEventListener('input'
 const shapePic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><rect y="104" width="300" height="26" class="s-hill"/><path d="M30,104 A70,70 0 0 1 170,104 Z" fill="#fff8" stroke="#14263a" stroke-width="2"/><line x1="100" y1="104" x2="160" y2="104" stroke="#ff7a1a" stroke-width="4"/><line x1="100" y1="104" x2="135" y2="50" stroke="#ff7a1a" stroke-width="4"/><rect x="190" y="50" width="44" height="44" fill="#c5ddff" stroke="#14263a" stroke-width="2"/><polygon points="250,94 290,94 270,56" fill="#bfeccb" stroke="#14263a" stroke-width="2"/></svg>`;
 /* ================= GRAPH TOWN ================= */
 const KIDS=['Ali','Bala','Chen','Devi','Mei','Raju','Siti','Tom'];
-function tableHTML(head,rows,miss){return`<table class="dtbl"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr>${r.map((c,j)=>`<td${j?' class="n"':''}>${miss&&miss[0]===i&&miss[1]===j?'<b class="cq">?</b>':c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function tableHTML(head,rows,miss,txt){return`<table class="dtbl${txt?' txt':''}"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr>${r.map((c,j)=>`<td${j?' class="n"':''}>${miss&&miss[0]===i&&miss[1]===j?'<b class="cq">?</b>':c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
 function gTable(){
   const names=shuffle([...KIDS]).slice(0,4),M=pick([['March','April'],['May','June'],['Week 1','Week 2']]),th=pick(['books read','stickers collected','laps swum']);
   const data=names.map(()=>[rnd(8,60),rnd(8,60)]),tot=data.map(r=>r[0]+r[1]),v=rnd(0,3),head=['Name',`${M[0]}`,`${M[1]}`,'Total'],rows=names.map((n,i)=>[n,data[i][0],data[i][1],tot[i]]);
@@ -1475,6 +1484,205 @@ function drawPie(){const N=PIEN,{cats,parts,D}=PIEL;$('#piebox').innerHTML=pieSV
 function dataInit(){LGD=null;drawLG();const p=$('#pies');p.value=PIEN/8;p.addEventListener('input',()=>{PIEN=+p.value*8;drawPie()});drawPie()}
 const dataPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><rect y="110" width="300" height="20" class="s-hill"/><rect x="24" y="22" width="150" height="84" rx="6" fill="#fff" stroke="#14263a" stroke-width="2"/><polyline points="38,90 66,70 94,78 122,46 150,54 164,34" fill="none" stroke="#ff7a1a" stroke-width="4"/>${[[38,90],[66,70],[94,78],[122,46],[150,54]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#ff7a1a"/>`).join('')}<circle cx="236" cy="64" r="40" fill="#2f7fe0"/><path d="M236,64 L236,24 A40,40 0 0 1 276,64 Z" fill="#ff7a1a"/><path d="M236,64 L276,64 A40,40 0 0 1 236,104 Z" fill="#46ad4b"/></svg>`;
 
+/* ================= SCIENCE LAB (P4 SCIENCE) ================= */
+const SB={
+plants:[
+ ["Which part of a plant takes in water and mineral salts from the soil?","Roots",["Stem","Leaves","Flowers"],"The roots take in (absorb) water and mineral salts from the soil."],
+ ["Which part of a plant holds it firmly in the ground?","Roots",["Leaves","Stem","Fruit"],"The roots spread out in the soil and hold the plant firmly in place."],
+ ["Which part of a plant makes food for the plant?","Leaves",["Roots","Stem","Seeds"],"Leaves make food for the plant. They need light to do this."],
+ ["Which part of a plant holds it upright?","Stem",["Roots","Leaves","Flowers"],"The stem supports the plant and holds it upright."],
+ ["How does the stem help the leaves make food?","It holds the leaves up so that they get light",["It makes the food for the leaves","It takes in water from the soil","It keeps the leaves away from the rain"],"The stem holds the leaves up towards the light. Leaves need light to make food."],
+ ["Water taken in by the roots reaches the leaves through the…","stem",["flowers","soil","air"],"The stem carries water from the roots to the other parts of the plant, including the leaves."],
+ ["The food made in the leaves is carried to other parts of the plant through the…","stem",["soil","roots only","air"],"The stem carries food made in the leaves to the other parts of the plant."],
+ ["A plant was not watered for a week and it drooped. Which part could not do its job?","The roots could not take in enough water",["The leaves made too much food","The stem grew too tall","The flowers fell off"],"Without water in the soil, the roots cannot take in water, so the plant droops (wilts)."],
+ ["A plant was kept in a dark cupboard for two weeks. Its leaves turned yellow and it grew weak. Why?","The leaves could not make food without light",["The roots could not take in air","The stem had no water to carry","It was too cold in the cupboard"],"Leaves need light to make food. In the dark, the plant cannot make the food it needs."],
+ ["Which part of a carrot plant do we usually eat?","Root",["Stem","Leaf","Flower"],"The carrot is the root of the plant. It also stores food."],
+ ["Which part of a sugar cane plant do we chew to get the sweet juice?","Stem",["Root","Leaf","Seed"],"Sugar cane is a stem. It stores sugar."],
+ ["Why are most leaves broad and flat?","So that they can get more light to make food",["So that they can hold more soil","So that they can take in mineral salts","So that they can keep the plant upright"],"A broad, flat leaf has a large surface to capture light, which it needs to make food."],
+ ["Which statement about roots is correct?","They hold the plant in the soil and take in water",["They make food using light","They carry food from the leaves only","They are always above the ground"],"Roots hold the plant firmly and take in water and mineral salts."],
+ ["Which statement about the stem is NOT correct?","It takes in water from the soil",["It holds the plant upright","It carries water to the leaves","It carries food to other parts"],"It is the roots, not the stem, that take in water from the soil."]
+],
+body:[
+ ["Which system breaks down food into simpler substances?","Digestive system",["Respiratory system","Circulatory system","Skeletal system"],"The digestive system breaks food down into simpler substances that the body can absorb."],
+ ["Which system helps us to take in air when we breathe?","Respiratory system",["Digestive system","Muscular system","Skeletal system"],"The respiratory system, including the lungs, helps us breathe."],
+ ["Which system carries digested food and oxygen around the body?","Circulatory system",["Digestive system","Respiratory system","Muscular system"],"The circulatory system (heart, blood and blood vessels) transports digested food, oxygen and water around the body."],
+ ["Which system gives the body its shape, supports it and protects the organs inside?","Skeletal system",["Muscular system","Digestive system","Respiratory system"],"The skeletal system (the bones) supports the body, gives it shape and protects organs. For example, the skull protects the brain."],
+ ["Which system works with the skeletal system to help us move?","Muscular system",["Circulatory system","Respiratory system","Digestive system"],"Muscles pull on the bones so that we can move."],
+ ["The heart and blood vessels are part of the…","circulatory system",["respiratory system","digestive system","skeletal system"],"The heart pumps blood through the blood vessels: that is the circulatory system."],
+ ["The lungs are part of the…","respiratory system",["circulatory system","digestive system","muscular system"],"The lungs are the main organs of the respiratory system."],
+ ["Where does digestion begin?","Mouth",["Gullet","Stomach","Small intestine"],"Digestion begins in the mouth. Teeth break food into smaller pieces and saliva starts to digest it."],
+ ["What happens to food in the mouth?","It is chewed into smaller pieces and mixed with saliva",["Digested food is absorbed into the blood","Water is taken out of it","It is stored for several hours"],"Teeth chew the food into smaller pieces. Saliva, a digestive juice, starts to digest it."],
+ ["Which part is a tube that carries food from the mouth to the stomach?","Gullet",["Small intestine","Large intestine","Windpipe"],"The gullet is a muscular tube that pushes food down to the stomach."],
+ ["In which of these parts does digestion NOT take place?","Gullet",["Mouth","Stomach","Small intestine"],"The gullet only moves food to the stomach. No digestion takes place there."],
+ ["Where is food mixed with digestive juices and churned into a paste for a few hours?","Stomach",["Gullet","Large intestine","Mouth"],"The stomach has strong muscles that churn the food and mix it with digestive juices."],
+ ["Where is digestion completed?","Small intestine",["Stomach","Large intestine","Gullet"],"Digestion is completed in the small intestine."],
+ ["Where is digested food absorbed into the blood?","Small intestine",["Large intestine","Stomach","Gullet"],"Digested food passes through the walls of the small intestine into the blood."],
+ ["Which part takes in (absorbs) water from the undigested food?","Large intestine",["Small intestine","Stomach","Gullet"],"The large intestine absorbs water from the undigested food."],
+ ["Which shows the correct path of food through the digestive system?","Mouth → gullet → stomach → small intestine → large intestine",["Mouth → stomach → gullet → small intestine → large intestine","Mouth → gullet → stomach → large intestine → small intestine","Mouth → gullet → small intestine → stomach → large intestine"],"Food goes from the mouth, down the gullet, into the stomach, then the small intestine and finally the large intestine."],
+ ["In which parts are digestive juices found?","Mouth, stomach and small intestine",["Gullet, stomach and large intestine","Mouth, gullet and large intestine","Stomach and large intestine only"],"Saliva in the mouth, and digestive juices in the stomach and small intestine, help to digest food."],
+ ["Why should we chew our food well?","Smaller pieces of food are easier to digest",["It stops food from reaching the stomach","It lets the mouth absorb the food","It turns the food into water"],"Chewing breaks food into smaller pieces, so the digestive juices can digest it more easily."],
+ ["Why does our body need to digest food?","To break food into simple substances that can be absorbed into the blood",["To make the food heavier","To turn food into air","To store food in the mouth"],"Food must be broken down into simple substances before the body can absorb and use it."],
+ ["Undigested food leaves the body through the…","anus",["gullet","mouth","stomach"],"After the large intestine has absorbed water, the undigested food leaves the body through the anus."]
+],
+matter:[
+ ["What is matter?","Anything that has mass and occupies space",["Anything we can see","Only solids and liquids","Anything that gives out light"],"Matter is anything that has mass and occupies space. Air is matter even though we cannot see it."],
+ ["Which of these is NOT matter?","Light",["Air","Water","Sand"],"Light does not have mass and does not occupy space, so it is not matter."],
+ ["Which state of matter has a definite shape and a definite volume?","Solid",["Liquid","Gas","All of them"],"A solid has a definite shape and a definite volume."],
+ ["Which state of matter has a definite volume but no definite shape?","Liquid",["Solid","Gas","None of them"],"A liquid has a definite volume but takes the shape of its container."],
+ ["Which state of matter has no definite shape and no definite volume?","Gas",["Liquid","Solid","Liquid and solid"],"A gas has no definite shape or volume. It spreads out to fill its container."],
+ ["Which can be compressed easily?","Air",["Water","A wooden block","Cooking oil"],"Gases like air can be compressed (squashed into a smaller space). Solids and liquids cannot be compressed easily."],
+ ["Meiling pushed the plunger of a syringe filled with water and blocked the nozzle. She could not push it in. What does this show?","Water cannot be compressed",["Water has no mass","Water has no definite volume","Water is a gas"],"Liquids cannot be compressed, so the plunger cannot move in."],
+ ["A deflated ball has a mass of 400 g. After air is pumped in, its mass is 405 g. What does this show?","Air has mass",["Air has no mass","The ball got bigger","Air has a definite shape"],"The mass went up because the air pumped in has mass."],
+ ["A cup with dry tissue stuck inside was pushed upside down into a basin of water. The tissue stayed dry. Why?","The air in the cup occupied the space, so water could not enter",["Water cannot touch paper","The tissue absorbed all the air","The water was too cold"],"Air occupies space. The trapped air kept the water out, so the tissue stayed dry."],
+ ["100 ml of water was poured from a beaker into a tall flask. Which is correct?","Its shape changed but its volume stayed at 100 ml",["Its shape and volume both changed","Its volume increased","Its shape stayed the same"],"A liquid has a definite volume, but it takes the shape of its container."],
+ ["Sand can be poured like water. Why is sand still a solid?","Each grain of sand has a definite shape and volume",["Sand has no mass","Sand can be compressed easily","Sand takes the shape of any container"],"Each tiny grain keeps its own shape and volume, so sand is a solid."],
+ ["Which apparatus is used to measure the volume of a liquid?","Measuring cylinder",["Beam balance","Thermometer","Ruler"],"A measuring cylinder measures the volume of a liquid."],
+ ["Which apparatus is used to measure mass?","Electronic balance",["Measuring cylinder","Thermometer","Measuring tape"],"Mass is measured with a balance (for example an electronic balance or beam balance)."],
+ ["Which unit is used for volume?","millilitres (ml)",["grams (g)","degrees Celsius (°C)","kilograms (kg)"],"Volume is measured in millilitres (ml), litres (ℓ) or cubic centimetres (cm³). Mass is measured in grams or kilograms."],
+ ["A small amount of gas is pumped into an empty 2-litre sealed container. What is the volume of the gas in the container?","2 litres",["Less than 2 litres","More than 2 litres","It has no volume"],"A gas has no definite volume. It spreads out to fill the whole container, so its volume is 2 litres."],
+ ["What do solids, liquids and gases have in common?","They all have mass and occupy space",["They all have a definite shape","They can all be compressed easily","They all have a definite volume"],"All matter has mass and occupies space."]
+],
+light:[
+ ["How are we able to see a book in a bright room?","Light reflected from the book enters our eyes",["Our eyes give out light onto the book","The book gives out its own light","Light from our eyes bounces off the book"],"We see an object when light from it enters our eyes. The book reflects light into our eyes."],
+ ["Why can't we see anything in a completely dark room?","There is no light to be reflected into our eyes",["Our eyes stop working in the dark","Objects disappear in the dark","Dark air blocks our eyes"],"Without light, nothing can reflect light into our eyes, so we cannot see."],
+ ["Which of these is a source of light?","A lit candle",["The Moon","A mirror","A white wall"],"A lit candle gives out its own light. The Moon and a mirror only reflect light."],
+ ["Why can we see the Moon at night?","It reflects light from the Sun",["It gives out its own light","It is a hot ball of fire","It reflects light from our eyes"],"The Moon is not a light source. It reflects sunlight."],
+ ["How does light travel?","In straight lines",["In curves","In zigzags","Around corners"],"Light travels in straight lines. That is why it cannot bend around an object to fill in the shadow."],
+ ["How is a shadow formed?","An object blocks light, so light cannot reach the area behind it",["The object gives out darkness","Light bends around the object","The object reflects all the light onto the screen"],"Light travels in straight lines. A shadow forms when an object completely or partly blocks the light."],
+ ["Which material forms the darkest shadow?","Wood",["Clear glass","Tracing paper","Frosted glass"],"Wood is opaque: it blocks all light, so it forms a dark shadow."],
+ ["Tracing paper forms a lighter shadow than cardboard. Why?","Tracing paper lets some light through",["Tracing paper gives out light","Tracing paper blocks all light","Cardboard lets more light through"],"Tracing paper is translucent: it lets some light through, so its shadow is lighter."],
+ ["Clear glass hardly forms a shadow. Why?","It lets most light pass through",["It blocks all light","It reflects all light back","It gives out light"],"Clear glass is transparent: most light passes through it."],
+ ["A torch shines on a ball in front of a screen. The ball is moved closer to the torch. What happens to the shadow?","It becomes bigger",["It becomes smaller","It stays the same size","It disappears"],"The closer the object is to the light source, the more light it blocks, so the shadow is bigger."],
+ ["The ball is moved closer to the screen (further from the torch). What happens to the shadow?","It becomes smaller",["It becomes bigger","It becomes darker and bigger","It stays the same size"],"Moving the object towards the screen and away from the light makes the shadow smaller."],
+ ["Ali investigated how the distance between a torch and a toy affects the size of the toy's shadow. What must he keep the same?","The toy and the distance from the toy to the screen",["The distance between the torch and the toy","Nothing needs to stay the same","He must change the toy each time"],"In a fair test, only the factor being investigated changes. Everything else, such as the toy and the screen position, stays the same."],
+ ["On a sunny day, why does the length of a tree's shadow change from morning to noon?","The position of the Sun in the sky changes",["The tree grows taller","The Sun becomes bigger","Light stops travelling in straight lines"],"As the Sun moves across the sky, the angle of the light changes, so the shadow changes length. It is shortest around noon."],
+ ["What decides the shape of a shadow?","The shape of the object and how it faces the light",["The colour of the object","The colour of the screen","The temperature of the room"],"A shadow has the outline of the object, as seen from the light source."],
+ ["Which surface reflects the most light?","A mirror",["A black cloth","Dark soil","A wooden table"],"Smooth, shiny surfaces like mirrors reflect the most light."]
+],
+heat:[
+ ["What is the main source of heat for the Earth?","The Sun",["The Moon","The wind","The sea"],"The Sun is our main source of heat (and light)."],
+ ["Which is a source of heat?","A burning candle",["An ice cube","A glass of cold water","A mirror"],"A burning candle gives out heat. Other heat sources include the Sun, fire, a stove and an electric iron."],
+ ["Which statement is correct?","Heat is a form of energy, and temperature measures how hot something is",["Heat and temperature mean the same thing","Temperature is a form of energy","Heat is measured with a ruler"],"Heat is a form of energy. Temperature is a measure of how hot or cold something is, measured in °C with a thermometer."],
+ ["Which instrument measures temperature?","Thermometer",["Measuring cylinder","Electronic balance","Ruler"],"A thermometer measures temperature in degrees Celsius (°C)."],
+ ["A hot drink is left on the table. Why does it become cooler?","It loses heat to the cooler surroundings",["Coldness flows from the air into it","It gains heat from the air","Its heat turns into water"],"Heat flows from a hotter object to a colder one. The drink loses heat to the surrounding air until they reach the same temperature."],
+ ["Ice is added to a glass of warm water. What happens?","Heat flows from the water to the ice",["Coldness flows from the ice to the water","Heat flows from the ice to the water","Nothing flows between them"],"Heat flows from the warmer water to the colder ice. The water loses heat and gets colder; the ice gains heat and melts."],
+ ["When does heat stop flowing between a hot object and a cold object that are touching?","When both reach the same temperature",["After exactly one minute","When the hot object becomes the colder one","Heat never stops flowing"],"Heat keeps flowing from hotter to colder until both are at the same temperature."],
+ ["What usually happens to a solid object when it gains heat?","It expands",["It contracts","It loses mass","It becomes a gas immediately"],"Most objects expand (get slightly bigger) when they gain heat and contract when they lose heat."],
+ ["Why are small gaps left between sections of a railway track?","To give the metal space to expand on hot days",["To let rainwater drain away","To save metal","To make the train go faster"],"On hot days the metal gains heat and expands. The gaps stop the track from bending."],
+ ["A metal lid on a glass jar is too tight. Why does running hot water over the lid help to open it?","The metal lid gains heat and expands, so it loosens",["The glass shrinks","The hot water makes the lid lighter","The lid melts a little"],"The metal lid gains heat and expands more than the glass, so it becomes looser."],
+ ["A dented ping-pong ball was put into hot water and the dent popped out. Why?","The air inside gained heat and expanded",["The water entered the ball","The plastic lost heat and shrank","The air inside contracted"],"The air inside the ball gained heat and expanded, pushing the dent out."],
+ ["What happens to ice when it gains enough heat?","It melts into water",["It freezes","It becomes harder","It contracts into a smaller ice cube"],"Gaining heat can change the state of matter: ice melts into water."],
+ ["What happens to water vapour when it touches a cold glass?","It loses heat and condenses into water droplets",["It gains heat and boils","It freezes into ice immediately","It disappears"],"Water vapour loses heat to the cold glass and changes back into liquid water droplets."],
+ ["Which of these is a good conductor of heat?","Steel",["Wood","Plastic","Rubber"],"Metals such as steel, iron, copper and aluminium are good conductors of heat."],
+ ["Which of these is a poor conductor of heat?","Plastic",["Copper","Iron","Aluminium"],"Plastic, wood, rubber and air are poor conductors of heat."],
+ ["Why are cooking pots made of metal but have plastic handles?","Metal lets heat flow to the food quickly; plastic stops heat reaching the hand",["Metal is cheaper; plastic is prettier","Metal is a poor conductor; plastic is a good conductor","Plastic makes the food cook faster"],"Metal is a good conductor, so heat flows quickly to the food. The plastic handle is a poor conductor, so it does not get hot."],
+ ["A metal spoon and a wooden spoon have been in the same room all day. Why does the metal spoon feel colder?","Metal conducts heat away from our hand faster",["The metal spoon is at a lower temperature","Wood gives out heat","Metal gives out coldness"],"Both spoons are at the same temperature. Metal is a good conductor, so it takes heat from your hand faster and feels colder."],
+ ["Why do people living in cold places wear woollen jumpers?","Wool traps air, a poor conductor, which slows down heat loss from the body",["Wool gives out heat","Wool is a good conductor of heat","Wool lets cold air in"],"Wool and the air trapped in it are poor conductors, so the body loses heat more slowly."],
+ ["Why is a cooler box often made of foam?","Foam is a poor conductor, so it slows heat flowing in to the ice",["Foam is a good conductor, so it keeps ice cold","Foam gives out coldness","Foam makes ice heavier"],"Foam is a poor conductor of heat, so the ice inside gains heat slowly and melts more slowly."]
+]};
+const SCHINT={plants:'Think about what each part does: roots, stem and leaves.',body:'Follow the food: mouth, gullet, stomach, small intestine, large intestine.',matter:'Matter has mass and occupies space. Think about shape and volume.',light:'Light travels in straight lines. We see things when light enters our eyes.',heat:'Heat flows from hotter to colder. Metals are good conductors.'};
+function bankQ(topic){const it=pick(SB[topic]),[q,a,w,e]=it,long=[a,...w].some(s=>s.length>16);
+  return mcq({key:'sb'+topic+SB[topic].indexOf(it),ask:q,answer:a,wrong:w,explain:e,hint:SCHINT[topic],review:q,optClass:long?'txt':''})}
+function scTiles(o){return Object.assign({kind:'pick',pts:15,tileClass:'wide',ansText:o.answer.join(', ')},o)}
+function gSciTiles(topic){
+  const sets={matter:{ask:'Tap <b>all</b> the things that are matter.',yes:['Air','Water','Sand','Steam','Cooking oil','Wood','Oxygen','Milk'],no:['Light','Heat','A shadow','Sound','A rainbow\'s colours'],ex:'Matter has mass and occupies space. Air, steam and oxygen are matter even though we cannot see them. Light, heat, sound and shadows are not matter.'},
+    gas:{ask:'Tap <b>all</b> the gases.',yes:['Air','Steam','Oxygen','Water vapour','Carbon dioxide'],no:['Ice','Juice','Sand','Salt','Oil','Butter'],ex:'Air, steam, water vapour, oxygen and carbon dioxide are gases: no definite shape and no definite volume.'},
+    light:{ask:'Tap <b>all</b> the sources of light.',yes:['The Sun','A lit candle','A lit torch','A firefly','A lit light bulb'],no:['The Moon','A mirror','A white wall','A shiny spoon','A switched-off TV'],ex:'A light source gives out its own light. The Moon, mirrors and shiny things only reflect light.'},
+    opaque:{ask:'Tap <b>all</b> the opaque materials (they block all light).',yes:['Wood','Cardboard','Metal','Brick'],no:['Clear glass','Tracing paper','Clear plastic','Frosted glass'],ex:'Opaque materials block all light and form dark shadows. Clear glass and plastic are transparent; tracing paper and frosted glass are translucent.'},
+    good:{ask:'Tap <b>all</b> the good conductors of heat.',yes:['Copper','Steel','Iron','Aluminium','Silver'],no:['Wood','Plastic','Rubber','Air','Foam','Wool'],ex:'Metals are good conductors of heat. Wood, plastic, rubber, air, foam and wool are poor conductors.'},
+    poor:{ask:'Tap <b>all</b> the poor conductors of heat.',yes:['Wood','Plastic','Rubber','Air','Foam'],no:['Copper','Steel','Iron','Aluminium'],ex:'Poor conductors let heat flow through them slowly: wood, plastic, rubber, air and foam. Metals are good conductors.'},
+    organs:{ask:'Tap <b>all</b> the parts of the digestive system.',yes:['Mouth','Gullet','Stomach','Small intestine','Large intestine'],no:['Lungs','Heart','Brain','Skull'],ex:'The digestive system is made up of the mouth, gullet, stomach, small intestine and large intestine. The lungs, heart, brain and skull belong to other systems.'}};
+  const keys={matter:['matter','gas'],light:['light','opaque'],heat:['good','poor'],body:['organs']}[topic],S=sets[pick(keys)];
+  const yes=shuffle([...S.yes]).slice(0,rnd(3,Math.min(5,S.yes.length))),no=shuffle([...S.no]).slice(0,rnd(3,Math.min(4,S.no.length))),tiles=shuffle([...yes,...no]);
+  return scTiles({key:'st'+S.ask+yes,ask:S.ask,tiles,answer:yes,explain:S.ex,hint:SCHINT[topic],review:S.ask.replace(/<[^>]+>/g,'')})
+}
+/* diagrams */
+const PLP=['Root','Stem','Leaf'],PLF={Root:'takes in water and mineral salts from the soil',Stem:'holds the plant upright',Leaf:'makes food for the plant'};
+function plantSVG(lab,hl){const c=p=>hl===p?' hl':'';return svgW(300,260,`<rect x="0" y="170" width="300" height="90" class="soil2"/>
+<path d="M150,170 C150,200 120,215 100,240 M150,180 C160,205 185,220 205,245 M150,190 L150,250 M130,205 L110,215" class="root${c('Root')}"/>
+<path d="M150,170 L150,60" class="stem${c('Stem')}"/>
+<path d="M150,120 C120,95 90,100 80,115 C100,130 130,130 150,120Z M150,95 C180,70 210,75 222,90 C200,105 170,105 150,95Z M150,70 C135,45 120,40 110,45 C118,62 135,70 150,70Z" class="leaf${c('Leaf')}"/>
+<circle cx="150" cy="50" r="12" class="flw"/>
+${lab?`<g class="plab"><line x1="205" y1="245" x2="250" y2="245"/><text x="256" y="250">${lab.Root}</text><line x1="150" y1="150" x2="250" y2="150"/><text x="256" y="155">${lab.Stem}</text><line x1="90" y1="112" x2="40" y2="112"/><text x="28" y="117">${lab.Leaf}</text></g>`:''}`,'Plant diagram',300)}
+const DGP=['Mouth','Gullet','Stomach','Small intestine','Large intestine'],DGF={Mouth:'chews food and mixes it with saliva','Gullet':'carries food to the stomach (no digestion here)','Stomach':'churns food with digestive juices','Small intestine':'completes digestion and absorbs digested food into the blood','Large intestine':'absorbs water from undigested food'};
+function digestSVG(lab,hl){const c=p=>hl===p?' hl':'';
+  return svgW(320,360,`<path d="M110,10 C80,10 70,40 74,62 C78,80 92,92 110,92 C128,92 142,80 146,62 C150,40 140,10 110,10Z" class="bodyo"/>
+<path d="M60,120 C60,100 160,100 160,120 L170,330 C170,345 50,345 50,330Z" class="bodyo"/>
+<path d="M98,72 C104,78 116,78 122,72" class="org${c('Mouth')}" stroke-width="5"/>
+<path d="M110,78 L110,150" class="org${c('Gullet')}" stroke-width="8"/>
+<path d="M110,150 C140,140 160,160 150,190 C142,212 112,210 104,196 C120,196 132,186 128,172 C124,160 114,158 110,160Z" class="org fillo${c('Stomach')}"/>
+<path d="M66,300 L66,222 C66,212 154,212 154,222 L154,300" class="org${c('Large intestine')}" stroke-width="12" fill="none"/>
+<path d="M82,232 C140,232 140,246 82,246 C40,246 140,260 82,260 C40,260 140,274 82,274 C40,274 140,288 100,292" class="org${c('Small intestine')}" stroke-width="6" fill="none"/>
+<path d="M66,300 L66,318 L104,318" class="org${c('Large intestine')}" stroke-width="8" fill="none"/>
+${lab?`<g class="plab"><line x1="122" y1="72" x2="220" y2="60"/><text x="226" y="65">${lab.Mouth}</text><line x1="112" y1="118" x2="220" y2="118"/><text x="226" y="123">${lab.Gullet}</text><line x1="150" y1="180" x2="220" y2="176"/><text x="226" y="181">${lab.Stomach}</text><line x1="130" y1="260" x2="220" y2="250"/><text x="226" y="255">${lab['Small intestine']}</text><line x1="154" y1="296" x2="220" y2="304"/><text x="226" y="309">${lab['Large intestine']}</text></g>`:''}`,'Digestive system diagram',300)}
+function gDiagram(topic){const parts=topic==='body'?DGP:PLP,F=topic==='body'?DGF:PLF,L=shuffle(['A','B','C','D','E'].slice(0,parts.length)),lab={};parts.forEach((p,i)=>lab[p]=L[i]);
+  const p=pick(parts),v=rnd(0,1),fig=()=>topic==='body'?digestSVG(lab):plantSVG(lab);
+  if(v===0)return mcq({key:'dg'+topic+p+L,ask:`Which labelled part ${F[p]}?`,fig,answer:lab[p],wrong:L,explain:`Part <b>${lab[p]}</b> is the ${p.toLowerCase()}. It ${F[p]}.`,hint:SCHINT[topic],review:`Part that ${F[p]}`});
+  return mcq({key:'dn'+topic+p+L,ask:`What is the name of part <b>${lab[p]}</b>?`,fig,answer:p,wrong:parts,explain:`Part ${lab[p]} is the <b>${p.toLowerCase()}</b>. It ${F[p]}.`,hint:SCHINT[topic],review:`Name of part ${lab[p]}`})}
+function thermoSVG(t,show){const y=v=>250-v*2;let s=`<rect x="40" y="40" width="22" height="214" rx="11" class="th"/><circle cx="51" cy="268" r="20" class="thb"/><rect x="45" y="${y(t)}" width="12" height="${262-y(t)}" class="thl"/>`;
+  for(let v=0;v<=100;v+=2){const big=v%10===0;s+=`<line x1="64" y1="${y(v)}" x2="${big?84:74}" y2="${y(v)}" class="tht"/>${big?`<text x="90" y="${y(v)+5}" class="thn">${v}</text>`:''}`}
+  return svgW(160,300,s+`<text x="120" y="30" class="thn">°C</text>`,'Thermometer',150)}
+function gThermo(){const t=rnd(4,48)*2;return Object.assign(numQ({key:'th'+t,ask:'What temperature does the thermometer show?',fig:()=>thermoSVG(t),answer:t,pts:10,unit:'°C',explain:`Each small line is 2 °C. The liquid stops at <b>${t} °C</b>.`,hint:'Check what each small line is worth: count the small lines between 0 and 10.',review:'Reading a thermometer'}),{ansText:t+' °C'})}
+function gHeatFlow(){const a=rnd(30,95),b=rnd(5,a-10),obj=pick([['a cup of hot tea','a metal spoon'],['a hot pot of soup','the kitchen air'],['a warm hand','a cold can of drink'],['a hot iron','a shirt'],['a bowl of warm water','an ice cube']]),flip=Math.random()<.5,[A,B]=flip?[obj[1],obj[0]]:obj,[ta,tb]=flip?[b,a]:[a,b];
+  const hot=ta>tb?A:B,cold=ta>tb?B:A;
+  return mcq({key:'hf'+a+b+obj,ask:`${cap(A)} at ${ta} °C touches ${B} at ${tb} °C. Which is correct?`,answer:`Heat flows from ${hot} to ${cold}`,wrong:[`Heat flows from ${cold} to ${hot}`,`Coldness flows from ${cold} to ${hot}`,'No heat flows between them'],optClass:'txt',
+    explain:`Heat always flows from the hotter object to the colder one: from ${hot} (${Math.max(ta,tb)} °C) to ${cold} (${Math.min(ta,tb)} °C), until both reach the same temperature. "Coldness" does not flow.`,hint:'Which one is hotter?',review:'Direction of heat flow'})}
+function gDisp(){const w=rnd(4,12)*5,s=rnd(3,20),obj=pick(['stone','marble','metal key','toy car']);
+  return Object.assign(numQ({key:'dp'+w+s,ask:`A measuring cylinder contained ${w} ml of water. When a ${obj} was put in, the water level rose to ${w+s} ml. What is the volume of the ${obj}?`,answer:s,pts:10,unit:'cm³',explain:`The ${obj} takes up space and pushes the water up. Its volume = ${w+s} − ${w} = <b>${s} cm³</b> (1 ml = 1 cm³).`,hint:'Find how much the water level went up.',review:'Volume by displacement'}),{ansText:s+' cm³'})}
+function gShadowSet(){const D=60,ds=shuffle([10,20,30,40,50]).slice(0,3),big=Math.random()<.5,key=d=>`Toy ${d} cm from the torch`,best=big?Math.min(...ds):Math.max(...ds);
+  return mcq({key:'sh'+ds+big,ask:`The screen is ${D} cm from a torch. A toy is placed at different distances from the torch. Where is the toy's shadow the <b>${big?'biggest':'smallest'}</b>?`,answer:key(best),wrong:ds.map(key),optClass:'txt',
+    explain:`The closer the toy is to the torch, the more light it blocks and the bigger its shadow. So the shadow is ${big?'biggest':'smallest'} when the toy is <b>${best} cm</b> from the torch.`,hint:'Closer to the light means a bigger shadow.',review:'Shadow size and distance'})}
+function gCups(){const mats=shuffle(['Steel','Glass','Plastic','Foam']),poorRank={Foam:0,Plastic:1,Glass:2,Steel:3},drops=mats.map(m=>[6,10,14,22][poorRank[m]]+rnd(0,2)),start=80,best=Math.random()<.5;
+  const rows=mats.map((m,i)=>[m,start,start-drops[i]]),ans=best?mats[drops.indexOf(Math.min(...drops))]:mats[drops.indexOf(Math.max(...drops))];
+  return mcq({key:'cu'+mats+drops,ask:`Hot water at ${start} °C was poured into four cups made of different materials. The temperature was measured after 15 minutes. Which material is the ${best?'poorest':'best'} conductor of heat?`,fig:()=>tableHTML(['Cup','Start (°C)','After 15 min (°C)'],rows),answer:ans,wrong:mats,
+    explain:`The water ${best?'stayed hottest':'cooled the most'} in the ${ans.toLowerCase()} cup (it dropped by ${Math.abs(start-rows[mats.indexOf(ans)][2])} °C). ${best?'A poor conductor lets heat escape slowly':'A good conductor lets heat escape quickly'}, so ${ans.toLowerCase()} is the ${best?'poorest':'best'} conductor.`,hint:'A poor conductor keeps the water hot for longer.',review:'Conductors experiment'})}
+const SCLV=[
+ {id:'plants',name:'Plant parts',ex:'Roots, stems and leaves',gens:[()=>bankQ('plants'),()=>bankQ('plants'),()=>gDiagram('plants')]},
+ {id:'body',name:'Human body systems',ex:'Organ systems and digestion',gens:[()=>bankQ('body'),()=>bankQ('body'),()=>gDiagram('body'),()=>gSciTiles('body')]},
+ {id:'matter',name:'Matter',ex:'Solids, liquids and gases',gens:[()=>bankQ('matter'),()=>bankQ('matter'),()=>gSciTiles('matter'),gDisp]},
+ {id:'light',name:'Light and shadows',ex:'Seeing, shadows and distance',gens:[()=>bankQ('light'),()=>bankQ('light'),()=>gSciTiles('light'),gShadowSet]},
+ {id:'heat',name:'Heat and temperature',ex:'Heat flow, expansion, conductors',gens:[()=>bankQ('heat'),()=>bankQ('heat'),()=>gSciTiles('heat'),gThermo,gHeatFlow,gCups]},
+ {id:'mix',name:'Lab mix',ex:'Everything shuffled. The boss round!',mix:true}];
+function sciGen(L){const g=L.mix?pick(pick(SCLV.filter(l=>!l.mix)).gens):pick(L.gens);return g()}
+let SORG='Stomach',SPL='Leaf',SHX=150,HTA=70,HTB=20;
+const sciLearn=()=>`<div class="card">
+  <h1>Follow your food</h1>
+  <p class="lead">The digestive system breaks food down into simple substances the body can absorb. Tap a part to see what it does.</p>
+  <div class="chips" id="sorg">${DGP.map(p=>`<button class="chip${p===SORG?' on':''}" data-sorg="${p}">${p}</button>`).join('')}</div>
+  <div class="qfig" id="sdig"></div><p class="say" id="sdsay"></p></div>
+<div class="card">
+  <h1>Plant parts</h1>
+  <p class="lead">Each part of a plant has a job. Tap a part.</p>
+  <div class="chips" id="spl">${PLP.map(p=>`<button class="chip${p===SPL?' on':''}" data-spl="${p}">${p}</button>`).join('')}</div>
+  <div class="qfig" id="splant"></div><p class="say" id="spsay"></p></div>
+<div class="card">
+  <h1>Shadow lab</h1>
+  <p class="lead">Light travels in straight lines. Drag the slider to move the toy between the torch and the screen, and watch the shadow.</p>
+  <div class="qfig" id="shbox"></div><input type="range" id="shx" min="70" max="380" aria-label="Position of the toy"><p class="say" id="shsay"></p></div>
+<div class="card">
+  <h1>Which way does heat flow?</h1>
+  <p class="lead">Heat flows from the hotter object to the colder one, until both are the same temperature.</p>
+  <div class="lab">Object A temperature</div><input type="range" id="hta" min="0" max="100" aria-label="Temperature of A">
+  <div class="lab">Object B temperature</div><input type="range" id="htb" min="0" max="100" aria-label="Temperature of B">
+  <div class="qfig" id="htbox"></div><p class="say" id="htsay"></p></div>
+<div class="card">
+  <h1>Three states of matter</h1>
+  <p class="lead">All matter has mass and occupies space. The states differ in shape and volume.</p>
+  <div class="qfig">${tableHTML(['State','Definite shape?','Definite volume?','Can be compressed?'],[['<b>Solid</b><br><small>ice, wood, sand</small>','Yes','Yes','No'],['<b>Liquid</b><br><small>water, oil, milk</small>','No, takes the shape of its container','Yes','No'],['<b>Gas</b><br><small>air, steam, oxygen</small>','No','No, fills its container','Yes']],null,true)}</div></div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+function drawSci(){$('#sdig').innerHTML=digestSVG(null,SORG);$('#sdsay').innerHTML=`<b>${SORG}</b>: ${DGF[SORG]}.`;$$('#sorg .chip').forEach(b=>b.classList.toggle('on',b.dataset.sorg===SORG));
+  $('#splant').innerHTML=plantSVG(null,SPL);$('#spsay').innerHTML=`<b>${SPL==='Leaf'?'Leaves':SPL==='Root'?'Roots':'Stem'}</b>: ${SPL==='Stem'?'holds the plant upright and carries water and food to other parts':PLF[SPL]}.`;$$('#spl .chip').forEach(b=>b.classList.toggle('on',b.dataset.spl===SPL))}
+function drawShadow(){const tx=30,ty=110,sx=440,h=30,ox=SHX,sh=h*(sx-tx)/(ox-tx);const top=ty-sh/2,bot=ty+sh/2;
+  $('#shbox').innerHTML=svgW(470,220,`<rect x="${sx}" y="10" width="10" height="200" class="scr"/><rect x="${sx-2}" y="${Math.max(10,top)}" width="14" height="${Math.min(200,bot)-Math.max(10,top)}" class="shd"/>
+<path d="M${tx},${ty} L${sx},${Math.max(-50,top)} M${tx},${ty} L${sx},${Math.min(270,bot)}" class="ray"/><circle cx="${tx}" cy="${ty}" r="10" class="trc"/><rect x="${ox-6}" y="${ty-h/2}" width="12" height="${h}" rx="4" class="toy"/>`,'Shadow lab',470);
+  $('#shsay').innerHTML=`The toy is <b>${Math.round((ox-tx)/4.1)} cm</b> from the torch and ${Math.round((sx-ox)/4.1)} cm from the screen. Its shadow is about <b>${(sh/h).toFixed(1)} times</b> as tall as the toy. ${ox<150?'It is close to the torch, so it blocks a lot of light: big shadow.':ox>320?'It is close to the screen, so the shadow is small.':'Move it nearer the torch for a bigger shadow, or nearer the screen for a smaller one.'}`}
+function drawHeat(){const hot=HTA>HTB?'A':'B';$('#htbox').innerHTML=svgW(360,120,`<rect x="20" y="30" width="110" height="70" rx="14" fill="${heatCol(HTA)}"/><text x="75" y="72" class="hlab">A ${HTA}°C</text><rect x="230" y="30" width="110" height="70" rx="14" fill="${heatCol(HTB)}"/><text x="285" y="72" class="hlab">B ${HTB}°C</text>${HTA===HTB?'':`<path d="${hot==='A'?'M140,65 L210,65 M196,52 L214,65 L196,78':'M220,65 L150,65 M164,52 L146,65 L164,78'}" class="harr"/>`}`,'Heat flow',360);
+  $('#htsay').innerHTML=HTA===HTB?'Both are at the same temperature, so no heat flows between them.':`Heat flows from <b>${hot}</b> (hotter) to <b>${hot==='A'?'B':'A'}</b> (colder). ${hot} loses heat and cools down; ${hot==='A'?'B':'A'} gains heat and warms up, until both reach the same temperature.`}
+const heatCol=t=>`hsl(${Math.round(220-t*2.2)},75%,${60}%)`;
+function sciInit(){drawSci();const x=$('#shx');x.value=SHX;x.addEventListener('input',()=>{SHX=+x.value;drawShadow()});drawShadow();
+  const a=$('#hta'),b=$('#htb');a.value=HTA;b.value=HTB;a.addEventListener('input',()=>{HTA=+a.value;drawHeat()});b.addEventListener('input',()=>{HTB=+b.value;drawHeat()});drawHeat()}
+const sciPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><rect y="108" width="300" height="22" fill="#c9b79c"/><path d="M80,30 L80,58 L52,104 C48,110 52,114 58,114 L122,114 C128,114 132,110 128,104 L100,58 L100,30Z" fill="#e8f6ff" stroke="#14263a" stroke-width="3"/><path d="M64,88 L116,88 L126,104 C128,110 124,112 120,112 L60,112 C56,112 52,110 54,104Z" fill="#46ad4b"/><circle cx="84" cy="98" r="4" fill="#fff"/><circle cx="98" cy="92" r="3" fill="#fff"/><circle cx="190" cy="60" r="24" fill="#ffd23f" stroke="#14263a" stroke-width="3"/><rect x="180" y="84" width="20" height="16" fill="#9aa5b1" stroke="#14263a" stroke-width="2"/><path d="M240,108 L240,60 M240,80 C225,70 215,72 212,78 C222,86 234,86 240,80Z M240,70 C255,58 266,60 270,66 C260,76 248,76 240,70Z" stroke="#2a7d39" stroke-width="3" fill="#46ad4b"/></svg>`;
+
 /* ================= WORLDS ================= */
 const mtnPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><circle cx="240" cy="28" r="13" class="s-sun"/><path d="M0,130 L0,95 L50,70 L110,92 L170,62 L230,90 L300,72 L300,130Z" class="s-far"/><path d="M0,130 L0,112 L40,110 Q150,-10 260,110 L300,112 L300,130Z" class="s-hill"/><line x1="40" y1="110" x2="40" y2="70" class="s-pole"/><path d="M40,70 l20,6 l-20,6Z" class="s-fl"/><line x1="260" y1="110" x2="260" y2="70" class="s-pole"/><path d="M260,70 l-20,6 l20,6Z" class="s-fh"/><circle cx="190" cy="56" r="10" class="s-ball"/></svg>`;
 const gardenPic=(()=>{let d='';const bedA=(x,y,r,c)=>{let s=`<rect x="${x}" y="${y}" width="${c*13+6}" height="${r*13+6}" rx="4" class="s-soil"/>`;for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+=`<circle cx="${x+9.5+13*j}" cy="${y+9.5+13*i}" r="4.5" class="s-plant"/>`;return s};
@@ -1487,9 +1695,10 @@ const W={
   frac:{name:'Fraction Bakery',topics:'Mixed numbers, improper fractions, fraction of a set, adding and subtracting fractions',pic:fracPic,levels:FRLV,learn:fracLearn,init:fracInit,gen:fracGen},
   dec:{name:'Decimal Dock',topics:'Decimals to 3 places, converting, rounding and the four operations',pic:decPic,levels:DLV,learn:decLearn,init:decInit,gen:decGen},
   shape:{name:'Shape Studio',topics:'Angles, rectangles and squares, area and perimeter, symmetry and nets',pic:shapePic,levels:SHLV,learn:shapeLearn,init:shapeInit,gen:shapeGen},
-  data:{name:'Graph Town',topics:'Tables, line graphs and pie charts',pic:dataPic,levels:GTLV,learn:dataLearn,init:dataInit,gen:dataGen}
+  data:{name:'Graph Town',topics:'Tables, line graphs and pie charts',pic:dataPic,levels:GTLV,learn:dataLearn,init:dataInit,gen:dataGen},
+  sci:{name:'Science Lab',topics:'P4 science: plant parts, body systems and digestion, matter, light and shadows, heat',pic:sciPic,levels:SCLV,learn:sciLearn,init:sciInit,gen:sciGen}
 };
-const ORDER=['round','fm','ops','frac','dec','shape','data'];
+const ORDER=['round','fm','ops','frac','dec','shape','data','sci'];
 let curW='round';
 function head(){
   const r=rankOf(S.pts),nx=RANKS[r+1];$('#pts').textContent=S.pts;
@@ -1532,7 +1741,7 @@ function ansUI(q){
   if(q.kind==='num')return`<form class="tf" id="tf"><input id="ti" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer">${U}<button class="go">Check</button></form>`;
   if(q.kind==='frac')return`<form class="tf" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" aria-label="Your answer as a fraction" placeholder="e.g. 2 3/4">${U}<button class="go">Check</button></form><p class="tnote">Type a fraction like 3/4, or a mixed number like 2 3/4 (with a space).</p>`;
   if(q.kind==='nums')return`<form class="tf3" id="tf" style="grid-template-columns:repeat(${q.answer.length},minmax(0,1fr))">${q.answer.map((_,i)=>`<input class="tin" inputmode="numeric" autocomplete="off" aria-label="${q.labels?q.labels[i]:'Answer '+(i+1)}" placeholder="${q.labels?q.labels[i]:'?'}">`).join('')}<button class="go">Check</button></form>`;
-  return`<div class="tiles">${q.tiles.map(n=>`<button class="tile" data-n="${n}" aria-pressed="false">${n}</button>`).join('')}</div><p class="tnote">Tap every correct number, then press Check.</p><div class="row"><button class="go" id="pickgo">Check</button></div>`
+  return`<div class="tiles${q.tileClass?' '+q.tileClass:''}">${q.tiles.map(n=>`<button class="tile" data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><p class="tnote">Tap every correct ${q.tileClass?'answer':'number'}, then press Check.</p><div class="row"><button class="go" id="pickgo">Check</button></div>`
 }
 function showQ(){
   const q=G.qs[G.i];G.hint=false;G.done=false;G.sel=new Set();
@@ -1579,8 +1788,8 @@ function submit(v){
     const ins=$$('.tin'),xs=ins.map(i=>num(i.value));if(xs.some(x=>x===null))return;
     ok=true;ins.forEach((inp,j)=>{const g=xs[j]===q.answer[j];if(!g)ok=false;inp.disabled=true;inp.classList.add(g?'right':'wrong')});$('#tf button').disabled=true;
   }else{
-    if(!G.sel.size)return;const A=new Set(q.answer);let found=0;
-    $$('.tile').forEach(b=>{const n=+b.dataset.n,s=G.sel.has(n),c=A.has(n);b.disabled=true;b.classList.remove('sel');if(s&&c){b.classList.add('right');found++}else if(s)b.classList.add('wrong');else if(c)b.classList.add('missed')});
+    if(!G.sel.size)return;const A=new Set(q.answer.map(String));let found=0;
+    $$('.tile').forEach(b=>{const n=b.dataset.n,s=G.sel.has(n),c=A.has(n);b.disabled=true;b.classList.remove('sel');if(s&&c){b.classList.add('right');found++}else if(s)b.classList.add('wrong');else if(c)b.classList.add('missed')});
     ok=found===A.size&&G.sel.size===A.size;$('#pickgo').disabled=true;
     if(!ok)extra=`You found ${found} of ${A.size}${G.sel.size>found?`, with ${G.sel.size-found} extra`:''}. `;
   }
@@ -1621,10 +1830,12 @@ document.addEventListener('click',e=>{
   if(d.co){CO=d.co;return newCol()}
   if(d.fd){FD=+d.fd;FNN=Math.min(FNN,FD*3);return drawPies()}
   if(d.lgi){LGI=+d.lgi;return drawLG()}
+  if(d.sorg){SORG=d.sorg;return drawSci()}
+  if(d.spl){SPL=d.spl;return drawSci()}
   if(d.fb){FB=+d.fb;return drawGrid()}
   if(d.lv)return start(d.lv);
   if(el.classList.contains('opt'))return submit(d.v);
-  if(el.classList.contains('tile')){if(G.done)return;const n=+d.n;G.sel.has(n)?G.sel.delete(n):G.sel.add(n);el.classList.toggle('sel');el.setAttribute('aria-pressed',G.sel.has(n));return}
+  if(el.classList.contains('tile')){if(G.done)return;const n=d.n;G.sel.has(n)?G.sel.delete(n):G.sel.add(n);el.classList.toggle('sel');el.setAttribute('aria-pressed',G.sel.has(n));return}
   switch(el.id){
     case'cnext':CK++;drawCol();break;
     case'call':CK=cSteps().length;drawCol();break;
