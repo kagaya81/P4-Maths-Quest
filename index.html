@@ -135,6 +135,38 @@ input.right{border-color:var(--good)!important;background:var(--goodBg)!importan
 .bxh span{text-align:center;font:600 20px Fredoka,sans-serif;color:var(--mute)}.bxl{display:grid;place-items:center;font:600 22px Fredoka,sans-serif}
 .bxa,.bxb{display:grid;place-items:center;text-align:center;border-radius:14px;padding:16px 6px;font-size:15px;font-weight:700}.bxa{background:var(--ma)}.bxb{background:var(--mb)}
 .bxa b,.bxb b{display:block;font:700 clamp(20px,4vw,28px) Fredoka,sans-serif}
+
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.1;margin:0 .12em}
+.fr i{font-style:normal;padding:0 .18em}.fr i:first-child{border-bottom:2px solid currentColor}
+.bignum .fr{font-size:.6em}
+.qfig{display:flex;justify-content:center;margin:10px 0;overflow-x:auto}.qfig svg{max-width:100%;height:auto}.qfig.col{flex-direction:column;align-items:center;gap:8px}
+.brow{display:flex;align-items:center;gap:10px;font:600 20px Fredoka,sans-serif}.brow svg{max-width:70vw;height:auto}
+.opt.pic{min-height:auto;padding:12px 8px 8px}.opt.pic svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.opt.txt{font:700 17px/1.3 Nunito,sans-serif;padding:14px 12px 12px;min-height:60px}.opts.txt{grid-template-columns:minmax(0,1fr)}
+.unit{align-self:center;font:600 22px Fredoka,sans-serif;white-space:nowrap}
+.pz{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.pz.on{fill:#f4a261}
+.grp{fill:none;stroke:var(--line);stroke-width:2}.dt{fill:var(--card);stroke:var(--ink);stroke-width:1.5}.dt.on{fill:#f4a261}
+.ph{visibility:hidden}
+.pvc{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin:8px 0}
+.pvcol{display:grid;justify-items:center;gap:2px;background:var(--bg);border-radius:14px;padding:10px 6px;min-width:3.9em}.pvcol.f{background:var(--mb)}
+.pvcol b{font:700 clamp(30px,7vw,44px)/1 Fredoka,sans-serif}.pvl{font-size:10px;font-weight:800;color:var(--mute);text-align:center}.pvv{font-size:13px;font-weight:700;color:var(--accInk)}
+.pvdot{font:700 44px/1 Fredoka,sans-serif;align-self:center}
+.nl{stroke:var(--ink);stroke-width:2}.nlt{font:600 13px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}.nlm{fill:var(--acc)}.zl{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:4 4;fill:none}
+.prot{fill:light-dark(#eef7ff,#1b2d4a);stroke:var(--ink);stroke-width:2}.protin{fill:none;stroke:var(--line);stroke-width:1.5}.pt{stroke:var(--ink);stroke-width:1.2}
+.pto{font:700 11px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}.pti{font:700 10px Nunito,sans-serif;fill:#2f7fe0;text-anchor:middle}
+.arm{stroke:var(--acc);stroke-width:4;stroke-linecap:round}.vtx{fill:var(--ink)}.vl{font:700 18px Fredoka,sans-serif;fill:var(--ink);text-anchor:middle}
+.arc{fill:none;stroke:#e8445a;stroke-width:3}.shp{fill:light-dark(#eef7ff,#1b2d4a);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}.shp2{stroke:var(--ink);stroke-width:2.5}
+.al{font:700 17px Fredoka,sans-serif;fill:#e8445a;text-anchor:middle}.dl{font:700 16px Fredoka,sans-serif;fill:var(--ink);text-anchor:middle}
+.gl{stroke:var(--line);stroke-width:1}.gc{fill:#2f7fe0}.sl{stroke:#e8445a;stroke-width:3;stroke-dasharray:8 6}
+.nf{fill:light-dark(#fff3e0,#3a2d1a);stroke:var(--ink);stroke-width:2}.nlab{font:700 20px Fredoka,sans-serif;fill:var(--ink);text-anchor:middle}.nlab.sm{font-size:13px}
+.sd{fill:light-dark(#eef7ff,#1b2d4a);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}.sdh{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:6 5}
+.ag{fill:var(--ma);stroke:var(--card);stroke-width:1.5}.agb{fill:none;stroke:var(--acc);stroke-width:4}
+.dtbl{border-collapse:collapse;font-size:16px;min-width:300px}.dtbl th,.dtbl td{border:2px solid var(--line);padding:8px 12px;text-align:left}.dtbl th{background:var(--bg)}.dtbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.ttl{text-align:center;font-weight:800;margin:0 0 6px}.qfig:has(.ttl){flex-direction:column;align-items:center}
+.ttl2{font:700 16px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}.lgg{stroke:var(--line);stroke-width:1}.lgy{font:600 12px Nunito,sans-serif;fill:var(--mute);text-anchor:end}
+.lgx{font:700 13px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}.lgl{fill:none;stroke:var(--acc);stroke-width:3}.lgp{fill:var(--acc);stroke:var(--card);stroke-width:2}
+.pie{stroke:var(--card);stroke-width:2}.pleg{font:700 15px Nunito,sans-serif;fill:var(--ink)}
+.pk{fill:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -148,6 +180,7 @@ input.right{border-color:var(--good)!important;background:var(--goodBg)!importan
   <h1 class="hello">Hi there! Where shall we explore?</h1>
   <p class="lead">Practice games for Singapore Primary 4 maths. Each world is a topic. Learn how it works, then take on the challenges to win points, stars and new ranks. All your points add up together.</p>
   <div class="worlds" id="worlds"></div>
+  <p class="small center" style="margin-top:18px">Topics follow the MOE 2021 Primary Mathematics syllabus for Primary 4.</p>
   <div class="foot"><button class="link" id="reset">Reset points</button></div>
 </section>
 <section id="world" hidden>
@@ -189,12 +222,15 @@ const fmt=(n,dp,ad)=>{const[a,b]=(n/10**dp).toFixed(ad).split('.');return a.repl
 const F=(q,n)=>fmt(n,q.dp,q.ad);
 const PLACE={'-2':'hundredths','-1':'tenths','0':'ones','1':'tens','2':'hundreds','3':'thousands','4':'ten thousands'};
 const RLV=[
+ {id:'place',name:'Place value',ex:'What is the 7 worth in 47,385?',gens:[gPV]},
+ {id:'compare',name:'Compare and order',ex:'Greatest, smallest, < and >',gens:[gCmp]},
+ {id:'pattern',name:'Patterns and estimates',ex:'35,400, 35,600, ? and ≈',gens:[gPat]},
  {id:'ten',name:'Nearest 10',lab:'10',ex:'4,372 → 4,370',vars:[{dp:0,u:10,a:11,b:9999}],ad:0},
  {id:'hun',name:'Nearest 100',lab:'100',ex:'4,372 → 4,400',vars:[{dp:0,u:100,a:101,b:99999}],ad:0},
  {id:'tho',name:'Nearest 1,000',lab:'1,000',ex:'26,512 → 27,000',vars:[{dp:0,u:1000,a:1001,b:99999}],ad:0},
  {id:'whole',name:'Nearest whole number',lab:'whole number',ex:'7.6 → 8',vars:[{dp:1,u:10,a:11,b:999},{dp:2,u:100,a:101,b:9999}],ad:0},
  {id:'tenth',name:'Nearest tenth',lab:'tenth (1 decimal place)',ex:'3.47 → 3.5',vars:[{dp:2,u:10,a:101,b:9999}],ad:1},
- {id:'mix',name:'Mountain mix',ex:'All five kinds, shuffled. The boss climb!',mix:true}
+ {id:'mix',name:'Mountain mix',ex:'Everything shuffled. The boss climb!',mix:true}
 ];
 const LB={ten:{u:10,dp:0,ad:0,low:4370},hun:{u:100,dp:0,ad:0,low:4300},tho:{u:1000,dp:0,ad:0,low:26000},whole:{u:10,dp:1,ad:0,low:70},tenth:{u:10,dp:2,ad:1,low:340}};
 function RQ(v,u,dp,ad,lab){const low=Math.floor(v/u)*u,high=low+u;return{v,u,dp,ad,lab,low,high,ans:(v-low)*2>=u?high:low}}
@@ -253,8 +289,86 @@ function roll(id,a,z,done){
   requestAnimationFrame(f)
 }
 let TYPE=false;
+/* ---- Numbers to 100,000 ---- */
+const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const w99=n=>n<20?ONES[n]:TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:'');
+const w999=n=>{const h=Math.floor(n/100),r=n%100;return(h?ONES[h]+' hundred':'')+(h&&r?' and ':'')+(r?w99(r):'')};
+function toWords(n){if(!n)return'zero';const th=Math.floor(n/1000),r=n%1000;let s=th?w999(th)+' thousand':'';if(r)s+=(th?(r<100?' and ':', '):'')+w999(r);return s}
+const E=x=>String(x).replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const PNM=['ones','tens','hundreds','thousands','ten thousands'];
+const uniqDigit=(n,k)=>{const s=String(n),d=+s[s.length-1-k];return d&&s.split('').filter(c=>+c===d).length===1};
+function otherDigits(d,n){const o=[...new Set(String(n).split('').map(Number).filter(x=>x!==d))];while(o.length<3){const x=rnd(0,9);if(x!==d&&!o.includes(x))o.push(x)}return o}
+function gPV(){
+  const v=rnd(0,3);let n,k;
+  if(v===0){do{n=rnd(10000,99999);k=rnd(0,4)}while(!uniqDigit(n,k));const d=+String(n)[4-k],A=d*10**k;
+    return mcqN({key:'pv'+n+k,ask:`In ${NM(n)}, what is the value of the digit <b>${d}</b>?`,big:NM(n),answer:A,wrong:[1,2,3,4].map(j=>d*10**((k+j)%5)),
+      explain:`The digit ${d} is in the <b>${PNM[k]}</b> place, so its value is ${d} × ${NM(10**k)} = <b>${NM(A)}</b>.`,hint:'Name the places from the right: ones, tens, hundreds, thousands, ten thousands.',review:`Value of ${d} in ${NM(n)}`})}
+  if(v===1){n=rnd(10000,99999);k=rnd(0,4);const d=+String(n)[4-k];
+    return mcq({key:'pd'+n+k,ask:`Which digit is in the <b>${PNM[k]}</b> place of ${NM(n)}?`,big:NM(n),answer:d,wrong:otherDigits(d,n),
+      explain:`Count places from the right: ones, tens, hundreds, thousands, ten thousands. The ${PNM[k]} digit is <b>${d}</b>.`,hint:'Start counting from the ones digit on the right.',review:`${PNM[k]} digit of ${NM(n)}`})}
+  if(v===2){const s=String(rnd(10000,99999)).split('');if(Math.random()<.6)s[rnd(1,4)]='0';n=+s.join('');const w=toWords(n);
+    return numQ({key:'pw'+n,ask:`Write in numerals:<br><b>${cap(w)}</b>`,answer:n,pts:10,explain:`${cap(w)} = <b>${NM(n)}</b>. Use 0 for any empty place.`,hint:'Write the thousands part first, then the hundreds, tens and ones. Use 0 for empty places.',review:cap(w)})}
+  let s;do{s=String(rnd(10000,99999)).split('');s[rnd(1,3)]='0'}while(s.filter(c=>c!=='0').length<3);n=+s.join('');
+  const parts=s.map((c,i)=>+c*10**(4-i)).filter(x=>x).map(NM).join(' + ');
+  const sw=(i,j)=>{const t=[...s];[t[i],t[j]]=[t[j],t[i]];return +t.join('')},noZero=+s.filter(c=>c!=='0').join('');
+  return mcqN({key:'pe'+n,ask:`Which number is equal to ${parts}?`,answer:n,wrong:[noZero,sw(1,2),sw(2,3),sw(3,4),sw(1,3)].filter(x=>x>=10000||x===noZero),
+    explain:`${parts} = <b>${NM(n)}</b>. The place with nothing in it gets a 0.`,hint:'Write each part in its place. Empty places get a 0.',review:parts})
+}
+function gCmp(){
+  const v=rnd(0,3);
+  if(v<=1){const base=String(rnd(20000,98765)).split(''),set=new Set([+base.join('')]);let g=0;
+    while(set.size<4&&g++<200){const t=[...base],i=rnd(0,4),j=rnd(0,4);[t[i],t[j]]=[t[j],t[i]];if(t[0]!=='0')set.add(+t.join(''))}
+    if(set.size<4)return gCmp();const arr=[...set];
+    if(v===0){const big=Math.random()<.5,A=big?Math.max(...arr):Math.min(...arr);
+      return mcqN({key:'cg'+arr.join(),ask:`Which is the <b>${big?'greatest':'smallest'}</b> number?`,answer:A,wrong:arr,
+        explain:`Compare digits from the left: ten thousands first, then thousands, then hundreds. From biggest to smallest: ${[...arr].sort((a,b)=>b-a).map(NM).join(', ')}. The ${big?'greatest':'smallest'} is <b>${NM(A)}</b>.`,
+        hint:'Compare the ten thousands digits first. If they are the same, compare the thousands.',review:`${big?'Greatest':'Smallest'} of ${arr.map(NM).join(', ')}`})}
+    const three=arr.slice(0,3),inc=Math.random()<.5,sep=inc?' < ':' > ',sorted=[...three].sort((a,b)=>inc?a-b:b-a),key=x=>x.map(NM).join(sep);
+    const perms=[[0,2,1],[1,0,2],[2,1,0],[1,2,0],[2,0,1]].map(p=>key(p.map(i=>sorted[i])));
+    return mcq({key:'co'+three.join(),ask:`Which shows the numbers in <b>${inc?'increasing':'decreasing'}</b> order?`,big:three.map(NM).join(', '),answer:key(sorted),wrong:perms,
+      explain:`${inc?'Increasing means smallest first':'Decreasing means greatest first'}: <b>${E(key(sorted))}</b>.`,hint:'Compare from the left, digit by digit.',review:`${inc?'Increasing':'Decreasing'} order`})}
+  if(v===2){const pool=shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,5),big=Math.random()<.5;let s=[...pool].sort((a,b)=>big?b-a:a-b);
+    if(!big&&s[0]===0){const i=s.findIndex(x=>x>0);[s[0],s[i]]=[s[i],s[0]]}const A=+s.join('');
+    return numQ({key:'cf'+pool.join(),ask:`Using all the digits below once, form the <b>${big?'greatest':'smallest'}</b> 5-digit number.`,big:pool.join('&nbsp;&nbsp;'),answer:A,pts:10,
+      explain:big?`Put the biggest digit in the ten thousands place, then the next biggest, and so on: <b>${NM(A)}</b>.`:`Put the smallest digit first${pool.includes(0)?', but a 5-digit number cannot start with 0, so use the smallest non-zero digit first and put 0 next':''}: <b>${NM(A)}</b>.`,
+      hint:big?'Biggest digit in the biggest place.':'Smallest digit first, but not 0.',review:`${big?'Greatest':'Smallest'} number from ${pool.join(', ')}`})}
+  let a,b;do{a=rnd(10000,99999);const t=String(a).split('');const i=rnd(2,4);t[i]=String(rnd(0,9));b=+t.join('')}while(a===b);
+  const A=a>b?'>':'<';
+  return mcq({key:'cs'+a+b,ask:`Which sign goes in the box?<br>${NM(a)} ☐ ${NM(b)}`,answer:A,wrong:['>','<','='],
+    explain:`The digits are the same until the first place where they differ. There, ${NM(a)} has ${a>b?'the bigger':'the smaller'} digit, so ${NM(a)} <b>${E(A)}</b> ${NM(b)}.`,
+    hint:'&gt; means "is greater than". &lt; means "is less than".',review:`${NM(a)} ☐ ${NM(b)}`})
+}
+function gPat(){
+  const v=rnd(0,2);
+  if(v===0){const s=pick([10,100,1000,200,500,250,2000,5000]),dir=Math.random()<.6?1:-1,start=dir>0?rnd(1000,99999-5*s):rnd(5*s+1000,99999),t=[0,1,2,3,4].map(i=>start+dir*i*s),m=rnd(1,4);
+    if(t.some(x=>x<1||x>99999))return gPat();const show=t.map((x,i)=>i===m?'?':NM(x)).join(', ');
+    return numQ({key:'pt'+start+s,ask:'What is the missing number in the pattern?',big:show,answer:t[m],pts:10,
+      explain:`Each number is ${NM(s)} ${dir>0?'more':'less'} than the one before. So the missing number is <b>${NM(t[m])}</b>.`,hint:'Find the difference between two numbers next to each other.',review:show})}
+  if(v===1){const k=pick([10,100,1000,10000]),more=Math.random()<.5,n=more?rnd(10000,99999-k):rnd(10000+k,99999),A=more?n+k:n-k;
+    return numQ({key:'pm'+n+k+more,ask:`What is ${NM(k)} ${more?'more':'less'} than ${NM(n)}?`,answer:A,pts:10,
+      explain:`${NM(n)} ${more?'+':'−'} ${NM(k)} = <b>${NM(A)}</b>. Start with the ${PNM[Math.round(Math.log10(k))]} digit, and regroup if it goes past 9 or below 0.`,hint:`Which place is ${NM(k)}? Change that digit.`,review:`${NM(k)} ${more?'more':'less'} than ${NM(n)}`})}
+  const u=pick([100,1000]),a=rnd(1000,9999),b=rnd(1000,9999),plus=Math.random()<.5||a<b,ra=Math.round(a/u)*u,rb=Math.round(b/u)*u,A=plus?ra+rb:ra-rb;
+  if(a%u===u/2||b%u===u/2)return gPat();
+  return numQ({key:'pe'+a+b,ask:`Estimate the value of ${NM(a)} ${plus?'+':'−'} ${NM(b)} by first rounding each number to the nearest ${NM(u)}.`,answer:A,
+    explain:`${NM(a)} ≈ ${NM(ra)} and ${NM(b)} ≈ ${NM(rb)}. So ${NM(a)} ${plus?'+':'−'} ${NM(b)} ≈ ${NM(ra)} ${plus?'+':'−'} ${NM(rb)} = <b>${NM(A)}</b>. (≈ means "is about".)`,
+    hint:`Round each number to the nearest ${NM(u)} first, then ${plus?'add':'subtract'}.`,review:`Estimate ${NM(a)} ${plus?'+':'−'} ${NM(b)}`})
+}
+let PVN=47385;
+const pvCard=()=>`<div class="card">
+  <h1>Numbers to 100,000</h1>
+  <p class="lead">Every digit has a <b>place</b> and a <b>value</b>. The same digit is worth more the further left it sits.</p>
+  <div class="pvc" id="pvc"></div>
+  <p class="say" id="pvsay"></p>
+  <div class="row"><button class="ghost" id="pvnew">New number</button></div></div>`;
+function drawPV(){
+  const s=String(PVN),L=['Ten thousands','Thousands','Hundreds','Tens','Ones'];
+  $('#pvc').innerHTML=s.split('').map((c,i)=>`<div class="pvcol"><span class="pvl">${L[i]}</span><b>${c}</b><span class="pvv">${NM(+c*10**(4-i))}</span></div>`).join('');
+  $('#pvsay').innerHTML=`<b>${NM(PVN)}</b> = ${s.split('').map((c,i)=>+c*10**(4-i)).filter(x=>x).map(NM).join(' + ')}<br>In words: ${cap(toWords(PVN))}`
+}
+
 function roundQ(L){
-  if(L.mix)L=pick(RLV.slice(0,5));
+  if(L.mix)L=pick(RLV.filter(l=>!l.mix));
+  if(L.gens)return pick(L.gens)();
   const r=genR(L),t=(r.v-r.low)/r.u,z=r.ans===r.high?1:0;
   return{key:'r'+r.v+'|'+r.u+'|'+r.dp,kind:TYPE?'num':'mcq',ask:`Round to the nearest <b>${r.lab}</b>`,
     big:st=>numHTML(r,st!=='pre'),vis:st=>hill(r,{id:'g',reveal:st!=='pre',ball:st!=='pre'}),
@@ -265,7 +379,7 @@ function roundQ(L){
     review:`${numHTML(r,false)} to the nearest ${r.lab}`}
 }
 let LL='hun';
-const roundLearn=()=>`<div class="card">
+const roundLearn=()=>pvCard()+`<div class="card">
   <h1>Which flag is closer?</h1>
   <p class="lead">Every number sits on a hill between two round numbers. If it is below halfway it rolls back to the lower flag. If it is halfway or past it, it rolls forward to the higher flag. Drag the slider and watch.</p>
   <div class="chips" id="lchips"></div>
@@ -281,7 +395,7 @@ const roundLearn=()=>`<div class="card">
 <div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
 function setLearn(id){
   LL=id;const b=LB[id],sl=$('#lslide');sl.min=1;sl.max=b.u-1;sl.step=1;sl.value=Math.round(b.u*.37);
-  $('#lchips').innerHTML=RLV.slice(0,5).map(l=>`<button class="chip${l.id===LL?' on':''}" data-l="${l.id}">${l.name}</button>`).join('');
+  $('#lchips').innerHTML=RLV.filter(l=>l.vars).map(l=>`<button class="chip${l.id===LL?' on':''}" data-l="${l.id}">${l.name}</button>`).join('');
   drawLearn()
 }
 function drawLearn(){
@@ -290,7 +404,7 @@ function drawLearn(){
   $('#lhill').innerHTML=hill(q,{id:'l',reveal:true,ball:true,win:q.ans===q.high?'high':'low'});
   setBall('l',(q.v-q.low)/q.u);$('#lsay').innerHTML=rexp(q)
 }
-function roundInit(){setLearn(LL);$('#lslide').addEventListener('input',drawLearn)}
+function roundInit(){drawPV();setLearn(LL);$('#lslide').addEventListener('input',drawLearn)}
 
 /* ================= FACTOR GARDEN ================= */
 const FAC=n=>{const a=[];for(let i=1;i<=n;i++)if(n%i===0)a.push(i);return a};
@@ -549,32 +663,41 @@ const PN=['ones','tens','hundreds','thousands','ten thousands','hundred thousand
 const PS=['O','T','H','Th','TTh','HTh'];
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const digs=n=>String(n).split('').reverse().map(Number);
-function addSteps(a,b){
-  const A=digs(a),Bd=digs(b),n=Math.max(A.length,Bd.length),st=[];let c=0;
+const DPN={0:PN,1:['tenths',...PN],2:['hundredths','tenths',...PN],3:['thousandths','hundredths','tenths',...PN]};
+function addSteps(a,b,P=PN,ml=1){
+  const A=digs(a),Bd=digs(b),n=Math.max(A.length,Bd.length,ml),st=[];let c=0;
   for(let i=0;i<n;i++){const x=A[i]||0,y=Bd[i]||0,s=x+y+c;
-    st.push({i,d:s%10,c:Math.floor(s/10),note:`${cap(PN[i])}: ${x} + ${y}${c?` + ${c} carried`:''} = ${s}. ${s>9?`Write ${s%10}, carry 1 to the ${PN[i+1]}.`:`Write ${s}.`}`});c=Math.floor(s/10)}
-  if(c)st.push({i:n,d:c,c:0,note:`Write the carried 1 in the ${PN[n]} place.`});
+    st.push({i,d:s%10,c:Math.floor(s/10),note:`${cap(P[i])}: ${x} + ${y}${c?` + ${c} carried`:''} = ${s}. ${s>9?`Write ${s%10}, carry 1 to the ${P[i+1]}.`:`Write ${s}.`}`});c=Math.floor(s/10)}
+  if(c)st.push({i:n,d:c,c:0,note:`Write the carried 1 in the ${P[n]} place.`});
   return st
 }
-function subSteps(a,b){
-  const T=digs(a),Bd=digs(b),st=[];
+function subSteps(a,b,P=PN,ml=1){
+  const T=digs(a),Bd=digs(b),st=[];while(T.length<ml)T.push(0);
   for(let i=0;i<T.length;i++){
     const y=Bd[i]||0;let note;
     if(T[i]<y){
       let j=i+1;while(T[j]===0)j++;T[j]--;for(let k=j-1;k>i;k--)T[k]=9;const was=T[i];T[i]+=10;
-      note=`${cap(PN[i])}: ${was} is smaller than ${y}, so regroup 1 from the ${PN[j]}${j>i+1?' (the 0 in between becomes 9)':''}. Now ${T[i]} − ${y} = ${T[i]-y}.`
-    }else note=`${cap(PN[i])}: ${T[i]} − ${y} = ${T[i]-y}.`;
+      note=`${cap(P[i])}: ${was} is smaller than ${y}, so regroup 1 from the ${P[j]}${j>i+1?' (the 0 in between becomes 9)':''}. Now ${T[i]} − ${y} = ${T[i]-y}.`
+    }else note=`${cap(P[i])}: ${T[i]} − ${y} = ${T[i]-y}.`;
     if(i===T.length-1&&T[i]-y===0&&i>0)note+=' (No need to write a 0 at the front.)';
     st.push({i,d:T[i]-y,top:[...T],note})
   }
   return st
 }
-function mulSteps(a,m){
-  const A=digs(a),st=[];let c=0;
+function mulSteps(a,m,P=PN,ml=1){
+  const A=digs(a),st=[];let c=0;while(A.length<ml)A.push(0);
   for(let i=0;i<A.length;i++){const p=A[i]*m+c;
-    st.push({i,d:p%10,c:Math.floor(p/10),note:`${cap(PN[i])}: ${A[i]} × ${m}${c?` + ${c} carried`:''} = ${p}. ${p>9?`Write ${p%10}, carry ${Math.floor(p/10)}.`:`Write ${p}.`}`});c=Math.floor(p/10)}
-  if(c)st.push({i:A.length,d:c,c:0,note:`Write the carried ${c} in the ${PN[A.length]} place.`});
+    st.push({i,d:p%10,c:Math.floor(p/10),note:`${cap(P[i])}: ${A[i]} × ${m}${c?` + ${c} carried`:''} = ${p}. ${p>9?`Write ${p%10}, carry ${Math.floor(p/10)}.`:`Write ${p}.`}`});c=Math.floor(p/10)}
+  if(c)st.push({i:A.length,d:c,c:0,note:`Write the carried ${c} in the ${P[A.length]} place.`});
   return st
+}
+function divSteps(a,d,P=PN,ml=1){
+  const s=String(a).padStart(ml,'0'),st=[];let r=0;
+  for(let j=0;j<s.length;j++){
+    const i=s.length-1-j,cur=r*10+ +s[j],q=Math.floor(cur/d),nr=cur%d;
+    st.push({i,d:q,c:nr,note:`${cap(P[i])}: ${r?`${r} carried and ${s[j]} make ${cur}. `:''}${cur} ÷ ${d} = ${q}${nr?` remainder ${nr}`:''}. Write ${q}${j===0&&q===0?' (or leave it blank)':''} on top.${nr&&j<s.length-1?` Carry ${nr} to the ${P[i-1]}.`:''}`});r=nr
+  }
+  return{st,q:Math.floor(a/d),r:a%d}
 }
 const colHTML=(a,b,op,ans)=>`<div class="colsum"><span>${NM(a)}</span><span><b>${op}</b>${NM(b)}</span><span class="rule"></span><span class="${ans==null?'cq':'ca'}">${ans==null?'?':NM(ans)}</span></div>`;
 const stepsHTML=st=>st.map(s=>s.note).join('<br>');
@@ -684,16 +807,56 @@ const OLV=[
  {id:'addsub',name:'Add and subtract',ex:'55,288 + 24,863',gens:[gAdd,gAdd,gSub,gSub]},
  {id:'mul1',name:'Times a 1-digit number',ex:'1,632 × 4',gens:[gMul1,gMul1,gMul1,gPlace]},
  {id:'mul2',name:'Times a 2-digit number',ex:'743 × 58',gens:[gMul2,gMul2,gSplit,gLess]},
- {id:'words',name:'Word problems',ex:'Marbles, savings, tickets and eggs',gens:[wTimes,wAlt,wMonth,wGroups,wSeeds,wTickets,wEggs]},
+ {id:'div',name:'Divide by a 1-digit number',ex:'4,536 ÷ 8 and remainders',gens:[gDiv,gDiv,gDiv,wDiv]},
+ {id:'words',name:'Word problems',ex:'Marbles, savings, tickets and eggs',gens:[wTimes,wAlt,wMonth,wGroups,wSeeds,wTickets,wEggs,wDiv]},
  {id:'mix',name:'Castle mix',ex:'Everything shuffled. The boss round!',mix:true}
 ];
-function opsQ(L){const g=L.mix?pick(pick(OLV.slice(0,4)).gens):pick(L.gens);return g()}
+function gDiv(){
+  const d=rnd(2,9),exact=Math.random()<.5,a=exact?d*rnd(Math.ceil(120/d),Math.floor(9999/d)):rnd(120,9999),{st,q,r}=divSteps(a,d),v=rnd(0,2);
+  const ex=stepsHTML(st)+`<br>So ${NM(a)} ÷ ${d} = <b>${NM(q)}</b>${r?` remainder <b>${r}</b>`:''}. Check: ${NM(q)} × ${d}${r?` + ${r}`:''} = ${NM(a)}.`;
+  const hint='Start from the left. Divide each digit, carry any remainder to the next digit.';
+  if(r===0)return numQ({key:'dv'+a+d,ask:`Work out ${NM(a)} ÷ ${d}`,big:`${NM(a)} ÷ ${d}`,answer:q,explain:ex,hint,review:`${NM(a)} ÷ ${d}`});
+  if(v===0)return Object.assign(numQ({key:'dr'+a+d,ask:`Divide ${NM(a)} by ${d}. Find the quotient and the remainder.`,big:`${NM(a)} ÷ ${d}`,answer:0,explain:ex,hint,review:`${NM(a)} ÷ ${d}`}),
+    {kind:'nums',answer:[q,r],labels:['Quotient','Remainder'],ansText:`${NM(q)} remainder ${r}`});
+  if(v===1)return numQ({key:'dm'+a+d,ask:`When ${NM(a)} is divided by ${d}, the remainder is ___.`,answer:r,pts:10,explain:ex,hint,review:`Remainder of ${NM(a)} ÷ ${d}`});
+  return numQ({key:'dq'+a+d,ask:`When ${NM(a)} is divided by ${d}, the quotient is ___.`,answer:q,explain:ex,hint,review:`Quotient of ${NM(a)} ÷ ${d}`})
+}
+function wDiv(){
+  const d=rnd(3,9),v=rnd(0,3),[A,pr]=pick(PEOPLE);
+  if(v===0){const q=rnd(110,999),n=q*d,th=pick(['stickers','marbles','beads','cards']);
+    return numQ({key:'ws'+n+d,ask:`${NM(n)} ${th} are shared equally among ${d} children. How many ${th} does each child get?`,answer:q,
+      explain:`Share equally, so divide: ${NM(n)} ÷ ${d}.<br>${stepsHTML(divSteps(n,d).st)}<br>Each child gets <b>${NM(q)}</b> ${th}.`,hint:'"Shared equally" means divide.',review:`${NM(n)} shared among ${d}`})}
+  let n;do{n=rnd(200,3999)}while(n%d===0);const q=Math.floor(n/d),r=n%d,it=pick([['eggs','boxes'],['muffins','boxes'],['pupils','vans'],['oranges','bags']]);
+  if(v===1)return numQ({key:'wb'+n+d,ask:`There are ${NM(n)} ${it[0]}. Each of the ${it[1]} can hold ${d} ${it[0]}. What is the least number of ${it[1]} needed to hold all the ${it[0]}?`,answer:q+1,
+    explain:`${NM(n)} ÷ ${d} = ${NM(q)} remainder ${r}. ${NM(q)} ${it[1]} are full, but the ${r} ${it[0]} left over need 1 more. So <b>${NM(q+1)}</b> ${it[1]} are needed.`,
+    hint:'Divide. If there is a remainder, think: do the leftovers need one more?',review:`${NM(n)} ${it[0]}, ${d} per ${it[1].slice(0,-1)}`});
+  if(v===2)return numQ({key:'wf'+n+d,ask:`${A} packs ${NM(n)} ${it[0]} into ${it[1]} of ${d}. How many ${it[1]} can ${pr} fill completely?`,answer:q,
+    explain:`${NM(n)} ÷ ${d} = ${NM(q)} remainder ${r}. Only <b>${NM(q)}</b> ${it[1]} are full. (${r} are left over.)`,hint:'Divide and look at the quotient.',review:`Full ${it[1]} from ${NM(n)}`});
+  return numQ({key:'wl'+n+d,ask:`${A} packs ${NM(n)} ${it[0]} into ${it[1]} of ${d}. How many ${it[0]} are left over?`,answer:r,pts:10,
+    explain:`${NM(n)} ÷ ${d} = ${NM(q)} remainder <b>${r}</b>. So ${r} ${it[0]} are left over.`,hint:'The left over amount is the remainder.',review:`Left over from ${NM(n)} ÷ ${d}`})
+}
+function drawDiv(){
+  const{st,q,r}=divSteps(CA,CB),s=String(CA),N=s.length,done=CK>=st.length,cur=done?-1:st[CK].i,qd={},rc={};
+  st.slice(0,CK).forEach(x=>{qd[x.i]=x.d;if(x.c&&x.i>0)rc[x.i-1]=x.c});
+  const cell=(t,cls)=>`<span class="${cls||''}">${t}</span>`;let h='',lead=true;
+  h+=cell('','cl');for(let i=N-1;i>=0;i--)h+=cell(PS[i],'cl'+(i===cur?' cur':''));
+  h+=cell('');for(let i=N-1;i>=0;i--){let t=qd[i]??'';if(t!==''){if(t===0&&lead&&i>0)t='';else lead=false}h+=cell(t,'cans'+(i===cur?' cur':''))}
+  h+=`<span></span><span class="crule" style="grid-column:2/-1"></span>`;
+  h+=cell('','cc');for(let i=N-1;i>=0;i--)h+=cell(rc[i]??'','cc');
+  h+=cell(`${CB})`,'cop');for(let i=N-1;i>=0;i--)h+=cell(s[N-1-i],i===cur?'cur':'');
+  const g=$('#cgrid');g.style.gridTemplateColumns=`1.6em repeat(${N},1.05em)`;g.innerHTML=h;
+  $('#csay').innerHTML=CK===0?`${NM(CA)} ÷ ${CB}. Division starts from the <b>left</b>, with the biggest place. Press <b>Next step</b>.`:st[CK-1].note+(done?`<br><b>Answer: ${NM(q)}${r?` remainder ${r}`:''}</b>`:'');
+  $('#cnext').disabled=done;$('#call').disabled=done;
+  $$('#cops .chip').forEach(b=>b.classList.toggle('on',b.dataset.co===CO))
+}
+
+function opsQ(L){const g=L.mix?pick(pick(OLV.filter(l=>!l.mix)).gens):pick(L.gens);return g()}
 /* learn: step-through column method + box model */
 let CO='add',CA=55288,CB=24863,CK=0,BA=953,BB=67;
 const opsLearn=()=>`<div class="card">
   <h1>The column method, one step at a time</h1>
-  <p class="lead">Line the numbers up by place value and always start with the <b>ones</b>. Press <b>Next step</b> to see each column worked out.</p>
-  <div class="chips" id="cops">${[['add','Add'],['sub','Subtract'],['mul','Multiply by 1 digit']].map(([v,t])=>`<button class="chip${CO===v?' on':''}" data-co="${v}">${t}</button>`).join('')}</div>
+  <p class="lead">Line the numbers up by place value. Add, subtract and multiply start with the <b>ones</b>; divide starts from the <b>left</b>. Press <b>Next step</b> to see each step worked out.</p>
+  <div class="chips" id="cops">${[['add','Add'],['sub','Subtract'],['mul','Multiply by 1 digit'],['div','Divide by 1 digit']].map(([v,t])=>`<button class="chip${CO===v?' on':''}" data-co="${v}">${t}</button>`).join('')}</div>
   <div class="center"><div class="cgrid" id="cgrid"></div></div>
   <p class="say" id="csay"></p>
   <div class="row"><button class="go" id="cnext">Next step</button><button class="ghost" id="call">Show all</button><button class="ghost" id="cnew">New numbers</button></div></div>
@@ -710,13 +873,14 @@ const opsLearn=()=>`<div class="card">
   <div class="step"><span class="n">12</span><h2>Months</h2><p>A year has 12 months. Half a year has 6 months.</p></div>
 </div>
 <div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
-const cSteps=()=>CO==='add'?addSteps(CA,CB):CO==='sub'?subSteps(CA,CB):mulSteps(CA,CB);
+const cSteps=()=>CO==='add'?addSteps(CA,CB):CO==='sub'?subSteps(CA,CB):CO==='div'?divSteps(CA,CB).st:mulSteps(CA,CB);
 const cRes=()=>CO==='add'?CA+CB:CO==='sub'?CA-CB:CA*CB;
 function newCol(){
-  if(CO==='add'){CA=rnd(10000,79999);CB=rnd(10000,99999-CA)}else if(CO==='sub'){CA=rnd(30000,99999);CB=rnd(10000,CA-1000)}else{CA=rnd(1000,9999);CB=rnd(3,9)}
+  if(CO==='add'){CA=rnd(10000,79999);CB=rnd(10000,99999-CA)}else if(CO==='sub'){CA=rnd(30000,99999);CB=rnd(10000,CA-1000)}else if(CO==='div'){CA=rnd(1000,9999);CB=rnd(3,9)}else{CA=rnd(1000,9999);CB=rnd(3,9)}
   CK=0;drawCol()
 }
 function drawCol(){
+  if(CO==='div')return drawDiv();
   const st=cSteps(),res=cRes(),N=Math.max(String(CA).length,String(CB).length,String(res).length),done=CK>=st.length;
   const A=digs(CA),Bd=digs(CB),cur=done?-1:st[CK].i,ans={},carry={};
   st.slice(0,CK).forEach(s=>{ans[s.i]=s.d;if(s.c)carry[s.i+1]=s.c});
@@ -741,7 +905,575 @@ function drawBox(){
   $('#boxsay').innerHTML=`${BA} × ${BB} = ${BA} × ${t} + ${BA} × ${o}<br>= ${NM(p1)} + ${NM(p2)} = <b>${NM(BA*BB)}</b>`
 }
 function opsInit(){drawCol();drawBox()}
-const castlePic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><circle cx="262" cy="24" r="12" class="s-sun"/><rect y="104" width="300" height="26" class="s-hill"/>${[[40,52,'1'],[100,40,'6'],[160,46,'3'],[220,58,'2']].map(([x,y,d])=>`<g><rect x="${x}" y="${y}" width="44" height="${104-y}" fill="#d9cfbf"/>${[0,1,2].map(i=>`<rect x="${x+i*16}" y="${y-9}" width="12" height="10" fill="#d9cfbf"/>`).join('')}<text x="${x+22}" y="${y+34}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="#14263a">${d}</text></g>`).join('')}<path d="M262,58 v-26 l18,6 l-18,6" stroke="#5b4630" stroke-width="3" fill="#ff7a1a"/><text x="281" y="96" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#14263a" text-anchor="end">× 4</text></svg>`;
+const castlePic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><circle cx="262" cy="24" r="12" class="s-sun"/><rect y="104" width="300" height="26" class="s-hill"/>${[[40,52,'1'],[100,40,'6'],[160,46,'3'],[220,58,'2']].map(([x,y,d])=>`<g><rect x="${x}" y="${y}" width="44" height="${104-y}" fill="#d9cfbf"/>${[0,1,2].map(i=>`<rect x="${x+i*16}" y="${y-9}" width="12" height="10" fill="#d9cfbf"/>`).join('')}<text x="${x+22}" y="${y+34}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="#14263a">${d}</text></g>`).join('')}<path d="M262,58 v-26 l18,6 l-18,6" stroke="#5b4630" stroke-width="3" fill="#ff7a1a"/><text x="268" y="100" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" class="pk">×4</text></svg>`;
+
+/* ================= FRACTION BAKERY ================= */
+const simp=(n,d)=>{const g=gcd(n,d);return[n/g,d/g]};
+const ftxt=(n,d)=>{[n,d]=simp(n,d);if(d===1)return String(n);const w=Math.floor(n/d),r=n%d;return w?`${w} ${r}/${d}`:`${r}/${d}`};
+const frH=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const txtH=s=>String(s).replace(/(\d+) (\d+)\/(\d+)/g,(m,w,a,b)=>`${w}${frH(a,b)}`).replace(/(\d+)\/(\d+)/g,(m,a,b)=>frH(a,b));
+const fH=(n,d)=>txtH(ftxt(n,d));
+const DEN={2:'halves',3:'thirds',4:'quarters',5:'fifths',6:'sixths',7:'sevenths',8:'eighths',9:'ninths',10:'tenths',12:'twelfths'};
+const okMixed=t=>{const m=String(t).match(/^(\d+) (\d+)\/(\d+)$/);return!m||(+m[2]>0&&+m[2]<+m[3])};
+function mcqF(o){if(o.wrong&&String(o.answer).includes(' '))o.wrong=o.wrong.filter(okMixed);return mcq(Object.assign({},o,{ansText:txtH(o.answer),show:txtH}))}
+function fracQ(o){return Object.assign({kind:'frac',pts:15,ansText:fH(o.answer[0],o.answer[1])},o)}
+function pies(n,d){
+  const c=Math.max(1,Math.ceil(n/d)),R=36,W=c*84;let s=`<svg viewBox="0 0 ${W} 84" width="${Math.min(W*1.5,540)}" role="img" aria-label="${c} circles in ${DEN[d]||d+' parts'}, ${n} parts shaded">`;
+  for(let k=0;k<c;k++){const cx=42+k*84,cy=42;for(let j=0;j<d;j++){const idx=k*d+j,a0=-Math.PI/2+j*2*Math.PI/d,a1=a0+2*Math.PI/d;
+    s+=`<path d="M${cx},${cy} L${(cx+R*Math.cos(a0)).toFixed(1)},${(cy+R*Math.sin(a0)).toFixed(1)} A${R},${R} 0 0 1 ${(cx+R*Math.cos(a1)).toFixed(1)},${(cy+R*Math.sin(a1)).toFixed(1)}Z" class="pz${idx<n?' on':''}"/>`}}
+  return s+'</svg>'
+}
+function barSVG(n,d,w=320){const cw=w/d;let s=`<svg viewBox="0 0 ${w+4} 40" width="${w+4}" aria-hidden="true">`;for(let i=0;i<d;i++)s+=`<rect x="${2+i*cw}" y="4" width="${cw}" height="32" class="pz${i<n?' on':''}"/>`;return s+'</svg>'}
+function dotsSVG(N,b,a){const per=N/b,cols=Math.min(per,6),rows=Math.ceil(per/cols),gw=cols*20+12,W=b*gw;let s=`<svg viewBox="0 0 ${W} ${rows*20+14}" width="${Math.min(W,540)}" role="img" aria-label="${N} dots in ${b} groups">`;
+  for(let g=0;g<b;g++){s+=`<rect x="${g*gw+2}" y="2" width="${gw-4}" height="${rows*20+10}" rx="8" class="grp"/>`;for(let k=0;k<per;k++)s+=`<circle cx="${g*gw+16+(k%cols)*20}" cy="${17+Math.floor(k/cols)*20}" r="7" class="dt${g<a?' on':''}"/>`}
+  return s+'</svg>'}
+const PAIRD=[[2,4],[2,6],[2,8],[2,10],[2,12],[3,6],[3,9],[3,12],[4,8],[4,12],[5,10],[6,12]];
+const coprimeTo=d=>{let r;do{r=rnd(1,d-1)}while(gcd(r,d)>1);return r};
+function fMix(){
+  const d=pick([2,3,4,5,6,7,8,9,10,12]),r=coprimeTo(d),w=rnd(1,4),n=w*d+r,v=rnd(0,3),M=`${w} ${r}/${d}`,I=`${n}/${d}`;
+  const wrongM=[`${w} ${d-r}/${d}`,`${w+1} ${r}/${d}`,`${r} ${w}/${d}`,`${w+2} ${r}/${d}`,`${w} ${r}/${n}`];
+  const exM=`${n} ÷ ${d} = ${w} remainder ${r}: that's ${w} whole${w>1?'s':''} and ${r} ${r>1?DEN[d]:DEN[d].replace(/ves$/,'f').replace(/s$/,'')} more. So ${frH(n,d)} = ${txtH(M)}.`;
+  if(v===0)return mcqF({key:'mi'+n+d,ask:`Express ${frH(n,d)} as a mixed number.`,answer:M,wrong:wrongM,explain:exM,hint:`How many wholes can you make? Divide ${n} by ${d}.`,review:`${n}/${d} as a mixed number`});
+  if(v===1)return mcqF({key:'mp'+n+d,ask:`Express ${txtH(M)} as an improper fraction.`,answer:I,wrong:[`${w*r+d}/${d}`,`${w+r}/${d}`,`${w*d}/${d}`,`${w*d-r}/${d}`,`${n}/${d+1}`],
+    explain:`${w} whole${w>1?'s':''} = ${w} × ${d} = ${w*d} ${DEN[d]}. Add ${r} more: ${w*d} + ${r} = ${n}. So ${txtH(M)} = ${frH(n,d)}.`,hint:`Each whole has ${d} ${DEN[d]}.`,review:`${M} as an improper fraction`});
+  if(v===2)return numQ({key:'mc'+n+d,ask:`How many ${DEN[d]} are there in ${txtH(M)}?`,answer:n,pts:10,explain:`${w} × ${d} = ${w*d} ${DEN[d]} in the wholes, plus ${r}: <b>${n}</b> ${DEN[d]}.`,hint:`Each whole is ${d} ${DEN[d]}.`,review:`${DEN[d]} in ${M}`});
+  const d2=pick([2,3,4,5,6,8]),r2=coprimeTo(d2),w2=rnd(1,3),n2=w2*d2+r2,M2=`${w2} ${r2}/${d2}`;
+  return mcqF({key:'ms'+n2+d2,ask:'Each circle is 1 whole. What mixed number is shaded?',fig:()=>pies(n2,d2),answer:M2,wrong:[`${w2} ${d2-r2}/${d2}`,`${w2+1} ${r2}/${d2}`,`${w2} ${r2}/${n2}`,`${r2} ${w2}/${d2}`,`${w2+1} ${d2-r2}/${d2}`],
+    explain:`${w2} circle${w2>1?'s are':' is'} fully shaded, and ${r2} out of ${d2} parts of the next one: ${txtH(M2)}. (That's also ${frH(n2,d2)}.)`,hint:'Count the fully shaded circles first.',review:'Shaded circles'})
+}
+function fEquiv(){
+  const d=pick([2,3,4,5,6]),k=rnd(2,4),D=d*k,a=coprimeTo(d),top=Math.random()<.6;
+  return numQ({key:'fe'+a+d+k+top,ask:`Find the missing number: ${frH(a,d)} = ${top?frH('☐',D):frH(a*k,'☐')}`,answer:top?a*k:D,pts:10,
+    explain:top?`${d} × ${k} = ${D}, so multiply the top by ${k} too: ${a} × ${k} = <b>${a*k}</b>.`:`${a} × ${k} = ${a*k}, so multiply the bottom by ${k} too: ${d} × ${k} = <b>${D}</b>.`,
+    hint:'Whatever you multiply the top by, multiply the bottom by the same number.',review:`${a}/${d} = ?`})
+}
+function fSet(){
+  const b=pick([3,4,5,6,8,9,10,12]),a=coprimeTo(b),N=b*rnd(2,10),u=N/b,A=a*u,v=rnd(0,3);
+  if(v===0)return numQ({key:'fs'+a+b+N,ask:`What is ${frH(a,b)} of ${N}?`,answer:A,pts:10,explain:`Split ${N} into ${b} equal parts: ${N} ÷ ${b} = ${u}. Take ${a} part${a>1?'s':''}: ${a} × ${u} = <b>${A}</b>.`,hint:`First find ${frH(1,b)} of ${N}.`,review:`${a}/${b} of ${N}`});
+  if(v===1){const[[P,pr],[Q]]=twoPeople(),th=pick(['marbles','stickers','stamps','sweets']),left=Math.random()<.5;
+    return numQ({key:'fw'+a+b+N+left,ask:`${P} had ${N} ${th}. ${cap(pr)} gave ${frH(a,b)} of them to ${Q}. How many ${th} did ${pr} ${left?'have left':'give away'}?`,answer:left?N-A:A,
+      explain:`${N} ÷ ${b} = ${u} in each part. ${cap(pr)} gave away ${a} part${a>1?'s':''}: ${a} × ${u} = ${A}.${left?` Left: ${N} − ${A} = <b>${N-A}</b>.`:` So <b>${A}</b>.`}`,
+      hint:`Find ${frH(1,b)} of ${N} first.`,review:`${a}/${b} of ${N} ${th}`})}
+  if(v===2)return mcqF({key:'wf'+A+N,ask:`What fraction of ${N} is ${A}? Give your answer in its simplest form.`,answer:ftxt(A,N),wrong:[ftxt(N-A,N),ftxt(A,N+A),ftxt(Math.max(1,A-u),N),ftxt(A+1,N+1)],
+    explain:`${A} out of ${N} is ${frH(A,N)}. Divide the top and bottom by ${gcd(A,N)}: ${fH(A,N)}.`,hint:'Write it as a fraction, then simplify.',review:`${A} as a fraction of ${N}`});
+  return mcqF({key:'fd'+a+b+N,ask:'What fraction of the dots are shaded? Give your answer in its simplest form.',fig:()=>dotsSVG(N,b,a),answer:ftxt(A,N),wrong:[ftxt(N-A,N),ftxt(A,N+A),`${a}/${N}`,ftxt(A,b*u+u)],
+    explain:`${A} of the ${N} dots are shaded: ${frH(A,N)} = ${fH(A,N)}. There are ${b} equal groups and ${a} are shaded, which also shows ${frH(a,b)}.`,hint:'Count the groups, then the shaded groups.',review:'Shaded dots'})
+}
+function fAddCore(){
+  const v=rnd(0,3);let A,B,dA,dB,op=Math.random()<.5?'+':'−';
+  if(v<=1){const[x,y]=Math.random()<.3?(z=>[z,z])(pick([5,7,8,9,10,12])):pick(PAIRD);const sw=Math.random()<.5;const d1=sw?y:x,d2=sw?x:y;A=[rnd(1,d1-1),d1];B=[rnd(1,d2-1),d2]}
+  else if(v===2){const d=pick([3,4,5,6,8,10,12]),W=rnd(1,3);A=[W*d,d];dA=String(W);B=[rnd(1,d-1),d];op='−'}
+  else{const[x,y]=pick(PAIRD),w=rnd(1,3),r=coprimeTo(x);A=[w*x+r,x];dA=`${w} ${r}/${x}`;B=[rnd(1,y-1),y]}
+  const D=lcm(A[1],B[1]),a=A[0]*(D/A[1]),b=B[0]*(D/B[1]);
+  if(op==='−'&&a<=b){if(v===2)return fAddCore();op='+'}
+  const N=op==='+'?a+b:a-b;
+  return{A,B,dA:dA||`${A[0]}/${A[1]}`,dB:`${B[0]}/${B[1]}`,op,D,a,b,N}
+}
+function fAdd(){
+  const c=fAddCore(),{A,B,op,D,a,b,N}=c,ans=simp(N,D),q=`${txtH(c.dA)} ${op} ${txtH(c.dB)}`;
+  const conv=[A[1]!==D?`${txtH(c.dA)} = ${frH(a,D)}`:'',B[1]!==D?`${frH(B[0],B[1])} = ${frH(b,D)}`:''].filter(Boolean);
+  const ex=`${conv.length?`Make the denominators the same (${D}ths): ${conv.join(', ')}.<br>`:''}${frH(a,D)} ${op} ${frH(b,D)} = ${frH(N,D)}${ftxt(N,D)!==`${N}/${D}`?` = <b>${fH(N,D)}</b>`:''}.`;
+  const o={key:'fa'+A+B+op,ask:`Work out. Give your answer in its simplest form.`,big:q,answer:ans,explain:ex,hint:'Change one fraction so both have the same denominator. Then add or subtract the numerators only.',review:`${c.dA} ${op} ${c.dB}`};
+  if(Math.random()<.6)return fracQ(o);
+  const s=ftxt(...ans);
+  return mcqF(Object.assign(o,{answer:s,wrong:[op==='+'?`${A[0]+B[0]}/${A[1]+B[1]}`:`${Math.abs(A[0]-B[0])||1}/${Math.abs(A[1]-B[1])||D}`,ftxt(N+1,D),ftxt(Math.max(1,N-1),D),op==='+'?ftxt(A[0]+B[0],D):ftxt(a+b,D)]}))
+}
+function fWord(){
+  const[x,y]=pick(PAIRD);let n1,n2;do{n1=rnd(1,x-1);n2=rnd(1,y-1)}while(n1*(y/x)+n2>=y||n1*(y/x)===n2);
+  const D=y,a=n1*(y/x),b=n2,v=rnd(0,2),[P,pr]=pick(PEOPLE);
+  const ctx=pick([
+    {what:'a bottle of juice',t1:`${P} drank ${frH(n1,x)} of a bottle of juice in the morning and ${frH(n2,y)} of it in the afternoon.`,alt:'What fraction of the juice did '+pr+' drink altogether?',more:'How much more of the juice did '+pr+' drink in the '+(a>b?'morning':'afternoon')+'?',left:'What fraction of the juice was left?'},
+    {what:'a cake',t1:`${P} ate ${frH(n1,x)} of a cake. ${cap(pr)} gave ${frH(n2,y)} of the cake to a friend.`,alt:'What fraction of the cake was eaten or given away altogether?',more:'What is the difference between the two fractions?',left:'What fraction of the cake was left?'},
+    {what:'a tank',t1:`A tank was empty. ${P} filled ${frH(n1,x)} of it with water in the first hour and another ${frH(n2,y)} of it in the second hour.`,alt:'What fraction of the tank was filled altogether?',more:'How much more of the tank was filled in the '+(a>b?'first':'second')+' hour?',left:'What fraction of the tank was still empty?'}]);
+  let N,ex,qq;
+  if(v===0){N=a+b;qq=ctx.alt;ex=`${frH(n1,x)} = ${frH(a,D)}. Altogether: ${frH(a,D)} + ${frH(b,D)} = ${frH(N,D)} = <b>${fH(N,D)}</b>.`}
+  else if(v===1){N=Math.abs(a-b);qq=ctx.more;ex=`${frH(n1,x)} = ${frH(a,D)}. Difference: ${frH(Math.max(a,b),D)} − ${frH(Math.min(a,b),D)} = ${frH(N,D)} = <b>${fH(N,D)}</b>.`}
+  else{N=D-a-b;qq=ctx.left;ex=`Used: ${frH(a,D)} + ${frH(b,D)} = ${frH(a+b,D)}. The whole is ${frH(D,D)}, so left: ${frH(D,D)} − ${frH(a+b,D)} = ${frH(N,D)} = <b>${fH(N,D)}</b>.`}
+  return fracQ({key:'fw'+n1+x+n2+y+v,ask:`${ctx.t1} ${qq}`,answer:simp(N,D),explain:ex,hint:v===2?'The whole thing is 1. Find the part used, then take it away from 1.':'Make the denominators the same first.',review:qq})
+}
+const FRLV=[
+ {id:'mixed',name:'Mixed and improper',ex:'11/4 = 2 3/4',gens:[fMix,fMix,fEquiv]},
+ {id:'set',name:'Fraction of a set',ex:'What is 3/5 of 40?',gens:[fSet]},
+ {id:'addsub',name:'Add and subtract',ex:'1/3 + 5/6',gens:[fAdd]},
+ {id:'fwords',name:'Fraction stories',ex:'Juice, cakes and tanks',gens:[fWord,fWord,fSet]},
+ {id:'mix',name:'Bakery mix',ex:'Everything shuffled. The boss round!',mix:true}];
+FRLV.forEach(l=>{if(l.ex)l.exH=txtH(l.ex)});
+function fracGen(L){const g=L.mix?pick(pick(FRLV.filter(l=>!l.mix)).gens):pick(L.gens);return g()}
+let FD=4,FNN=7,FBX=[1,3,1,6],FSX=[3,4,12];
+const fracLearn=()=>`<div class="card">
+  <h1>Mixed numbers and improper fractions</h1>
+  <p class="lead">An <b>improper fraction</b> has a top number as big as or bigger than the bottom. Group the pieces into wholes to make a <b>mixed number</b>.</p>
+  <div class="lab">Cut each cake into</div><div class="chips" id="fdch">${[2,3,4,5,6,8].map(d=>`<button class="chip${d===FD?' on':''}" data-fd="${d}">${DEN[d]}</button>`).join('')}</div>
+  <div class="numpick"><button class="rbtn" id="frm" aria-label="One piece less">−</button><output id="fnn"></output><button class="rbtn" id="frp" aria-label="One piece more">+</button></div>
+  <div class="qfig" id="fpies"></div><p class="say" id="fsay2"></p></div>
+<div class="card">
+  <h1>Adding fractions: make the pieces the same size</h1>
+  <p class="lead">You can only add pieces of the same size. Change one fraction so both have the same denominator, then add the top numbers.</p>
+  <div class="qfig col" id="fbars"></div><p class="say" id="fbsay"></p>
+  <div class="row"><button class="ghost" id="fbnew">New example</button></div></div>
+<div class="card">
+  <h1>Fraction of a set</h1>
+  <p class="lead">To find ${frH(3,4)} of 12, split the 12 into 4 equal groups, then take 3 of the groups.</p>
+  <div class="qfig" id="fset"></div><p class="say" id="fssay"></p>
+  <div class="row"><button class="ghost" id="fsnew">New example</button></div></div>
+<div class="steps">
+  <div class="step"><span class="n">1</span><h2>Simplest form</h2><p>Divide the top and bottom by the same number until you can't any more: ${frH(6,8)} = ${frH(3,4)}.</p></div>
+  <div class="step"><span class="n">2</span><h2>Same denominator</h2><p>Only add or subtract the top numbers. The bottom number stays the same.</p></div>
+  <div class="step"><span class="n">3</span><h2>The whole is 1</h2><p>"What fraction is left?" Take the used part away from 1 whole, like ${frH(8,8)}.</p></div>
+</div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+function drawPies(){
+  $('#fnn').innerHTML=frH(FNN,FD);$('#fpies').innerHTML=pies(FNN,FD);
+  const w=Math.floor(FNN/FD),r=FNN%FD;
+  $('#fsay2').innerHTML=`${frH(FNN,FD)} means ${FNN} ${DEN[FD]}. `+(FNN<FD?`That's less than 1 whole: a proper fraction.`:FNN%FD===0?`That's exactly ${w} whole${w>1?'s':''}.`:`${FNN} ÷ ${FD} = ${w} remainder ${r}, so ${frH(FNN,FD)} = <b>${w}${frH(r,FD)}</b>: ${w} whole${w>1?'s':''} and ${frH(r,FD)}.`)+(FNN>=FD&&gcd(r,FD)>1&&r?` In simplest form that's ${fH(FNN,FD)}.`:'');
+  $$('#fdch .chip').forEach(b=>b.classList.toggle('on',+b.dataset.fd===FD))
+}
+function drawBars(){
+  const[n1,d1,n2,d2]=FBX,D=lcm(d1,d2),a=n1*D/d1,b=n2*D/d2,N=a+b;
+  $('#fbars').innerHTML=`<div class="brow">${frH(n1,d1)} ${barSVG(n1,d1)}</div><div class="brow">${frH(n2,d2)} ${barSVG(n2,d2)}</div><div class="brow">${frH(a,D)} ${barSVG(a,D)}</div><div class="brow">${frH(N,D)} ${barSVG(Math.min(N,D),D)}${N>D?barSVG(N-D,D,140):''}</div>`;
+  $('#fbsay').innerHTML=`${frH(n1,d1)} + ${frH(n2,d2)}: the pieces are different sizes. ${d1} × ${D/d1} = ${D}, so ${frH(n1,d1)} = ${frH(a,D)} (same amount, smaller pieces).<br>Now ${frH(a,D)} + ${frH(b,D)} = ${frH(N,D)}${ftxt(N,D)!==`${N}/${D}`?` = <b>${fH(N,D)}</b>`:''}.`
+}
+function drawSet(){const[a,b,N]=FSX,u=N/b;$('#fset').innerHTML=dotsSVG(N,b,a);$('#fssay').innerHTML=`${N} ÷ ${b} = ${u} in each group. ${frH(a,b)} of ${N} = ${a} × ${u} = <b>${a*u}</b>.`}
+function fracInit(){drawPies();drawBars();drawSet()}
+const fracPic=(()=>{let s=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><rect y="96" width="300" height="34" fill="#e9c46a"/>`;
+  [[70,76,4,3],[160,70,6,5],[245,78,8,3]].forEach(([cx,cy,d,n])=>{const R=34;for(let j=0;j<d;j++){const a0=-Math.PI/2+j*2*Math.PI/d,a1=a0+2*Math.PI/d;s+=`<path d="M${cx},${cy} L${(cx+R*Math.cos(a0)).toFixed(1)},${(cy+R*Math.sin(a0)).toFixed(1)} A${R},${R} 0 0 1 ${(cx+R*Math.cos(a1)).toFixed(1)},${(cy+R*Math.sin(a1)).toFixed(1)}Z" fill="${j<n?'#f4a261':'#fff6e8'}" stroke="#7a4a24" stroke-width="2"/>`}});
+  return s+'</svg>'})();
+/* ================= DECIMAL DOCK ================= */
+const fx=(v,dp)=>{const s=(v/10**dp).toFixed(dp);const[a,b]=s.split('.');return NM(+a)+(b?'.'+b:'')};
+const trimD=s=>s.includes('.')?s.replace(/0+$/,'').replace(/\.$/,''):s;
+const fxt=(v,dp)=>trimD(fx(v,dp));
+const PLD=['thousandths','hundredths','tenths','ones','tens'];
+const padD=(s,m)=>{const k=s.includes('.')?s.split('.')[1].length:0;return s+(m&&!k?'<span class="ph">.</span>':'')+`<span class="ph">${'0'.repeat(m-k)}</span>`};
+const decCol=(a,b,op,ans)=>{const m=Math.max(...[a,b,ans||''].map(s=>s.includes('.')?s.split('.')[1].length:0));
+  return`<div class="colsum"><span>${padD(a,m)}</span><span><b>${op}</b>${padD(b,m)}</span><span class="rule"></span><span class="${ans==null?'cq':'ca'}">${ans==null?'?':padD(ans,m)}</span></div>`};
+function decQ(o){return Object.assign({kind:'num',pts:15},o)}
+function dPV(){
+  const v=rnd(0,2);
+  if(v<=1){let n,s,pos,d;do{n=rnd(1000,99999);s=fx(n,3).replace(/,/g,'');const digits=s.replace('.','');pos=rnd(0,Math.min(4,digits.length-1));d=+digits[digits.length-1-pos]}while(!d||s.replace('.','').split('').filter(c=>+c===d).length>1);
+    const S=fx(n,3),val=k=>k>=3?String(d*10**(k-3)):(d*10**(k-3)).toFixed(3-k);
+    if(v===0)return mcq({key:'dv'+n+pos,ask:`In ${S}, what is the value of the digit <b>${d}</b>?`,big:S,answer:val(pos),wrong:[0,1,2,3,4].filter(k=>k!==pos).map(val),
+      explain:`The digit ${d} is in the <b>${PLD[pos]}</b> place, so its value is <b>${val(pos)}</b>.`,hint:'After the decimal point come tenths, then hundredths, then thousandths.',review:`Value of ${d} in ${S}`});
+    return mcq({key:'dp'+n+pos,ask:`In ${S}, the digit <b>${d}</b> is in which place?`,big:S,answer:cap(PLD[pos]),wrong:PLD.filter((_,k)=>k!==pos).map(cap),
+      explain:`Read the places: tens, ones, then after the point tenths, hundredths, thousandths. ${d} is in the <b>${PLD[pos]}</b> place.`,hint:'The first digit after the decimal point is the tenths.',review:`Place of ${d} in ${S}`})}
+  const o=rnd(0,9),t=rnd(0,9),h=rnd(0,9),th=rnd(1,9),words=Math.random()<.5;if(!t&&!h)return dPV();
+  const val=(o*1000+t*100+h*10+th)/1000,parts=[o?String(o):'',t?(t/10).toFixed(1):'',h?(h/100).toFixed(2):'',(th/1000).toFixed(3)].filter(Boolean);
+  const wtxt=[o?`${o} one${o>1?'s':''}`:'',t?`${t} tenth${t>1?'s':''}`:'',h?`${h} hundredth${h>1?'s':''}`:'',`${th} thousandth${th>1?'s':''}`].filter(Boolean),wj=wtxt.length>1?wtxt.slice(0,-1).join(', ')+' and '+wtxt.slice(-1):wtxt[0];
+  return decQ({key:'db'+val,ask:`Write ${words?wj:parts.join(' + ')} as a decimal.`,answer:val,ansText:val.toFixed(3),pts:10,
+    explain:`Put each digit in its place: ones . tenths hundredths thousandths. ${t?'':'There are no tenths, so write 0 there. '}${h?'':'There are no hundredths, so write 0 there. '}The answer is <b>${val.toFixed(3)}</b>.`,hint:'Use 0 for any empty place.',review:words?wj:parts.join(' + ')})
+}
+function dConv(){
+  const v=rnd(0,1);
+  if(v===0){const d=pick([2,4,5,10,20,25,50]),a=coprimeTo(d),w=Math.random()<.3?rnd(1,5):0,T=10%d===0?10:100,k=T/d,val=w+a/d,txt=w?`${w} ${a}/${d}`:`${a}/${d}`;
+    return decQ({key:'fd'+txt,ask:`Express ${txtH(txt)} as a decimal.`,answer:val,ansText:trimD(val.toFixed(2)),pts:10,
+      explain:`Make the denominator ${T}: ${frH(a,d)} = ${frH(a*k,T)} = ${trimD((a/d).toFixed(2))}.${w?` Add the ${w} whole${w>1?'s':''}: <b>${trimD(val.toFixed(2))}</b>.`:''}`,hint:'Change the fraction to tenths or hundredths first.',review:`${txt} as a decimal`})}
+  const tenths=Math.random()<.35,w=Math.random()<.3?rnd(1,4):0;let x;do{x=tenths?rnd(1,9):rnd(1,99)}while(!tenths&&x%10===0||gcd(x,tenths?10:100)===1&&Math.random()<.5);
+  const den=tenths?10:100,S=(w+x/den).toFixed(tenths?1:2),A=ftxt(w*den+x,den),wr=[ftxt(w*den+x,tenths?100:1000),ftxt(w*den+den-x,den),ftxt(w*den+x+1,den),w?ftxt(x,den):ftxt(den+x,den)];
+  return mcqF({key:'df'+S,ask:`Express ${S} as a fraction in its simplest form.`,answer:A,wrong:wr,
+    explain:`${S} = ${w?`${w} and `:''}${x} ${tenths?'tenth':'hundredth'}${x>1?'s':''} = ${w?w:''}${frH(x,den)}. Simplify: <b>${txtH(A)}</b>.`,hint:`How many ${tenths?'tenths':'hundredths'} is it? Then simplify.`,review:`${S} as a fraction`})
+}
+function dCmp(){
+  const a=rnd(1,9);let b;do{b=rnd(1,9)}while(b===a);
+  const c=[a*100+b*10,a*100+b,a*10+b,b*100+a*10,b*100+a,b*10+a],arr=shuffle(c).slice(0,4),S=x=>fxt(x,3),v=rnd(0,1);
+  if(v===0){const big=Math.random()<.5,A=big?Math.max(...arr):Math.min(...arr);
+    return mcq({key:'dc'+arr.join(),ask:`Which is the <b>${big?'greatest':'smallest'}</b>?`,answer:S(A),wrong:arr.map(S),
+      explain:`Write them all with 3 decimal places: ${arr.map(x=>fx(x,3)).join(', ')}. Compare tenths first, then hundredths. The ${big?'greatest':'smallest'} is <b>${S(A)}</b>.`,
+      hint:'Add zeros so they all have 3 decimal places, then compare.',review:`${big?'Greatest':'Smallest'} of ${arr.map(S).join(', ')}`})}
+  const three=arr.slice(0,3),inc=Math.random()<.5,sep=inc?' < ':' > ',so=[...three].sort((x,y)=>inc?x-y:y-x),key=xs=>xs.map(S).join(sep);
+  return mcq({key:'do'+three.join(),ask:`Which shows the numbers in <b>${inc?'increasing':'decreasing'}</b> order?`,big:three.map(S).join(', '),answer:key(so),wrong:[[0,2,1],[1,0,2],[2,1,0],[1,2,0],[2,0,1]].map(p=>key(p.map(i=>so[i]))),
+    explain:`Write with 3 decimal places: ${three.map(x=>fx(x,3)).join(', ')}. ${inc?'Smallest first':'Greatest first'}: <b>${E(key(so))}</b>.`,hint:'Give them all the same number of decimal places first.',review:`${inc?'Increasing':'Decreasing'} order`})
+}
+function dRound(){
+  const k=rnd(0,2),u=10**(3-k);let v;do{v=rnd(1000,99999)}while(v%u===0);
+  const low=Math.floor(v/u)*u,ans=(v-low)*2>=u?low+u:low,dd=Math.floor(v/(u/10))%10,place=['the nearest whole number','1 decimal place','2 decimal places'][k],S=fx(v,3);
+  if(Math.random()<.25&&k>0){const A=fx(ans,3),tgt=(ans/1000).toFixed(k),cand=low+u/2+rnd(0,u/2-1),cands=[(ans-u/2-rnd(1,u/2))/1, ans+u/2+rnd(0,u/2), ans-u-rnd(0,u/2-1)].map(x=>fx(x,3));
+    const c=fx(ans-u/2+rnd(0,u-1),3);
+    return mcq({key:'dr2'+v+k,ask:`A number rounded to ${place} is ${tgt}. Which could be the number?`,answer:c,wrong:cands,
+      explain:`Numbers that round to ${tgt} go from ${fx(ans-u/2,3)} up to (but not including) ${fx(ans+u/2,3)}. Only <b>${c}</b> is in that range.`,hint:'Round each option and see which gives the right answer.',review:`Rounds to ${tgt} (${place})`})}
+  const T=(ans/1000).toFixed(k);
+  return decQ({key:'dr'+v+k,ask:`Round ${S} to ${place}.`,big:S,answer:ans/1000,ansText:T,pts:10,
+    explain:`Look at the digit after the ${['ones','tenths','hundredths'][k]} digit: it is ${dd}. ${dd>=5?'5 or more, so round up':'4 or less, so round down'}. ${S} ≈ <b>${T}</b>.${k===2&&T.endsWith('0')?' Keep the 0 to show 2 decimal places.':''}`,
+    hint:`Find the ${['ones','tenths','hundredths'][k]} digit, then look at the digit on its right.`,review:`${S} to ${place}`})
+}
+function dAddSub(){
+  const da=rnd(1,2),db=rnd(1,2),plus=Math.random()<.5,money=Math.random()<.3;
+  let a=da===1?rnd(11,999):rnd(110,9999),b=db===1?rnd(11,600):rnd(110,6000);if(money){a=rnd(500,9999);b=rnd(150,plus?3000:a-100)}
+  const A=money?a:a*10**(2-da),B=money?b:b*10**(2-db);if(!plus&&B>=A)return dAddSub();
+  const R=plus?A+B:A-B,sa=money?fx(A,2):fx(a,da),sb=money?fx(B,2):fx(b,db),sr=money?fx(R,2):fxt(R,2);
+  const steps=(plus?addSteps(A,B,DPN[2],3):subSteps(A,B,DPN[2],3));
+  const ex=`Line up the decimal points${da!==db&&!money?` (write ${da<db?sa:sb} as ${da<db?fx(A,2):fx(B,2)})`:''}.<br>${stepsHTML(steps)}<br>Answer: <b>${money?'$':''}${sr}</b>.`;
+  if(money){const[P,pr]=pick(PEOPLE),item=pick(['a book','a bag','a toy car','a box of crayons']);
+    const ask=plus?`${P} spent $${sa} on ${item} and $${sb} on lunch. How much did ${pr} spend altogether?`:`${P} had $${sa}. ${cap(pr)} spent $${sb} on ${item}. How much money did ${pr} have left?`;
+    return Object.assign(decQ({key:'dm'+A+B+plus,ask,answer:R/100,explain:ex,hint:'Line up the decimal points, then add or subtract like whole numbers.',review:ask}),{ansText:'$'+sr})}
+  return decQ({key:'da'+A+B+plus,ask:`Work out the ${plus?'sum':'difference'}`,big:st=>decCol(sa,sb,plus?'+':'−',st==='done'?sr:null),answer:R/100,ansText:sr,explain:ex,
+    hint:'Line up the decimal points. Fill empty places with 0.',review:`${sa} ${plus?'+':'−'} ${sb}`})
+}
+function dMulDiv(){
+  const v=rnd(0,4);
+  if(v===0){const dp=rnd(1,2),a=rnd(101,dp===1?999:9999),m=rnd(2,9),R=a*m,sa=fx(a,dp),sr=fxt(R,dp);
+    return decQ({key:'dx'+a+m+dp,ask:'Work out the product',big:st=>decCol(sa,String(m),'×',st==='done'?sr:null),answer:R/10**dp,ansText:sr,
+      explain:`Multiply as if there were no decimal point, then put it back: the answer has ${dp} decimal place${dp>1?'s':''}.<br>${stepsHTML(mulSteps(a,m,DPN[dp],dp+1))}<br>${sa} × ${m} = <b>${sr}</b>.`,hint:`Multiply like whole numbers. The answer has ${dp} decimal place${dp>1?'s':''}.`,review:`${sa} × ${m}`})}
+  if(v===1){const dp=rnd(1,2),m=rnd(2,9),q=rnd(11,dp===1?999:1999),a=q*m,sa=fx(a,dp),sq=fxt(q,dp);
+    return decQ({key:'dd'+a+m,ask:`Work out ${sa} ÷ ${m}`,big:`${sa} ÷ ${m}`,answer:q/10**dp,ansText:sq,
+      explain:`Divide from the left, and keep the decimal point in line.<br>${stepsHTML(divSteps(a,m,DPN[dp],dp+1).st)}<br>${sa} ÷ ${m} = <b>${sq}</b>.`,hint:'Divide like whole numbers. The decimal point in the answer goes straight above the one in the number.',review:`${sa} ÷ ${m}`})}
+  if(v===2){const d=pick([2,4,5,8]);let a;do{a=rnd(1,40)}while(a%d===0);const val=a/d,S=trimD(val.toFixed(3)),dp=(S.split('.')[1]||'').length,n=a*10**dp;
+    return decQ({key:'dw'+a+d,ask:`Divide ${a} by ${d}. Give your answer as a decimal.`,answer:val,ansText:S,
+      explain:`Write ${a} as ${a}.${'0'.repeat(dp)} and keep dividing.<br>${stepsHTML(divSteps(n,d,DPN[dp],dp+1).st)}<br>${a} ÷ ${d} = <b>${S}</b>.`,hint:`Write ${a} as ${a}.00 so you can keep dividing.`,review:`${a} ÷ ${d}`})}
+  if(v===3){const d=pick([3,6,7,9]);let a;do{a=rnd(10,99)}while(a%d===0||(a*1000)%d===0);const k=rnd(1,2),t=Math.floor(a*10**(k+1)/d),r=Math.floor((t+5)/10),S=(r/10**k).toFixed(k),long=(Math.floor(a*1000/d)/1000).toFixed(3);
+    return decQ({key:'dq'+a+d+k,ask:`Divide ${a} by ${d}. Round your answer to ${k===1?'1 decimal place':'2 decimal places'}.`,answer:r/10**k,ansText:S,
+      explain:`${a} ÷ ${d} = ${long}… Divide to ${k+1} decimal places, then round: the digit after the ${k===1?'tenths':'hundredths'} is ${t%10}, so round ${t%10>=5?'up':'down'}. Answer: <b>${S}</b>.`,hint:`Work out ${k+1} decimal places, then round.`,review:`${a} ÷ ${d} to ${k} d.p.`})}
+  const[P,pr]=pick(PEOPLE);
+  if(Math.random()<.5){const p=rnd(105,995),n=rnd(3,9),R=p*n,it=pick(['pen','file','muffin','notebook']);
+    return Object.assign(decQ({key:'wp'+p+n,ask:`Each ${it} costs $${fx(p,2)}. How much do ${n} ${it}s cost?`,answer:R/100,explain:`${n} equal groups, so multiply: $${fx(p,2)} × ${n} = <b>$${fx(R,2)}</b>.<br>${stepsHTML(mulSteps(p,n,DPN[2],3))}`,hint:'Multiply the cost of one by how many.',review:`${n} × $${fx(p,2)}`}),{ansText:'$'+fx(R,2)})}
+  const n=rnd(3,8),q=rnd(12,99),L=q*n;
+  return Object.assign(decQ({key:'wr'+L+n,ask:`${P} cut a ribbon ${fx(L,1)} m long into ${n} equal pieces. How long is each piece?`,answer:q/10,unit:'m',explain:`Divide: ${fx(L,1)} ÷ ${n}.<br>${stepsHTML(divSteps(L,n,DPN[1],2).st)}<br>Each piece is <b>${fxt(q,1)} m</b>.`,hint:'Equal pieces: divide.',review:`${fx(L,1)} m ÷ ${n}`}),{ansText:fxt(q,1)+' m'})
+}
+const DLV=[
+ {id:'dplace',name:'Place value and converting',ex:'0.45 = 9/20',gens:[dPV,dPV,dConv,dCmp]},
+ {id:'dround',name:'Rounding decimals',ex:'6.547 ≈ 6.55',gens:[dRound]},
+ {id:'daddsub',name:'Add and subtract',ex:'12.5 + 3.47',gens:[dAddSub]},
+ {id:'dmuldiv',name:'Multiply and divide',ex:'4.56 × 7 and 25.2 ÷ 6',gens:[dMulDiv]},
+ {id:'mix',name:'Dock mix',ex:'Everything shuffled. The boss round!',mix:true}];
+DLV[0].exH=txtH(DLV[0].ex);
+function decGen(L){const g=L.mix?pick(pick(DLV.filter(l=>!l.mix)).gens):pick(L.gens);return g()}
+let DVN=42358,DLx=247;
+const decLearn=()=>`<div class="card">
+  <h1>Decimals up to 3 places</h1>
+  <p class="lead">After the decimal point come <b>tenths</b>, <b>hundredths</b> and <b>thousandths</b>. Each place is 10 times smaller than the one on its left.</p>
+  <div class="pvc" id="dpvc"></div><p class="say" id="dpvsay"></p>
+  <div class="row"><button class="ghost" id="dpvnew">New number</button></div></div>
+<div class="card">
+  <h1>Zoom in on the number line</h1>
+  <p class="lead">Drag the slider. The bottom line zooms in between two tenths, so you can see which tenth and which whole number the decimal is closest to.</p>
+  <div class="qfig col" id="dzoom"></div><input type="range" id="dzs" min="201" max="299" aria-label="Move the decimal"><p class="say" id="dzsay"></p></div>
+<div class="steps">
+  <div class="step"><span class="n">.</span><h2>Line up the points</h2><p>When adding or subtracting, the decimal points go in a straight line. Fill gaps with 0: 12.5 = 12.50.</p></div>
+  <div class="step"><span class="n">×</span><h2>Multiplying</h2><p>Multiply like whole numbers. The answer has the same number of decimal places as the decimal.</p></div>
+  <div class="step"><span class="n">÷</span><h2>Dividing</h2><p>Divide from the left. Put the decimal point in the answer straight above the one in the number.</p></div>
+  <div class="step"><span class="n">≈</span><h2>Rounding</h2><p>Look at the digit just after the place you round to: 5 or more rounds up.</p></div>
+</div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+function drawDPV(){
+  const s=(DVN/1000).toFixed(3),[ip,fp]=s.split('.'),L=[...(ip.length>1?['Tens']:[]),'Ones'],cols=[];
+  ip.split('').forEach((c,i)=>cols.push([L[i],c,String(+c*10**(ip.length-1-i))]));
+  const FL=['Tenths','Hundredths','Thousandths'];
+  $('#dpvc').innerHTML=cols.map(c=>`<div class="pvcol"><span class="pvl">${c[0]}</span><b>${c[1]}</b><span class="pvv">${c[2]}</span></div>`).join('')+`<div class="pvdot">.</div>`+fp.split('').map((c,i)=>`<div class="pvcol f"><span class="pvl">${FL[i]}</span><b>${c}</b><span class="pvv">${(+c/10**(i+1)).toFixed(i+1)}</span></div>`).join('');
+  const parts=[...cols.map(c=>+c[2]).filter(x=>x).map(String),...fp.split('').map((c,i)=>+c?(+c/10**(i+1)).toFixed(i+1):'').filter(Boolean)];
+  $('#dpvsay').innerHTML=`<b>${s}</b> = ${parts.join(' + ')}<br>= ${+ip?ip:''}${frH(+fp,1000)}${+ip?` (${ip} and ${+fp} thousandths)`:` (${+fp} thousandths)`}`
+}
+function drawZoom(){
+  const v=DLx,W=480,t0=Math.floor(v/10)*10;let s=`<svg viewBox="0 0 ${W} 170" width="${W}" role="img" aria-label="Number line zoom">`;
+  const line=(y,a,b,step,lab,val)=>{let g=`<line x1="20" y1="${y}" x2="${W-20}" y2="${y}" class="nl"/>`;const n=(b-a)/step;
+    for(let i=0;i<=n;i++){const x=20+i*(W-40)/n,big=i===0||i===n||(n===100?i%10===0:false);g+=`<line x1="${x}" y1="${y-(big?10:6)}" x2="${x}" y2="${y+(big?10:6)}" class="nl"/>`;if(lab(i,n))g+=`<text x="${x}" y="${y+28}" class="nlt">${lab(i,n)}</text>`}
+    const px=20+(val-a)/(b-a)*(W-40);g+=`<path d="M${px-8},${y-24} L${px+8},${y-24} L${px},${y-10}Z" class="nlm"/>`;return g};
+  s+=line(40,200,300,10,(i)=>(2+i/10).toFixed(1),v);
+  const x0=20+(t0-200)/100*(W-40),x1=x0+(W-40)/10;s+=`<path d="M${x0},52 L20,110 M${x1},52 L${W-20},110" class="zl"/>`;
+  s+=line(120,t0,t0+10,1,(i)=>i===0||i===10?((t0+i)/100).toFixed(1):((t0+i)/100).toFixed(2),v);
+  $('#dzoom').innerHTML=s+'</svg>';
+  const r1=Math.round(v/10)/10,rw=Math.round(v/100);
+  $('#dzsay').innerHTML=`<b>${(v/100).toFixed(2)}</b> is between ${(t0/100).toFixed(1)} and ${((t0+10)/100).toFixed(1)}. ${v%10>=5?'It is halfway or past, so':'It is closer to '+(t0/100).toFixed(1)+', so'} to 1 decimal place it rounds to <b>${r1.toFixed(1)}</b>. To the nearest whole number it rounds to <b>${rw}</b>.`
+}
+function decInit(){drawDPV();const z=$('#dzs');z.value=DLx;z.addEventListener('input',()=>{DLx=+z.value;drawZoom()});drawZoom()}
+const decPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><rect y="92" width="300" height="38" fill="#3a86c8"/><rect x="20" y="40" width="260" height="34" rx="4" fill="#ffd23f" stroke="#7a5a00" stroke-width="2"/>${Array.from({length:21},(_,i)=>`<line x1="${30+i*12}" y1="40" x2="${30+i*12}" y2="${i%10===0?64:i%5===0?58:52}" stroke="#7a5a00" stroke-width="2"/>`).join('')}<text x="30" y="88" font-family="Fredoka,sans-serif" font-weight="700" font-size="14" class="pk" text-anchor="middle">2</text><text x="150" y="88" font-family="Fredoka,sans-serif" font-weight="700" font-size="14" class="pk" text-anchor="middle">2.5</text><text x="270" y="88" font-family="Fredoka,sans-serif" font-weight="700" font-size="14" class="pk" text-anchor="middle">3</text><path d="M201,30 l8,0 l-4,10z" fill="#ff7a1a"/><text x="205" y="24" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" class="pk" text-anchor="middle">2.73</text></svg>`;
+/* ================= SHAPE STUDIO ================= */
+const RAD=Math.PI/180,P2=(cx,cy,r,deg)=>[cx+r*Math.cos(deg*RAD),cy-r*Math.sin(deg*RAD)];
+const svgW=(w,h,inner,lab='Figure',px)=>`<svg viewBox="0 0 ${w} ${h}" width="${px||w}" role="img" aria-label="${lab}">${inner}</svg>`;
+function protSVG(x,base,showAns){
+  const cx=200,cy=200,R=170;let s=`<path d="M${cx-R},${cy} A${R},${R} 0 0 1 ${cx+R},${cy} Z" class="prot"/><path d="M${cx-60},${cy} A60,60 0 0 1 ${cx+60},${cy}" class="protin"/>`;
+  for(let a=0;a<=180;a+=5){const big=a%10===0,[x1,y1]=P2(cx,cy,R,a),[x2,y2]=P2(cx,cy,R-(big?14:8),a);s+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" class="pt"/>`;
+    if(big){const[ox,oy]=P2(cx,cy,R-26,a),[ix,iy]=P2(cx,cy,R-46,a);s+=`<text x="${ox.toFixed(1)}" y="${(oy+4).toFixed(1)}" class="pto">${180-a}</text><text x="${ix.toFixed(1)}" y="${(iy+4).toFixed(1)}" class="pti">${a}</text>`}}
+  const b0=base==='right'?0:180,b1=base==='right'?x:180-x,[ax,ay]=P2(cx,cy,R+18,b0),[bx,by]=P2(cx,cy,R+18,b1),[lx,ly]=P2(cx,cy,R+22,b1),[mx,my]=P2(cx,cy,R+22,b0);
+  s+=`<line x1="${cx}" y1="${cy}" x2="${ax.toFixed(1)}" y2="${ay.toFixed(1)}" class="arm"/><line x1="${cx}" y1="${cy}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" class="arm"/><circle cx="${cx}" cy="${cy}" r="4" class="vtx"/>`;
+  s+=`<text x="${lx.toFixed(1)}" y="${(ly+5).toFixed(1)}" class="vl">P</text><text x="${(mx+(base==='right'?0:0)).toFixed(1)}" y="${(my-8).toFixed(1)}" class="vl">R</text><text x="${cx}" y="${cy+22}" class="vl">Q</text>`;
+  if(showAns){const a0=Math.min(b0,b1),a1=Math.max(b0,b1),[p0x,p0y]=P2(cx,cy,34,a0),[p1x,p1y]=P2(cx,cy,34,a1);s+=`<path d="M${p0x.toFixed(1)},${p0y.toFixed(1)} A34,34 0 0 0 ${p1x.toFixed(1)},${p1y.toFixed(1)}" class="arc"/>`}
+  return svgW(420,236,`<g transform="translate(10,8)">${s}</g>`,'Protractor measuring angle PQR',420)
+}
+function arcAt(V,U,Wp,r=24){const a1=Math.atan2(-(U[1]-V[1]),U[0]-V[0]),a2=Math.atan2(-(Wp[1]-V[1]),Wp[0]-V[0]);let d=a2-a1;while(d<0)d+=2*Math.PI;const sweep=d>Math.PI;
+  const s=sweep?a2:a1,e=sweep?a1:a2;const p=a=>[V[0]+r*Math.cos(a),V[1]-r*Math.sin(a)];const[x0,y0]=p(s),[x1,y1]=p(e);return`M${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 0 0 ${x1.toFixed(1)},${y1.toFixed(1)}`}
+function gAngle(){
+  const v=rnd(0,4);
+  if(v<=1){let x;do{x=rnd(3,35)*5}while(x===90);const base=Math.random()<.5?'right':'left';
+    return mcq({key:'pa'+x+base,ask:'Use the protractor. What is the size of ∠PQR?',fig:st=>protSVG(x,base,st==='done'),answer:x+'°',wrong:[(180-x)+'°',(x+10)+'°',(x-10)+'°',(180-x+10)+'°'],
+      explain:`Arm QR lies on the 0° line on the ${base==='right'?'<b>inner</b> scale (0 starts on the right)':'<b>outer</b> scale (0 starts on the left)'}. Follow that scale to arm QP: <b>${x}°</b>. ${x<90?'It is smaller than a right angle, which checks out.':'It is bigger than a right angle, which checks out.'}`,
+      hint:'Find the scale that reads 0 on arm QR, and use only that scale.',review:'Reading a protractor'})}
+  if(v===2){const t=pick([[1,4,90],[1,2,180],[3,4,270],[1,1,360]]),lab=t[0]===1&&t[1]===1?'a complete turn':`a ${frH(t[0],t[1])} turn`;
+    return mcq({key:'tn'+t[2],ask:`How many degrees are there in ${lab}?`,answer:t[2]+'°',wrong:['90°','180°','270°','360°','45°'],
+      explain:`A complete turn is 360°. A ${frH(1,4)} turn is a right angle, 90°. So ${lab} is <b>${t[2]}°</b>.`,hint:'A complete turn is 360°.',review:`Degrees in ${t[0]}/${t[1]} turn`})}
+  if(v===3){let x;do{x=rnd(2,35)*5}while(x===90);const ty=x<90?'Acute angle':x<180?'Obtuse angle':'Straight angle';
+    return mcq({key:'cl'+x,ask:`An angle measures ${x}°. What kind of angle is it?`,answer:ty,wrong:['Acute angle','Right angle','Obtuse angle','Straight angle'],
+      explain:`Acute angles are smaller than 90°. A right angle is exactly 90°. Obtuse angles are between 90° and 180°. ${x}° is an <b>${ty.toLowerCase()}</b>.`,hint:'Compare it with 90°.',review:`${x}° angle type`})}
+  const pts=pick([[[60,40],[300,30],[330,190],[40,170]],[[100,30],[320,60],[280,200],[50,160]],[[70,60],[250,20],[340,180],[90,200]]]),L=['A','B','C','D'],k=rnd(0,3);
+  const nm=i=>`∠${L[(i+3)%4]}${L[i]}${L[(i+1)%4]}`;
+  return mcq({key:'nm'+k+pts[0],ask:'Name the marked angle.',fig:()=>svgW(380,240,`<polygon points="${pts.map(p=>p.join(',')).join(' ')}" class="shp"/><path d="${arcAt(pts[k],pts[(k+3)%4],pts[(k+1)%4],26)}" class="arc"/>${pts.map((p,i)=>{const c=[pts.reduce((s,q)=>s+q[0],0)/4,pts.reduce((s,q)=>s+q[1],0)/4],dx=p[0]-c[0],dy=p[1]-c[1],m=Math.hypot(dx,dy);return`<text x="${(p[0]+dx/m*18).toFixed(0)}" y="${(p[1]+dy/m*18+6).toFixed(0)}" class="vl">${L[i]}</text>`}).join('')}`,'Quadrilateral ABCD with a marked angle',380),
+    answer:nm(k),wrong:[0,1,2,3].filter(i=>i!==k).map(nm),
+    explain:`The marked angle is at <b>${L[k]}</b>, between ${L[(k+3)%4]}${L[k]} and ${L[k]}${L[(k+1)%4]}. The vertex letter goes in the middle: <b>${nm(k)}</b> (or ∠${L[(k+1)%4]}${L[k]}${L[(k+3)%4]}).`,hint:'The letter of the corner goes in the middle.',review:'Naming an angle'})
+}
+function rectFig(a,two,b){
+  const A=[40,30],B=[360,30],C=[360,210],D=[40,210];let s=`<polygon points="40,30 360,30 360,210 40,210" class="shp"/>`;
+  const ray=(deg)=>{const t=Math.tan(deg*RAD),yAtRight=30+320*t;return yAtRight<=210?[360,yAtRight]:[40+180/t,210]};
+  const E=ray(a);s+=`<line x1="40" y1="30" x2="${E[0].toFixed(1)}" y2="${E[1].toFixed(1)}" class="shp2"/>`;
+  const lab=(deg,r,t)=>{const[x,y]=[40+r*Math.cos(deg*RAD),30+r*Math.sin(deg*RAD)];return`<text x="${x.toFixed(0)}" y="${(y+5).toFixed(0)}" class="al">${t}</text>`};
+  s+=lab(a/2,70,`${a}°`);
+  if(two){const F=ray(a+b);s+=`<line x1="40" y1="30" x2="${F[0].toFixed(1)}" y2="${F[1].toFixed(1)}" class="shp2"/>`+lab(a+b/2,92,`${b}°`)+lab((a+b+90)/2,60,'x')}
+  else s+=lab((a+90)/2,60,'x');
+  s+=`<text x="26" y="24" class="vl">A</text><text x="372" y="24" class="vl">B</text><text x="372" y="230" class="vl">C</text><text x="26" y="230" class="vl">D</text>`;
+  return svgW(400,240,s,'Rectangle ABCD with lines from A',400)
+}
+function gRect(){
+  const v=rnd(0,3);
+  if(v<=1){const two=v===1,a=rnd(two?12:15,two?40:72),b=two?rnd(10,80-a):0,x=90-a-b,sq=Math.random()<.5;
+    return Object.assign(numQ({key:'ra'+a+b,ask:`ABCD is a ${sq?'square':'rectangle'}. Find ∠x.`,fig:()=>rectFig(a,two,b),answer:x,pts:10,unit:'°',
+      explain:`Every angle of a ${sq?'square':'rectangle'} is 90°, so ∠DAB = 90°. ∠x = 90° − ${a}°${two?` − ${b}°`:''} = <b>${x}°</b>.`,hint:`What is the size of each corner angle in a ${sq?'square':'rectangle'}?`,review:`∠x in a ${sq?'square':'rectangle'}`}),{ansText:x+'°'})}
+  if(v===2){const sq=Math.random()<.5,T=sq?['All 4 sides are equal and all 4 angles are 90°.','Opposite sides are equal, but all 4 sides need not be equal.']:['Opposite sides are equal and all 4 angles are 90°.'];
+    const tr=sq?T[0]:T[0],F=['It has exactly 2 right angles.','All 4 angles add up to 180°.','Only one pair of sides is parallel.','Its angles are all 60°.','It has 3 equal sides.'];
+    return mcq({key:'rp'+sq,ask:`Which statement is true for <b>every ${sq?'square':'rectangle'}</b>?`,answer:tr,wrong:F,optClass:'txt',
+      explain:sq?'A square has 4 equal sides and 4 right angles (90°). Its opposite sides are also parallel.':'A rectangle has opposite sides that are equal and parallel, and 4 right angles (90°).',hint:'Think about its sides and its angles.',review:`Properties of a ${sq?'square':'rectangle'}`})}
+  const l=rnd(6,30),w=rnd(3,l-1),side=pick(['AB','BC','CD','DA']),ask=['AB','CD'].includes(side)?(side==='AB'?'CD':'AB'):(side==='BC'?'DA':'BC'),val=['AB','CD'].includes(side)?l:w;
+  return Object.assign(numQ({key:'rs'+l+w+side,ask:`ABCD is a rectangle. ${side} = ${val} cm. ${['AB','CD'].includes(side)?'BC':'AB'} = ${['AB','CD'].includes(side)?w:l} cm. What is the length of ${ask}?`,answer:val,pts:10,unit:'cm',
+    explain:`Opposite sides of a rectangle are equal. ${ask} is opposite ${side}, so ${ask} = <b>${val} cm</b>.`,hint:'Which side is opposite?',review:`Length of ${ask}`}),{ansText:val+' cm'})
+}
+function rectDim(l,w,u){const s=Math.min(300/l,160/w),W=l*s,H=w*s,x=50+(300-W)/2,y=24;return svgW(400,H+70,`<rect x="${x}" y="${y}" width="${W}" height="${H}" class="shp"/><text x="${x+W/2}" y="${y+H+28}" class="dl">${l} ${u}</text><text x="${x-10}" y="${y+H/2+6}" class="dl" text-anchor="end">${w} ${u}</text>`,'Rectangle',400)}
+function lFig(W,H,cw,ch,u){const s=Math.min(300/W,190/H),X=60,Y=20,p=[[0,0],[W,0],[W,H-ch],[W-cw,H-ch],[W-cw,H],[0,H]].map(([a,b])=>[X+a*s,Y+b*s]);
+  return svgW(420,H*s+60,`<polygon points="${p.map(q=>q.map(z=>z.toFixed(1)).join(',')).join(' ')}" class="shp"/>
+<text x="${X+W*s/2}" y="${Y-6}" class="dl">${W} ${u}</text><text x="${X-10}" y="${Y+H*s/2}" class="dl" text-anchor="end">${H} ${u}</text>
+<text x="${X+W*s+8}" y="${Y+(H-ch)*s/2+6}" class="dl" text-anchor="start">${H-ch} ${u}</text><text x="${X+(W-cw/2)*s}" y="${Y+(H-ch)*s+24}" class="dl">${cw} ${u}</text>`,'L-shaped figure',420)}
+function gArea(){
+  const v=rnd(0,5),u=pick(['cm','m']);
+  if(v===0){const l=rnd(4,25),w=rnd(3,l-1),ar=Math.random()<.5,A=ar?l*w:2*(l+w);
+    return Object.assign(numQ({key:'ar'+l+w+ar,ask:`Find the ${ar?'area':'perimeter'} of the rectangle.`,fig:()=>rectDim(l,w,u),answer:A,pts:10,unit:ar?u+'²':u,
+      explain:ar?`Area = length × breadth = ${l} × ${w} = <b>${A} ${u}²</b>.`:`Perimeter = ${l} + ${w} + ${l} + ${w} = <b>${A} ${u}</b>.`,hint:ar?'Area = length × breadth.':'Perimeter is the distance all the way round.',review:`${ar?'Area':'Perimeter'} of ${l} by ${w}`}),{ansText:A+' '+(ar?u+'²':u)})}
+  if(v===1){const l=rnd(5,20),w=rnd(2,l-1),byA=Math.random()<.5,A=l*w,P=2*(l+w);
+    return Object.assign(numQ({key:'mw'+l+w+byA,ask:`A rectangle has ${byA?`an area of ${A} ${u}²`:`a perimeter of ${P} ${u}`}. Its length is ${l} ${u}. What is its breadth?`,answer:w,unit:u,
+      explain:byA?`Area = length × breadth, so breadth = ${A} ÷ ${l} = <b>${w} ${u}</b>.`:`Length + breadth = half the perimeter = ${P} ÷ 2 = ${l+w}. Breadth = ${l+w} − ${l} = <b>${w} ${u}</b>.`,
+      hint:byA?'Area ÷ length = breadth.':'Half the perimeter is length + breadth.',review:`Breadth from ${byA?'area':'perimeter'}`}),{ansText:w+' '+u})}
+  if(v===2){const s=rnd(3,12),byA=Math.random()<.5,findA=!byA;
+    return Object.assign(numQ({key:'sq'+s+byA,ask:`A square has ${byA?`an area of ${s*s} ${u}²`:`a perimeter of ${4*s} ${u}`}. ${byA?'What is its perimeter?':'What is its area?'}`,answer:byA?4*s:s*s,unit:byA?u:u+'²',
+      explain:byA?`${s} × ${s} = ${s*s}, so each side is ${s} ${u}. Perimeter = 4 × ${s} = <b>${4*s} ${u}</b>.`:`Each side = ${4*s} ÷ 4 = ${s} ${u}. Area = ${s} × ${s} = <b>${s*s} ${u}²</b>.`,hint:'Find the length of one side first.',review:'Square: area and perimeter'}),{ansText:(byA?4*s:s*s)+' '+(byA?u:u+'²')})}
+  if(v<=4){const W=rnd(8,20),H=rnd(8,18),cw=rnd(2,W-3),ch=rnd(2,H-3),ar=v===3,A=ar?W*H-cw*ch:2*(W+H);
+    return Object.assign(numQ({key:'lf'+W+H+cw+ch+ar,ask:`Find the ${ar?'area':'perimeter'} of the figure. All the corners are right angles.`,fig:()=>lFig(W,H,cw,ch,u),answer:A,unit:ar?u+'²':u,
+      explain:ar?`Think of the big rectangle ${W} × ${H} = ${W*H} ${u}², then take away the missing corner: ${cw} × ${ch} = ${cw*ch} ${u}². Area = ${W*H} − ${cw*ch} = <b>${A} ${u}²</b>.`:
+        `Find the missing sides first: the bottom is ${W} − ${cw} = ${W-cw} ${u} and the short upright side is ${H} − ${H-ch} = ${ch} ${u}. Perimeter = ${W} + ${H-ch} + ${cw} + ${ch} + ${W-cw} + ${H} = <b>${A} ${u}</b>.`,
+      hint:ar?'Split it into rectangles, or take the missing corner away from a big rectangle.':'Find any missing side lengths first, then add all the sides.',review:`${ar?'Area':'Perimeter'} of an L-shape`}),{ansText:A+' '+(ar?u+'²':u)})}
+  let L,Wd;do{L=rnd(5,16);Wd=rnd(3,L-1)}while((L+Wd)%2);const s=(L+Wd)/2;
+  return Object.assign(numQ({key:'ss'+L+Wd,ask:`A square has the same perimeter as a rectangle measuring ${L} cm by ${Wd} cm. What is the area of the square?`,answer:s*s,unit:'cm²',
+    explain:`Perimeter of the rectangle = 2 × (${L} + ${Wd}) = ${2*(L+Wd)} cm. Side of the square = ${2*(L+Wd)} ÷ 4 = ${s} cm. Area = ${s} × ${s} = <b>${s*s} cm²</b>.`,hint:'Find the perimeter first, then one side of the square.',review:'Square with same perimeter'}),{ansText:s*s+' cm²'})
+}
+/* symmetry */
+const GW=8,GH=6;
+function symCells(){const set=new Set();let c=[3,rnd(1,4)];set.add(c+'');while(set.size<rnd(5,8)){const arr=[...set].map(s=>s.split(',').map(Number)),[x,y]=pick(arr),[dx,dy]=pick([[1,0],[-1,0],[0,1],[0,-1]]),nx=x+dx,ny=y+dy;if(nx>=0&&nx<4&&ny>=0&&ny<GH)set.add(nx+','+ny)}return[...set].map(s=>s.split(',').map(Number))}
+const mirror=cells=>cells.map(([x,y])=>[GW-1-x,y]);
+function gridSVG(cells,opts={}){const c=opts.c||30,w=GW*c,h=GH*c;let s='';for(let i=0;i<=GW;i++)s+=`<line x1="${i*c}" y1="0" x2="${i*c}" y2="${h}" class="gl"/>`;for(let j=0;j<=GH;j++)s+=`<line x1="0" y1="${j*c}" x2="${w}" y2="${j*c}" class="gl"/>`;
+  cells.forEach(([x,y])=>s+=`<rect x="${x*c+1}" y="${y*c+1}" width="${c-2}" height="${c-2}" class="gc"/>`);if(opts.line!==false)s+=`<line x1="${w/2}" y1="-8" x2="${w/2}" y2="${h+8}" class="sl"/>`;
+  return svgW(w+4,h+20,`<g transform="translate(2,10)">${s}</g>`,'Squared grid figure',opts.px||w+4)}
+function gSym(){
+  const v=rnd(0,2),left=symCells();
+  if(v===0){const sym=Math.random()<.5;let right=mirror(left);if(!sym){const i=rnd(0,right.length-1);let nx,ny,g=0;do{nx=rnd(4,7);ny=rnd(0,GH-1);g++}while((right.some(([a,b])=>a===nx&&b===ny)||(nx===right[i][0]&&ny===right[i][1]))&&g<50);right=right.map((p,j)=>j===i?[nx,ny]:p)}
+    const all=[...left,...right];
+    return mcq({key:'sy'+all.join(';'),ask:'Is the dashed line a line of symmetry?',fig:()=>gridSVG(all),answer:sym?'Yes':'No',wrong:['Yes','No'],
+      explain:sym?'Yes. If you fold along the dashed line, every shaded square lands exactly on another shaded square.':'No. Fold along the dashed line: at least one shaded square does not land on a matching square on the other side.',
+      hint:'Imagine folding the grid along the dashed line. Does each shaded square meet a partner?',review:'Line of symmetry?'})}
+  if(v===1){const good=[...left,...mirror(left)],tr=[...left,...left.map(([x,y])=>[x+4,y])],sh=[...left,...mirror(left).map(([x,y])=>[x,(y+1)%GH])];
+    const one=(()=>{const m=mirror(left),i=rnd(0,m.length-1);return[...left,...m.map((p,j)=>j===i?[p[0],(p[1]+2)%GH]:p)]})();
+    const figs={s0:good,s1:tr,s2:sh,s3:one},keys=Object.keys(figs).filter((k,i,a)=>a.findIndex(z=>figs[z].map(String).sort().join()===figs[k].map(String).sort().join())===i);
+    if(keys.length<3||!keys.includes('s0'))return gSym();
+    return mcq({key:'sc'+good.join(';'),ask:'The dashed line is a line of symmetry. Which figure is completed correctly?',fig:()=>gridSVG(left,{px:250}),answer:'s0',wrong:keys.filter(k=>k!=='s0'),optClass:'pic',
+      show:k=>gridSVG(figs[k],{c:20,px:170}),ansText:'the mirror image',
+      explain:'Each square on the right must be the same distance from the line as its partner on the left, like a reflection in a mirror. The correct figure is the exact mirror image.',hint:'Count how many squares each shaded square is from the line. Its partner must be the same distance on the other side.',review:'Completing a symmetric figure'})}
+  const sh=pick([['square',4],['rectangle',2],['equilateral triangle',3],['isosceles triangle',1],['regular hexagon',6]]);
+  const pts={square:'60,20 180,20 180,140 60,140',rectangle:'30,40 210,40 210,130 30,130','equilateral triangle':'120,18 190,140 50,140','isosceles triangle':'120,14 170,146 70,146','regular hexagon':'90,20 150,20 180,80 150,140 90,140 60,80'}[sh[0]];
+  return mcq({key:'sl'+sh[0],ask:`How many lines of symmetry does ${/^[aeiou]/.test(sh[0])?'an':'a'} ${sh[0]} have?`,fig:()=>svgW(240,160,`<polygon points="${pts}" class="shp"/>`,sh[0],240),answer:String(sh[1]),wrong:['0','1','2','3','4','6'],
+    explain:`${/^[aeiou]/.test(sh[0])?'An':'A'} ${sh[0]} has <b>${sh[1]}</b> line${sh[1]>1?'s':''} of symmetry.${sh[0]==='rectangle'?' The diagonals are not lines of symmetry: folding along one does not match the halves.':''}${sh[0]==='square'?' Two go through the middle of opposite sides and two go along the diagonals.':''}`,hint:'Imagine folding it in different ways so the two halves match exactly.',review:`Lines of symmetry of a ${sh[0]}`})
+}
+/* nets */
+function foldsCube(cells){const key=c=>c.join(','),set=new Set(cells.map(key)),seen=new Map();const start={U:'U',D:'D',N:'N',S:'S',E:'E',W:'W'};const q=[[cells[0],start]];seen.set(key(cells[0]),start);
+  while(q.length){const[[x,y],o]=q.shift();for(const[dx,dy,dir]of[[1,0,'E'],[-1,0,'W'],[0,-1,'N'],[0,1,'S']]){const n=[x+dx,y+dy];if(!set.has(key(n))||seen.has(key(n)))continue;let r;
+    if(dir==='E')r={D:o.E,W:o.D,U:o.W,E:o.U,N:o.N,S:o.S};else if(dir==='W')r={D:o.W,E:o.D,U:o.E,W:o.U,N:o.N,S:o.S};else if(dir==='N')r={D:o.N,S:o.D,U:o.S,N:o.U,E:o.E,W:o.W};else r={D:o.S,N:o.D,U:o.N,S:o.U,E:o.E,W:o.W};seen.set(key(n),r);q.push([n,r])}}
+  const faces=cells.map(c=>seen.get(key(c)).D);return{ok:new Set(faces).size===6,faces}}
+function randHex(){const set=new Set(['0,0']);while(set.size<6){const[x,y]=pick([...set]).split(',').map(Number),[dx,dy]=pick([[1,0],[-1,0],[0,1],[0,-1]]);set.add((x+dx)+','+(y+dy))}
+  let c=[...set].map(s=>s.split(',').map(Number));const mx=Math.min(...c.map(p=>p[0])),my=Math.min(...c.map(p=>p[1]));c=c.map(([x,y])=>[x-mx,y-my]);c.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);return c}
+function netSVG(cells,opts={}){const c=opts.c||34,w=(Math.max(...cells.map(p=>p[0]))+1)*c,h=(Math.max(...cells.map(p=>p[1]))+1)*c;
+  return svgW(w+4,h+4,`<g transform="translate(2,2)">${cells.map(([x,y],i)=>`<rect x="${x*c}" y="${y*c}" width="${c}" height="${c}" class="nf"/>${opts.labels?`<text x="${x*c+c/2}" y="${y*c+c/2+(opts.small?5:7)}" class="nlab${opts.small?' sm':''}">${opts.labels[i]}</text>`:''}`).join('')}</g>`,'Net',opts.px||Math.min(w+4,220))}
+function gNets(){
+  const v=rnd(0,3);
+  if(v===0){let good,bad=[],g=0;do{good=randHex()}while(!foldsCube(good).ok);const seen=new Set([good.join(';')]);
+    while(bad.length<3&&g++<2000){const c=randHex();if(!foldsCube(c).ok&&!seen.has(c.join(';'))&&Math.max(...c.map(p=>p[0]))<5&&Math.max(...c.map(p=>p[1]))<5){seen.add(c.join(';'));bad.push(c)}}
+    const figs={n0:good,n1:bad[0],n2:bad[1],n3:bad[2]};
+    return mcq({key:'nc'+good.join(';'),ask:'Which of these is a net of a cube?',answer:'n0',wrong:['n1','n2','n3'],optClass:'pic',show:k=>netSVG(figs[k],{c:26,px:150}),ansText:'the net that folds into a cube',
+      explain:'Imagine folding each one. In the correct net, the 6 squares fold up to cover all 6 faces with no gaps and no overlaps. In the others, two squares fold onto the same face.',
+      hint:'A cube net never has 4 squares in a 2 by 2 block, and never has 5 or more squares in a row.',review:'Net of a cube'})}
+  if(v===1){let c;do{c=randHex()}while(!foldsCube(c).ok);const{faces}=foldsCube(c),L=shuffle(['A','B','C','D','E','F']),opp={U:'D',D:'U',N:'S',S:'N',E:'W',W:'E'},i=rnd(0,5),j=faces.indexOf(opp[faces[i]]);
+    return mcq({key:'no'+c.join(';')+i,ask:`This net is folded to make a cube. Which face is opposite face <b>${L[i]}</b>?`,fig:()=>netSVG(c,{labels:L,c:44,px:260}),answer:L[j],wrong:L.filter((_,k)=>k!==i&&k!==j),
+      explain:`When the net folds up, face ${L[i]} and face <b>${L[j]}</b> end up on opposite sides of the cube. Tip: in a straight row of 3 squares, the two end squares are always opposite each other.`,hint:'Faces that share an edge in the net are never opposite. Look for squares with one square between them in a straight line.',review:'Opposite faces of a cube'})}
+  const S=['Cube','Cuboid','Triangular prism','Square pyramid','Cylinder','Cone'],k=rnd(0,5);
+  if(v===2)return mcq({key:'ns'+k,ask:'Which solid can be made from this net?',fig:()=>solidNet(S[k]),answer:S[k],wrong:S,optClass:'txt',
+    explain:`This net has ${netDesc[S[k]]}, so it folds into a <b>${S[k].toLowerCase()}</b>.`,hint:'Count the faces and look at their shapes.',review:'Solid from a net'});
+  return mcq({key:'nd'+k,ask:'What is the name of this solid?',fig:()=>solidDraw(S[k]),answer:S[k],wrong:S,optClass:'txt',
+    explain:`This is a <b>${S[k].toLowerCase()}</b>: ${solidDesc[S[k]]}.`,hint:'Look at the shape of the faces and whether it has a point.',review:'Name the solid'})
+}
+const netDesc={'Cube':'6 squares','Cuboid':'6 rectangles in matching pairs','Triangular prism':'2 triangles and 3 rectangles','Square pyramid':'1 square and 4 triangles','Cylinder':'2 circles and a rectangle','Cone':'a circle and a curved fan shape'};
+const solidDesc={'Cube':'6 square faces','Cuboid':'6 rectangular faces','Triangular prism':'2 triangle ends joined by 3 rectangles','Square pyramid':'a square base and 4 triangles meeting at a point','Cylinder':'2 circle ends and a curved side','Cone':'a circle base and a curved side that meets at a point'};
+function solidNet(n){const c='class="nf"';let s='';
+  if(n==='Cube')s=[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]].map(([x,y])=>`<rect x="${20+x*50}" y="${10+y*50}" width="50" height="50" ${c}/>`).join('');
+  if(n==='Cuboid'){const W=60,H=36,D=24;s=`<rect x="${20+D}" y="10" width="${W}" height="${D}" ${c}/><rect x="20" y="${10+D}" width="${D}" height="${H}" ${c}/><rect x="${20+D}" y="${10+D}" width="${W}" height="${H}" ${c}/><rect x="${20+D+W}" y="${10+D}" width="${D}" height="${H}" ${c}/><rect x="${20+2*D+W}" y="${10+D}" width="${W}" height="${H}" ${c}/><rect x="${20+D}" y="${10+D+H}" width="${W}" height="${D}" ${c}/>`}
+  if(n==='Triangular prism')s=`<rect x="20" y="60" width="60" height="70" ${c}/><rect x="80" y="60" width="60" height="70" ${c}/><rect x="140" y="60" width="60" height="70" ${c}/><polygon points="80,60 140,60 110,8" ${c}/><polygon points="80,130 140,130 110,182" ${c}/>`;
+  if(n==='Square pyramid')s=`<rect x="80" y="60" width="60" height="60" ${c}/><polygon points="80,60 140,60 110,8" ${c}/><polygon points="80,120 140,120 110,172" ${c}/><polygon points="80,60 80,120 28,90" ${c}/><polygon points="140,60 140,120 192,90" ${c}/>`;
+  if(n==='Cylinder')s=`<rect x="20" y="50" width="180" height="70" ${c}/><circle cx="70" cy="25" r="24" ${c}/><circle cx="70" cy="145" r="24" ${c}/>`;
+  if(n==='Cone')s=`<path d="M110,10 L40,120 A90,90 0 0 0 180,120 Z" ${c}/><circle cx="110" cy="160" r="26" ${c}/>`;
+  return svgW(240,190,s,'Net of a solid',260)}
+function solidDraw(n){const f='class="sd"',h='class="sdh"';let s='';
+  if(n==='Cube')s=`<polygon points="60,70 140,70 140,150 60,150" ${f}/><polygon points="60,70 95,40 175,40 140,70" ${f}/><polygon points="140,70 175,40 175,120 140,150" ${f}/>`;
+  if(n==='Cuboid')s=`<polygon points="30,80 160,80 160,150 30,150" ${f}/><polygon points="30,80 70,50 200,50 160,80" ${f}/><polygon points="160,80 200,50 200,120 160,150" ${f}/>`;
+  if(n==='Cylinder')s=`<path d="M60,40 L60,150 A50,16 0 0 0 160,150 L160,40" ${f}/><ellipse cx="110" cy="40" rx="50" ry="16" ${f}/><path d="M60,150 A50,16 0 0 1 160,150" ${h}/>`;
+  if(n==='Cone')s=`<path d="M110,20 L55,150 A55,16 0 0 0 165,150 Z" ${f}/><path d="M55,150 A55,16 0 0 1 165,150" ${h}/>`;
+  if(n==='Square pyramid')s=`<polygon points="40,140 140,140 110,20" ${f}/><polygon points="140,140 185,110 110,20" ${f}/><path d="M40,140 L85,110 L185,110 M85,110 L110,20" ${h}/>`;
+  if(n==='Triangular prism')s=`<polygon points="40,140 100,140 70,80" ${f}/><polygon points="100,140 190,120 160,60 70,80" ${f}/><path d="M40,140 L130,120 L190,120 M130,120 L160,60" ${h}/>`;
+  return svgW(230,170,s,'Solid',240)}
+const SHLV=[
+ {id:'angles',name:'Angles',ex:'Protractors, turns and naming',gens:[gAngle]},
+ {id:'rect',name:'Rectangles and squares',ex:'Find ∠x using the 90° corners',gens:[gRect]},
+ {id:'area',name:'Area and perimeter',ex:'Rectangles and L-shapes',gens:[gArea]},
+ {id:'sym',name:'Symmetry',ex:'Fold along the line',gens:[gSym]},
+ {id:'nets',name:'Nets and solids',ex:'Which net makes a cube?',gens:[gNets]},
+ {id:'mix',name:'Studio mix',ex:'Everything shuffled. The boss round!',mix:true}];
+function shapeGen(L){const g=L.mix?pick(pick(SHLV.filter(l=>!l.mix)).gens):pick(L.gens);return g()}
+let ANG=50,AL=7,AW=4,NETC=null;
+const shapeLearn=()=>`<div class="card">
+  <h1>Measuring angles with a protractor</h1>
+  <p class="lead">Put the centre on the corner and one arm on the 0° line. Use the scale that starts at 0 on that arm. Drag the slider to open the angle.</p>
+  <div class="qfig" id="aprot"></div><input type="range" id="aslide" min="0" max="180" aria-label="Angle size"><p class="say" id="asay"></p></div>
+<div class="card">
+  <h1>Area and perimeter</h1>
+  <p class="lead"><b>Area</b> is the number of unit squares inside. <b>Perimeter</b> is the distance all the way round the edge.</p>
+  <div class="lab">Length</div><input type="range" id="alen" min="1" max="12" aria-label="Length">
+  <div class="lab">Breadth</div><input type="range" id="awid" min="1" max="8" aria-label="Breadth">
+  <div class="qfig" id="agrid"></div><p class="say" id="agsay"></p></div>
+<div class="card">
+  <h1>Will it fold into a cube?</h1>
+  <p class="lead">A net is a flat shape that folds up into a solid. Six squares only make a cube if no two of them fold onto the same face.</p>
+  <div class="qfig" id="netbox"></div><p class="say" id="netsay"></p>
+  <div class="row"><button class="ghost" id="netnew">Try another net</button></div></div>
+<div class="steps">
+  <div class="step"><span class="n">□</span><h2>Rectangle</h2><p>Opposite sides are equal and parallel. All 4 angles are 90°.</p></div>
+  <div class="step"><span class="n">■</span><h2>Square</h2><p>All 4 sides are equal. All 4 angles are 90°.</p></div>
+  <div class="step"><span class="n">↻</span><h2>Turns</h2><p>${frH(1,4)} turn = 90°, ${frH(1,2)} turn = 180°, ${frH(3,4)} turn = 270°, full turn = 360°.</p></div>
+  <div class="step"><span class="n">⇆</span><h2>Symmetry</h2><p>A line of symmetry folds a shape into two halves that match exactly.</p></div>
+</div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+function drawProt(){$('#aprot').innerHTML=protSVG(ANG,'right',true);const t=ANG===0?'no angle yet':ANG<90?'an acute angle (less than 90°)':ANG===90?'a right angle':ANG<180?'an obtuse angle (between 90° and 180°)':'a straight angle (a ½ turn)';
+  $('#asay').innerHTML=`∠PQR = <b>${ANG}°</b>: ${t}. Arm QR is on 0 of the <b>inner</b> scale, so read the inner scale. The outer scale would wrongly say ${180-ANG}°.`}
+function drawAG(){const c=Math.min(32,300/AL),W=AL*c,H=AW*c;let s='';for(let i=0;i<AL;i++)for(let j=0;j<AW;j++)s+=`<rect x="${i*c}" y="${j*c}" width="${c}" height="${c}" class="ag"/>`;
+  s+=`<rect x="0" y="0" width="${W}" height="${H}" class="agb"/>`;$('#agrid').innerHTML=svgW(W+8,H+8,`<g transform="translate(4,4)">${s}</g>`,'Rectangle on a grid',W+8);
+  $('#agsay').innerHTML=`Length ${AL} cm, breadth ${AW} cm.<br>Area = ${AL} × ${AW} = <b>${AL*AW} cm²</b> (count the squares).<br>Perimeter = ${AL} + ${AW} + ${AL} + ${AW} = <b>${2*(AL+AW)} cm</b> (the orange edge).`}
+function drawNet(){if(!NETC)NETC=[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]];const r=foldsCube(NETC);$('#netbox').innerHTML=netSVG(NETC,{c:52,px:300,small:true,labels:r.ok?r.faces.map(f=>({U:'Top',D:'Base',N:'Back',S:'Front',E:'Right',W:'Left'})[f]):null});
+  $('#netsay').innerHTML=r.ok?'<b>Yes, this folds into a cube!</b> Each square shows the face it becomes. Top and Base are opposite each other, so are Front and Back, and Left and Right.':'<b>No, this will not fold into a cube.</b> Two of the squares would fold onto the same face, leaving another face open.'}
+function shapeInit(){const a=$('#aslide');a.value=ANG;a.addEventListener('input',()=>{ANG=+a.value;drawProt()});drawProt();
+  const l=$('#alen'),w=$('#awid');l.value=AL;w.value=AW;l.addEventListener('input',()=>{AL=+l.value;drawAG()});w.addEventListener('input',()=>{AW=+w.value;drawAG()});drawAG();drawNet()}
+const shapePic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><rect y="104" width="300" height="26" class="s-hill"/><path d="M30,104 A70,70 0 0 1 170,104 Z" fill="#fff8" stroke="#14263a" stroke-width="2"/><line x1="100" y1="104" x2="160" y2="104" stroke="#ff7a1a" stroke-width="4"/><line x1="100" y1="104" x2="135" y2="50" stroke="#ff7a1a" stroke-width="4"/><rect x="190" y="50" width="44" height="44" fill="#c5ddff" stroke="#14263a" stroke-width="2"/><polygon points="250,94 290,94 270,56" fill="#bfeccb" stroke="#14263a" stroke-width="2"/></svg>`;
+/* ================= GRAPH TOWN ================= */
+const KIDS=['Ali','Bala','Chen','Devi','Mei','Raju','Siti','Tom'];
+function tableHTML(head,rows,miss){return`<table class="dtbl"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r,i)=>`<tr>${r.map((c,j)=>`<td${j?' class="n"':''}>${miss&&miss[0]===i&&miss[1]===j?'<b class="cq">?</b>':c}</td>`).join('')}</tr>`).join('')}</tbody></table>`}
+function gTable(){
+  const names=shuffle([...KIDS]).slice(0,4),M=pick([['March','April'],['May','June'],['Week 1','Week 2']]),th=pick(['books read','stickers collected','laps swum']);
+  const data=names.map(()=>[rnd(8,60),rnd(8,60)]),tot=data.map(r=>r[0]+r[1]),v=rnd(0,3),head=['Name',`${M[0]}`,`${M[1]}`,'Total'],rows=names.map((n,i)=>[n,data[i][0],data[i][1],tot[i]]);
+  const title=`<p class="ttl">Number of ${th}</p>`;
+  if(v===0){const i=rnd(0,3),j=rnd(1,2);return numQ({key:'tm'+data.join()+i+j,ask:`The table shows the number of ${th}. What is the missing number?`,fig:st=>title+tableHTML(head,rows,st==='done'?null:[i,j]),answer:data[i][j-1],pts:10,
+    explain:`${names[i]}'s total is ${tot[i]}. The other number in that row is ${data[i][2-j]}. Missing number = ${tot[i]} − ${data[i][2-j]} = <b>${data[i][j-1]}</b>.`,hint:'Use the total: total − the number you know.',review:'Missing number in a table'})}
+  if(v===1){let a,b;do{a=rnd(0,3);b=rnd(0,3)}while(a===b||data[a][1]===data[b][1]);if(data[a][1]<data[b][1])[a,b]=[b,a];const d=data[a][1]-data[b][1];
+    return numQ({key:'td'+data.join()+a+b,ask:`How many more ${th} did ${names[a]} have than ${names[b]} in ${M[1]}?`,fig:()=>title+tableHTML(head,rows),answer:d,pts:10,
+      explain:`In ${M[1]}: ${names[a]} ${data[a][1]}, ${names[b]} ${data[b][1]}. ${data[a][1]} − ${data[b][1]} = <b>${d}</b>.`,hint:`Look only at the ${M[1]} column.`,review:'Difference from a table'})}
+  if(v===2){if(new Set(tot).size<4)return gTable();const most=Math.random()<.5,i=tot.indexOf(most?Math.max(...tot):Math.min(...tot));
+    return mcq({key:'tx'+data.join(),ask:`Who had the ${most?'most':'fewest'} ${th} altogether?`,fig:()=>title+tableHTML(head,rows),answer:names[i],wrong:names,
+      explain:`Compare the Total column: ${names.map((n,k)=>`${n} ${tot[k]}`).join(', ')}. The ${most?'greatest':'smallest'} total is ${tot[i]}, so <b>${names[i]}</b>.`,hint:'Look at the Total column.',review:`${most?'Most':'Fewest'} altogether`})}
+  const j=rnd(0,1),s=data.reduce((a,r)=>a+r[j],0);
+  return numQ({key:'ts'+data.join()+j,ask:`How many ${th} were there altogether in ${M[j]}?`,fig:()=>title+tableHTML(head,rows),answer:s,pts:10,
+    explain:`Add the ${M[j]} column: ${data.map(r=>r[j]).join(' + ')} = <b>${s}</b>.`,hint:`Add all the numbers in the ${M[j]} column.`,review:`Total in ${M[j]}`})
+}
+function lineSVG(labels,vals,step,title,yl){
+  const W=460,H=280,L=56,R=16,T=34,B=46,n=labels.length,top=10*step,px=i=>L+i*(W-L-R)/(n-1),py=v=>T+(H-T-B)*(1-v/top);let s=`<text x="${W/2}" y="20" class="ttl2">${title}</text>`;
+  for(let k=0;k<=10;k++){const y=py(k*step);s+=`<line x1="${L}" y1="${y}" x2="${W-R}" y2="${y}" class="lgg"/><text x="${L-8}" y="${y+4}" class="lgy">${k*step}</text>`}
+  labels.forEach((t,i)=>s+=`<line x1="${px(i)}" y1="${T}" x2="${px(i)}" y2="${H-B}" class="lgg"/><text x="${px(i)}" y="${H-B+20}" class="lgx">${t}</text>`);
+  s+=`<polyline points="${vals.map((v,i)=>px(i)+','+py(v)).join(' ')}" class="lgl"/>${vals.map((v,i)=>`<circle cx="${px(i)}" cy="${py(v)}" r="5" class="lgp"/>`).join('')}`;
+  s+=`<text x="14" y="${(T+H-B)/2}" class="lgy" transform="rotate(-90 14 ${(T+H-B)/2})" text-anchor="middle">${yl}</text>`;
+  return svgW(W,H,s,title,W)}
+function lineData(){const kind=pick([{labels:['Mon','Tue','Wed','Thu','Fri'],what:'cakes sold',title:'Cakes sold in a week',yl:'Number of cakes',long:['Monday','Tuesday','Wednesday','Thursday','Friday']},
+  {labels:['Jan','Feb','Mar','Apr','May','Jun'],what:'visitors',title:'Visitors to a museum',yl:'Number of visitors',long:['January','February','March','April','May','June']},
+  {labels:['8 am','9 am','10 am','11 am','12 pm'],what:'°C',title:'Temperature in the morning',yl:'Temperature (°C)',long:['8 am','9 am','10 am','11 am','12 pm'],temp:true}]);
+  const step=kind.temp?4:pick([5,10,20,50]),vals=kind.labels.map(()=>kind.temp?rnd(5,9)*4:rnd(1,10)*step);return Object.assign(kind,{step,vals})}
+function gLine(){
+  const D=lineData(),{labels,vals,long,step}=D,v=rnd(0,4),fig=()=>lineSVG(labels,vals,step,D.title,D.yl),u=D.temp?'°C':'';
+  const nm=D.temp?'temperature':`number of ${D.what}`;
+  if(v===0){const i=rnd(0,labels.length-1);return Object.assign(numQ({key:'lv'+vals+i,ask:`What was the ${nm} ${D.temp?'at':'on'} ${long[i]}${D.temp?'':' '}?`.replace(' ?','?'),fig,answer:vals[i],pts:10,unit:u,
+    explain:`Find ${labels[i]} on the bottom axis, go up to the point, then across to the scale: <b>${vals[i]}${u}</b>. Each line on the scale is ${step}.`,hint:`Each grid line on the side is worth ${step}.`,review:`Reading ${labels[i]}`}),{ansText:vals[i]+u})}
+  if(v===1){const ups=labels.slice(1).map((_,i)=>i).filter(i=>vals[i+1]>vals[i]);if(!ups.length)return gLine();const i=pick(ups),d=vals[i+1]-vals[i];
+    return Object.assign(numQ({key:'li'+vals+i,ask:`By how much did the ${nm} increase from ${long[i]} to ${long[i+1]}?`,fig,answer:d,pts:10,unit:u,
+      explain:`${long[i]}: ${vals[i]}${u}. ${long[i+1]}: ${vals[i+1]}${u}. Increase = ${vals[i+1]} − ${vals[i]} = <b>${d}${u}</b>.`,hint:'Read both values, then subtract.',review:`Increase ${labels[i]} to ${labels[i+1]}`}),{ansText:d+u})}
+  if(v===2){const ch=labels.slice(1).map((_,i)=>vals[i+1]-vals[i]),inc=Math.random()<.5,best=inc?Math.max(...ch):Math.min(...ch);if((inc&&best<=0)||(!inc&&best>=0)||ch.filter(c=>c===best).length>1)return gLine();
+    const i=ch.indexOf(best),key=k=>`${long[k]} and ${long[k+1]}`;
+    return mcq({key:'lg'+vals+inc,ask:`Between which two ${D.temp?'times':labels.length===6?'months':'days'} was the greatest ${inc?'increase':'decrease'}?`,fig,answer:key(i),wrong:ch.map((_,k)=>key(k)),optClass:'txt',
+      explain:`The ${inc?'steepest line going up':'steepest line going down'} shows the greatest ${inc?'increase':'decrease'}: ${long[i]} (${vals[i]}) to ${long[i+1]} (${vals[i+1]}), a change of ${Math.abs(best)}.`,hint:`Look for the steepest part of the line going ${inc?'up':'down'}.`,review:`Greatest ${inc?'increase':'decrease'}`})}
+  if(v===3){const hi=Math.random()<.5,t=hi?Math.max(...vals):Math.min(...vals);if(vals.filter(x=>x===t).length>1)return gLine();const i=vals.indexOf(t);
+    return mcq({key:'lh'+vals+hi,ask:`${D.temp?'At what time':labels.length===6?'In which month':'On which day'} was the ${nm} the ${hi?'highest':'lowest'}?`,fig,answer:long[i],wrong:long,
+      explain:`The ${hi?'highest':'lowest'} point on the graph is at ${labels[i]}: <b>${long[i]}</b> (${vals[i]}${u}).`,hint:`Look for the ${hi?'highest':'lowest'} point.`,review:`${hi?'Highest':'Lowest'} point`})}
+  if(D.temp)return gLine();const s=vals.reduce((a,b)=>a+b,0);
+  return numQ({key:'lt'+vals,ask:`How many ${D.what} were there altogether?`,fig,answer:s,explain:`Read every point: ${vals.join(' + ')} = <b>${NM(s)}</b>.`,hint:'Read each point carefully, then add them all.',review:`Total ${D.what}`})
+}
+const PIEC=['#ff7a1a','#2f7fe0','#46ad4b','#e8445a','#b48cff'];
+function pieSVG(cats,parts,D,showFr,hide){
+  const R=100,cx=120,cy=120;let s='',a=-Math.PI/2;
+  parts.forEach((p,i)=>{const a1=a+p/D*2*Math.PI,x0=cx+R*Math.cos(a),y0=cy+R*Math.sin(a),x1=cx+R*Math.cos(a1),y1=cy+R*Math.sin(a1);
+    s+=p===D?`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${PIEC[i]}"/>`:`<path d="M${cx},${cy} L${x0.toFixed(1)},${y0.toFixed(1)} A${R},${R} 0 ${p/D>.5?1:0} 1 ${x1.toFixed(1)},${y1.toFixed(1)}Z" fill="${PIEC[i]}" class="pie"/>`;a=a1});
+  const leg=cats.map((c,i)=>`<g transform="translate(250,${30+i*34})"><rect width="18" height="18" rx="4" fill="${PIEC[i]}"/><text x="26" y="15" class="pleg">${c}${showFr&&i!==hide?` (${ftxt(parts[i],D)})`:''}${showFr&&i===hide?' (?)':''}</text></g>`).join('');
+  return svgW(440,240,s+leg,'Pie chart',440)}
+function pieData(){const D=pick([4,6,8,12]),n=D===4?3:rnd(3,4);let parts;do{parts=[];let left=D;for(let i=0;i<n-1;i++){const p=rnd(1,left-(n-1-i));parts.push(p);left-=p}parts.push(left)}while(parts.some(p=>p<1)||new Set(parts).size<2);
+  const topic=pick([{t:'favourite fruits',c:['Apple','Banana','Mango','Orange']},{t:'favourite sports',c:['Football','Swimming','Badminton','Running']},{t:'ways of going to school',c:['Bus','Car','Walking','MRT']},{t:'favourite colours',c:['Red','Blue','Green','Yellow']}]);
+  return{D,parts:shuffle(parts),cats:topic.c.slice(0,n),t:topic.t}}
+function gPie(){
+  const P=pieData(),{D,parts,cats,t}=P,v=rnd(0,4),n=cats.length;
+  if(v===0){const h=rnd(0,n-1),known=parts.filter((_,i)=>i!==h);
+    return mcqF({key:'ph'+parts+h,ask:`The pie chart shows the ${t} of a group of pupils. What fraction of the pupils chose ${cats[h]}?`,fig:st=>pieSVG(cats,parts,D,true,st==='done'?-1:h),answer:ftxt(parts[h],D),wrong:[ftxt(parts[h]+1,D),ftxt(Math.max(1,parts[h]-1),D),...known.map(p=>ftxt(p,D)),ftxt(D-parts[h],D)],
+      explain:`The whole pie is 1. ${cats[h]} = 1 − ${known.map(p=>fH(p,D)).join(' − ')} = ${frH(parts[h],D)}${ftxt(parts[h],D)!==parts[h]+'/'+D?` = <b>${fH(parts[h],D)}</b>`:''}.`,hint:'All the parts of a pie chart add up to 1 whole.',review:'Missing fraction in a pie chart'})}
+  const N=D*rnd(2,8),cnt=parts.map(p=>p*N/D),i=rnd(0,n-1);
+  if(v===1)return numQ({key:'pn'+parts+N+i,ask:`${N} pupils were asked about their ${t}. How many pupils chose ${cats[i]}?`,fig:()=>pieSVG(cats,parts,D,true,-1),answer:cnt[i],pts:10,
+    explain:`${cats[i]} is ${fH(parts[i],D)} of the pie. ${fH(parts[i],D)} of ${N} = ${N} ÷ ${D/gcd(parts[i],D)} × ${parts[i]/gcd(parts[i],D)} = <b>${cnt[i]}</b>.`,hint:`Find the fraction of ${N}.`,review:`Pupils who chose ${cats[i]}`});
+  if(v===2){const mx=Math.max(...parts),k=parts.indexOf(mx);if(parts.filter(x=>x===mx).length>1)return gPie();return mcq({key:'pm'+parts,ask:`Which was the most popular choice?`,fig:()=>pieSVG(cats,parts,D,false,-1),answer:cats[k],wrong:cats,
+    explain:`The biggest slice of the pie belongs to <b>${cats[k]}</b> (${fH(mx,D)}).`,hint:'Look for the biggest slice.',review:'Most popular in a pie chart'})}
+  if(v===3){let a,b;do{a=rnd(0,n-1);b=rnd(0,n-1)}while(a===b||parts[a]===parts[b]);if(parts[a]<parts[b])[a,b]=[b,a];const d=cnt[a]-cnt[b];
+    return numQ({key:'pd'+parts+N+a+b,ask:`${N} pupils were surveyed. How many more pupils chose ${cats[a]} than ${cats[b]}?`,fig:()=>pieSVG(cats,parts,D,true,-1),answer:d,
+      explain:`${cats[a]}: ${fH(parts[a],D)} of ${N} = ${cnt[a]}. ${cats[b]}: ${fH(parts[b],D)} of ${N} = ${cnt[b]}. Difference = ${cnt[a]} − ${cnt[b]} = <b>${d}</b>.`,hint:'Work out each number of pupils first.',review:`${cats[a]} vs ${cats[b]}`})}
+  return numQ({key:'pr'+parts+N+i,ask:`${cnt[i]} pupils chose ${cats[i]}. How many pupils were surveyed altogether?`,fig:()=>pieSVG(cats,parts,D,true,-1),answer:N,
+    explain:(()=>{const g=gcd(parts[i],D),k=parts[i]/g,dd=D/g,one=cnt[i]/k;return`${cats[i]} is ${frH(k,dd)} of everyone, so ${frH(k,dd)} → ${cnt[i]} pupils.${k>1?` ${frH(1,dd)} → ${cnt[i]} ÷ ${k} = ${one} pupils.`:''} The whole is ${frH(dd,dd)}, so ${dd} × ${one} = <b>${N}</b> pupils.`})(),hint:'Find how many pupils make one small part first.',review:'Total from a pie chart'})
+}
+const GTLV=[
+ {id:'tables',name:'Tables',ex:'Missing numbers and totals',gens:[gTable]},
+ {id:'line',name:'Line graphs',ex:'Read the points, find the change',gens:[gLine]},
+ {id:'pie',name:'Pie charts',ex:'Fractions of the whole',gens:[gPie]},
+ {id:'mix',name:'Town mix',ex:'Everything shuffled. The boss round!',mix:true}];
+function dataGen(L){const g=L.mix?pick(pick(GTLV.filter(l=>!l.mix)).gens):pick(L.gens);return g()}
+let LGD=null,LGI=2,PIEN=24;
+const dataLearn=()=>`<div class="card">
+  <h1>Reading a line graph</h1>
+  <p class="lead">A line graph shows how something changes over time. Tap a point to read it: go down to the bottom axis and across to the scale.</p>
+  <div class="qfig" id="lgbox"></div><div class="chips" id="lgch"></div><p class="say" id="lgsay"></p>
+  <div class="row"><button class="ghost" id="lgnew">New graph</button></div></div>
+<div class="card">
+  <h1>Pie charts show parts of a whole</h1>
+  <p class="lead">The whole circle is everyone in the survey. Each slice is a fraction of the whole. Change the number of pupils and watch the numbers change.</p>
+  <div class="qfig" id="piebox"></div><input type="range" id="pies" min="1" max="10" aria-label="Number of pupils"><p class="say" id="piesay"></p></div>
+<div class="steps">
+  <div class="step"><span class="n">1</span><h2>Tables</h2><p>Find the right row and the right column. A total is the sum of the row or column.</p></div>
+  <div class="step"><span class="n">2</span><h2>Scales</h2><p>Check what each line on a graph's scale is worth before you read a value.</p></div>
+  <div class="step"><span class="n">3</span><h2>Steepest line</h2><p>On a line graph, the steepest part shows the biggest change.</p></div>
+  <div class="step"><span class="n">4</span><h2>The whole is 1</h2><p>All the fractions in a pie chart add up to 1.</p></div>
+</div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+const PIEL={cats:['Football','Swimming','Badminton','Running'],parts:[3,2,2,1],D:8};
+function drawLG(){if(!LGD)LGD=lineData();const D=LGD;$('#lgbox').innerHTML=lineSVG(D.labels,D.vals,D.step,D.title,D.yl);
+  $('#lgch').innerHTML=D.labels.map((t,i)=>`<button class="chip${i===LGI?' on':''}" data-lgi="${i}">${t}</button>`).join('');
+  const i=Math.min(LGI,D.labels.length-1),u=D.temp?'°C':'',ch=i>0?D.vals[i]-D.vals[i-1]:null;
+  $('#lgsay').innerHTML=`${D.long[i]}: <b>${D.vals[i]}${u}</b>. Each line on the scale is ${D.step}.${ch===null?'':` From ${D.long[i-1]} that is ${ch>0?`an increase of ${ch}`:ch<0?`a decrease of ${-ch}`:'no change'}.`}`}
+function drawPie(){const N=PIEN,{cats,parts,D}=PIEL;$('#piebox').innerHTML=pieSVG(cats,parts,D,true,-1);
+  $('#piesay').innerHTML=`<b>${N} pupils</b> were surveyed.<br>${cats.map((c,i)=>`${c}: ${fH(parts[i],D)} of ${N} = <b>${parts[i]*N/D}</b>`).join('<br>')}<br>Check: ${parts.map(p=>p*N/D).join(' + ')} = ${N}`}
+function dataInit(){LGD=null;drawLG();const p=$('#pies');p.value=PIEN/8;p.addEventListener('input',()=>{PIEN=+p.value*8;drawPie()});drawPie()}
+const dataPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><rect y="110" width="300" height="20" class="s-hill"/><rect x="24" y="22" width="150" height="84" rx="6" fill="#fff" stroke="#14263a" stroke-width="2"/><polyline points="38,90 66,70 94,78 122,46 150,54 164,34" fill="none" stroke="#ff7a1a" stroke-width="4"/>${[[38,90],[66,70],[94,78],[122,46],[150,54]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#ff7a1a"/>`).join('')}<circle cx="236" cy="64" r="40" fill="#2f7fe0"/><path d="M236,64 L236,24 A40,40 0 0 1 276,64 Z" fill="#ff7a1a"/><path d="M236,64 L276,64 A40,40 0 0 1 236,104 Z" fill="#46ad4b"/></svg>`;
 
 /* ================= WORLDS ================= */
 const mtnPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><circle cx="240" cy="28" r="13" class="s-sun"/><path d="M0,130 L0,95 L50,70 L110,92 L170,62 L230,90 L300,72 L300,130Z" class="s-far"/><path d="M0,130 L0,112 L40,110 Q150,-10 260,110 L300,112 L300,130Z" class="s-hill"/><line x1="40" y1="110" x2="40" y2="70" class="s-pole"/><path d="M40,70 l20,6 l-20,6Z" class="s-fl"/><line x1="260" y1="110" x2="260" y2="70" class="s-pole"/><path d="M260,70 l-20,6 l20,6Z" class="s-fh"/><circle cx="190" cy="56" r="10" class="s-ball"/></svg>`;
@@ -749,11 +1481,15 @@ const gardenPic=(()=>{let d='';const bedA=(x,y,r,c)=>{let s=`<rect x="${x}" y="$
   d+=bedA(18,58,2,6)+bedA(118,45,3,4)+bedA(196,32,4,3);
   return`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><circle cx="262" cy="22" r="12" class="s-sun"/><rect y="88" width="300" height="42" class="s-hill"/><rect y="40" width="300" height="50" class="s-far"/>${d}${[0,1,2,3].map(i=>`<ellipse cx="${40+70*i}" cy="112" rx="24" ry="10" class="s-stone"/><text x="${40+70*i}" y="119" class="s-stxt">${4*(i+1)}</text>`).join('')}</svg>`})();
 const W={
-  round:{name:'Rounding Mountain',topics:'Nearest 10, 100, 1,000, whole number and tenth',pic:mtnPic,levels:RLV,learn:roundLearn,init:roundInit,gen:roundQ,typeToggle:true},
+  round:{name:'Number Mountain',topics:'Numbers to 100,000: place value, comparing, patterns, rounding and estimating',pic:mtnPic,levels:RLV,learn:roundLearn,init:roundInit,gen:roundQ,typeToggle:true},
   fm:{name:'Factor Garden',topics:'Factors, multiples, common factors, common multiples and word problems',pic:gardenPic,levels:FLV,learn:fmLearn,init:fmInit,gen:fmQ},
-  ops:{name:'Column Castle',topics:'Four operations: add, subtract, multiply by 1 and 2-digit numbers, word problems',pic:castlePic,levels:OLV,learn:opsLearn,init:opsInit,gen:opsQ}
+  ops:{name:'Column Castle',topics:'Four operations: add, subtract, multiply, divide and word problems',pic:castlePic,levels:OLV,learn:opsLearn,init:opsInit,gen:opsQ},
+  frac:{name:'Fraction Bakery',topics:'Mixed numbers, improper fractions, fraction of a set, adding and subtracting fractions',pic:fracPic,levels:FRLV,learn:fracLearn,init:fracInit,gen:fracGen},
+  dec:{name:'Decimal Dock',topics:'Decimals to 3 places, converting, rounding and the four operations',pic:decPic,levels:DLV,learn:decLearn,init:decInit,gen:decGen},
+  shape:{name:'Shape Studio',topics:'Angles, rectangles and squares, area and perimeter, symmetry and nets',pic:shapePic,levels:SHLV,learn:shapeLearn,init:shapeInit,gen:shapeGen},
+  data:{name:'Graph Town',topics:'Tables, line graphs and pie charts',pic:dataPic,levels:GTLV,learn:dataLearn,init:dataInit,gen:dataGen}
 };
-const ORDER=['round','fm','ops'];
+const ORDER=['round','fm','ops','frac','dec','shape','data'];
 let curW='round';
 function head(){
   const r=rankOf(S.pts),nx=RANKS[r+1];$('#pts').textContent=S.pts;
@@ -764,7 +1500,7 @@ function home(){
   show('home');
   $('#worlds').innerHTML=ORDER.map(id=>{const w=W[id],tot=w.levels.length*3,got=w.levels.reduce((s,l)=>s+(S.best[id+':'+l.id]||0),0);
     return`<button class="wcard" data-world="${id}">${w.pic}<span class="wbody"><span class="wname">${w.name}</span><span class="wtop">${w.topics}</span><span class="wstars">${star(true,18)} ${got} / ${tot} stars</span></span></button>`}).join('')+
-    '<div class="soon">More worlds coming soon</div>'
+    ''
 }
 function openWorld(id,sub){curW=id;show('world');$('#wname').textContent=W[id].name;setSub(sub||'learn')}
 function setSub(sub){
@@ -774,7 +1510,7 @@ function setSub(sub){
   else{
     $('#learnBox').innerHTML='';
     $('#typBox').innerHTML=w.typeToggle?`<label class="tog"><input type="checkbox" id="typ"${TYPE?' checked':''}> Type my answers instead of choosing (double points)</label>`:'';
-    $('#levels').innerHTML=w.levels.map(l=>`<button class="lv${l.mix?' boss':''}" data-lv="${l.id}"><span class="lvn">${l.name}</span><span class="lve">${l.ex}</span><span class="lvs">${[0,1,2].map(i=>star(i<(S.best[curW+':'+l.id]||0))).join('')}</span></button>`).join('')
+    $('#levels').innerHTML=w.levels.map(l=>`<button class="lv${l.mix?' boss':''}" data-lv="${l.id}"><span class="lvn">${l.name}</span><span class="lve">${l.exH||l.ex}</span><span class="lvs">${[0,1,2].map(i=>star(i<(S.best[curW+':'+l.id]||0))).join('')}</span></button>`).join('')
   }
   scrollTo(0,0)
 }
@@ -791,9 +1527,11 @@ function start(lid){
 const dots=()=>G.qs.map((q,i)=>`<i class="${i<G.i||(i===G.i&&G.done)?(q.ok?'ok':'no'):i===G.i?'now':''}"></i>`).join('');
 const stat=()=>`<span>${G.score} pts</span><span class="${G.streak>1?'hot':''}">Streak ${G.streak}</span>`;
 function ansUI(q){
-  if(q.kind==='mcq')return`<div class="opts">${q.opts.map((s,i)=>`<button class="opt" data-v="${s}"><kbd>${i+1}</kbd>${s}</button>`).join('')}</div>`;
-  if(q.kind==='num')return`<form class="tf" id="tf"><input id="ti" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><button class="go">Check</button></form>`;
-  if(q.kind==='nums')return`<form class="tf3" id="tf">${[0,1,2].map(i=>`<input class="tin" inputmode="numeric" autocomplete="off" aria-label="Multiple ${i+1}" placeholder="?">`).join('')}<button class="go">Check</button></form>`;
+  const U=q.unit?`<span class="unit">${q.unit}</span>`:'';
+  if(q.kind==='mcq')return`<div class="opts${q.optClass?' '+q.optClass:''}">${q.opts.map((s,i)=>`<button class="opt${q.optClass?' '+q.optClass:''}" data-v="${esc(s)}"><kbd>${i+1}</kbd>${q.show?q.show(s):esc(s)}</button>`).join('')}</div>`;
+  if(q.kind==='num')return`<form class="tf" id="tf"><input id="ti" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer">${U}<button class="go">Check</button></form>`;
+  if(q.kind==='frac')return`<form class="tf" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" aria-label="Your answer as a fraction" placeholder="e.g. 2 3/4">${U}<button class="go">Check</button></form><p class="tnote">Type a fraction like 3/4, or a mixed number like 2 3/4 (with a space).</p>`;
+  if(q.kind==='nums')return`<form class="tf3" id="tf" style="grid-template-columns:repeat(${q.answer.length},minmax(0,1fr))">${q.answer.map((_,i)=>`<input class="tin" inputmode="numeric" autocomplete="off" aria-label="${q.labels?q.labels[i]:'Answer '+(i+1)}" placeholder="${q.labels?q.labels[i]:'?'}">`).join('')}<button class="go">Check</button></form>`;
   return`<div class="tiles">${q.tiles.map(n=>`<button class="tile" data-n="${n}" aria-pressed="false">${n}</button>`).join('')}</div><p class="tnote">Tap every correct number, then press Check.</p><div class="row"><button class="go" id="pickgo">Check</button></div>`
 }
 function showQ(){
@@ -804,6 +1542,7 @@ function showQ(){
 <p class="ask${q.big?'':' lg'}">${q.ask}</p>
 ${q.big?`<div class="bignum${String(big).replace(/<[^>]+>/g,'').length>9?' sm':''}" id="gnum">${big}</div>`:''}
 ${q.vis?`<div class="hill" id="gvis">${q.vis('pre')}</div>`:''}
+${q.fig?`<div class="qfig" id="gfig">${val(q.fig)('pre')}</div>`:''}
 <div id="ans">${ansUI(q)}</div>
 <div class="row"><button class="ghost" id="hint">${q.hintLabel||'Hint'} (half points)</button></div>
 <div class="fb" id="fb" aria-live="polite"></div></div>`;
@@ -814,9 +1553,15 @@ function hint(){
   if(G.done||G.hint)return;G.hint=true;const q=G.qs[G.i];
   if(q.big)$('#gnum').innerHTML=val(q.big)('hint');
   if(q.vis){$('#gvis').innerHTML=q.vis('hint');q.place&&q.place('hint')}
+  if(q.fig)$('#gfig').innerHTML=val(q.fig)('hint');
   const h=$('#hint');h.disabled=true;h.textContent='Hint used';
   $('#fb').className='fb hint';$('#fb').innerHTML=`<p>${q.hint}</p>`
 }
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function parseFrac(t){t=String(t).trim().replace(/\s+/g,' ');let m;
+  if(m=t.match(/^(\d+) (\d+)\/(\d+)$/))return +m[3]?{n:+m[1]*+m[3]+ +m[2],d:+m[3],r:+m[2]}:null;
+  if(m=t.match(/^(\d+)\/(\d+)$/))return +m[2]?{n:+m[1],d:+m[2],r:+m[1]}:null;
+  if(m=t.match(/^(\d+)$/))return{n:+m[1],d:1,r:0};return null}
 const num=s=>{const x=parseFloat(String(s).replace(/[,\s$]/g,''));return String(s).trim()&&isFinite(x)?x:null};
 function submit(v){
   if(G.done)return;const q=G.qs[G.i];let ok,extra='';
@@ -825,6 +1570,10 @@ function submit(v){
     $$('.opt').forEach(b=>{b.disabled=true;if(b.dataset.v===q.answer)b.classList.add('right');else if(b.dataset.v===v)b.classList.add('wrong')});
   }else if(q.kind==='num'){
     const x=num($('#ti').value);if(x===null)return;ok=Math.abs(x-q.answer)<1e-6;
+    const i=$('#ti');i.disabled=true;i.classList.add(ok?'right':'wrong');$('#tf button').disabled=true;
+  }else if(q.kind==='frac'){
+    const p=parseFrac($('#ti').value);if(!p)return;const[an,ad]=q.answer,eq=p.n*ad===an*p.d,sm=gcd(p.r,p.d)===1||p.r===0;
+    ok=eq&&sm;if(eq&&!sm)extra='That is equal, but it is not in its simplest form. ';
     const i=$('#ti');i.disabled=true;i.classList.add(ok?'right':'wrong');$('#tf button').disabled=true;
   }else if(q.kind==='nums'){
     const ins=$$('.tin'),xs=ins.map(i=>num(i.value));if(xs.some(x=>x===null))return;
@@ -841,6 +1590,7 @@ function submit(v){
   $('#hint').disabled=true;$('#dots').innerHTML=dots();$('#gstat').innerHTML=stat();
   if(q.big)$('#gnum').innerHTML=val(q.big)('done');
   if(q.vis){$('#gvis').innerHTML=q.vis('done');q.place&&q.place('done')}
+  if(q.fig)$('#gfig').innerHTML=val(q.fig)('done');
   q.after&&q.after();
   const fb=$('#fb');fb.className='fb '+(ok?'good':'bad');
   fb.innerHTML=`<p class="verdict">${ok?pick(['Spot on!','Nice work!','You got it!','Brilliant!','Super!'])+` +${p} points${G.streak>2?` · ${G.streak} in a row`:''}`:`Not quite. ${extra}The answer is ${q.ansText}.`}</p><p>${q.explain}</p><button class="go" id="next">${G.i<G.qs.length-1?'Next question':'See my results'}</button>`;
@@ -869,6 +1619,8 @@ document.addEventListener('click',e=>{
   if(d.l)return setLearn(d.l);
   if(d.fa){FA=+d.fa;return drawGrid()}
   if(d.co){CO=d.co;return newCol()}
+  if(d.fd){FD=+d.fd;FNN=Math.min(FNN,FD*3);return drawPies()}
+  if(d.lgi){LGI=+d.lgi;return drawLG()}
   if(d.fb){FB=+d.fb;return drawGrid()}
   if(d.lv)return start(d.lv);
   if(el.classList.contains('opt'))return submit(d.v);
@@ -878,6 +1630,14 @@ document.addEventListener('click',e=>{
     case'call':CK=cSteps().length;drawCol();break;
     case'cnew':newCol();break;
     case'bnew':BA=rnd(100,999);BB=pick2();drawBox();break;
+    case'pvnew':PVN=rnd(10000,99999);drawPV();break;
+    case'frm':FNN=Math.max(1,FNN-1);drawPies();break;
+    case'frp':FNN=Math.min(FD*3,FNN+1);drawPies();break;
+    case'fbnew':{const[x,y]=pick(PAIRD);FBX=Math.random()<.5?[rnd(1,x-1),x,rnd(1,y-1),y]:[rnd(1,y-1),y,rnd(1,x-1),x];drawBars();break}
+    case'fsnew':{const b=pick([3,4,5,6]);FSX=[rnd(1,b-1),b,b*rnd(2,4)];drawSet();break}
+    case'dpvnew':DVN=rnd(1001,99999);drawDPV();break;
+    case'netnew':{let c,want=Math.random()<.5;do{c=randHex()}while(foldsCube(c).ok!==want||Math.max(...c.map(p=>p[0]))>4);NETC=c;drawNet();break}
+    case'lgnew':LGD=lineData();LGI=1;drawLG();break;
     case'fminus':FN=Math.max(2,FN-1);drawBeds();break;
     case'fplus':FN=Math.min(60,FN+1);drawBeds();break;
     case'hint':hint();break;
