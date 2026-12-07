@@ -191,6 +191,15 @@ input.right{border-color:var(--good)!important;background:var(--goodBg)!importan
 .v3{width:100%;min-height:260px;border-radius:18px;overflow:hidden;background:radial-gradient(circle at 50% 40%,light-dark(#f4fbff,#1b2d4a),light-dark(#d6ecfa,#0f1d33));display:grid;place-items:center;margin:8px 0}.v3 canvas{display:block}
 .harr2{stroke:#ffb02e;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}.wax{fill:#fff6c8;stroke:#b39b3c;stroke-width:1.5}
 .cylw{fill:#3a8dde;opacity:.55}.cylm{fill:none;stroke:#1f5fa8;stroke-width:2}
+.blank{display:inline-block;min-width:3em;border-bottom:3px solid var(--acc);color:var(--mute);font-weight:700}.blank.on{background:light-dark(#fff3c4,#4a3d10);color:var(--ink);border-radius:6px 6px 0 0;padding:0 4px}
+.poster,.passage{max-width:560px;width:100%;text-align:left;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:16px 18px;font-size:17px;line-height:1.6}.poster{border-style:dashed;background:light-dark(#fffbea,#2a2614)}.poster h3,.passage h3{margin:0 0 8px;font:600 22px Fredoka,sans-serif}.poster p{margin:4px 0}.passage p{margin:0}.passage.cn{font-size:19px;line-height:1.9}
+.cn{font-size:1.05em}.cn .dtbl.txt{font-size:16px}
+.cgridw{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}.wcardx{display:grid;gap:2px;background:var(--bg);border-radius:14px;padding:10px 12px}.wcardx b{font:600 18px Fredoka,sans-serif}.wcardx b.big{font-size:30px;line-height:1.1}.wcardx span{color:var(--mute);font-size:14px}
+.tline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.tl{border:3px solid var(--line);background:var(--card);border-radius:14px;min-height:48px;font:600 18px Fredoka,sans-serif}.tl.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.spk{display:inline-grid;place-items:center;width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);vertical-align:middle;margin-left:4px}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.flip{min-height:96px;border:3px solid var(--line);border-radius:16px;background:light-dark(#fff1f1,#3a1c1c);padding:10px;display:grid;place-items:center;text-align:center}.flip .ff{font:600 24px Fredoka,sans-serif;color:#d62828}.flip .fb2{display:none;font-size:16px;font-weight:700}.flip.on{background:var(--card);border-color:#d62828}.flip.on .ff{display:none}.flip.on .fb2{display:block}
+.bbrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:24px;padding:12px 0}.bbw{padding:8px 14px;border-radius:12px;font-weight:700;transition:all .3s}.bbw.a{background:#c5ddff;color:#14263a}.bbw.b{background:#bfeccb;color:#14263a}.bbw.c{background:#ffd8b0;color:#14263a}.bbk{font-size:30px;font-weight:800;color:#d62828}
+.steps.inner .step{box-shadow:none;background:var(--bg)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -1913,6 +1922,548 @@ const mtnPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" he
 const gardenPic=(()=>{let d='';const bedA=(x,y,r,c)=>{let s=`<rect x="${x}" y="${y}" width="${c*13+6}" height="${r*13+6}" rx="4" class="s-soil"/>`;for(let i=0;i<r;i++)for(let j=0;j<c;j++)s+=`<circle cx="${x+9.5+13*j}" cy="${y+9.5+13*i}" r="4.5" class="s-plant"/>`;return s};
   d+=bedA(18,58,2,6)+bedA(118,45,3,4)+bedA(196,32,4,3);
   return`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><circle cx="262" cy="22" r="12" class="s-sun"/><rect y="88" width="300" height="42" class="s-hill"/><rect y="40" width="300" height="50" class="s-far"/>${d}${[0,1,2,3].map(i=>`<ellipse cx="${40+70*i}" cy="112" rx="24" ry="10" class="s-stone"/><text x="${40+70*i}" y="119" class="s-stxt">${4*(i+1)}</text>`).join('')}</svg>`})();
+/* ================= ENGLISH (P4) ================= */
+const PB=s=>s.trim().split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const[q,a,w,e]=l.split('|');return[q,a,(w||'').split(';'),e]});
+const PT=s=>s.trim().split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const[q,a,e]=l.split('|');return[q,a.split('/'),e]});
+const blank=q=>q.replace(/___/g,'<span class="blank">______</span>');
+function bankMCQ(bank,key,hint,o={}){const it=pick(bank),[q,a,w,e]=it,long=[a,...w].some(x=>(/[\u4e00-\u9fff]/.test(x)?x.length*2:x.length)>18);
+  return mcq(Object.assign({key:key+bank.indexOf(it),ask:blank(q),answer:a,wrong:w,explain:e,hint,review:q.replace(/___/g,'___'),optClass:long?'txt':''},o))}
+function bankText(bank,key,hint,o={}){const it=pick(bank),[q,a,e]=it;
+  return Object.assign({kind:'text',key:key+bank.indexOf(it),ask:q,answer:a,ansText:a[0],explain:e,hint,review:q.replace(/<[^>]+>/g,''),pts:15},o)}
+const EB={
+tense:PB(`
+Yesterday, Mei Ling ___ her grandmother in Johor.|visited|visits;visiting;will visit|"Yesterday" tells us the action happened in the past, so we use the simple past tense: visited.
+Look! The children ___ in the rain.|are playing|play;played;plays|"Look!" shows it is happening now, so we use the present continuous: are playing.
+My father ___ to work by train every day.|goes|go;going;gone|"Every day" shows a habit. "My father" is singular, so we use goes.
+We ___ to the zoo next Saturday.|will go|went;goes;have gone|"Next Saturday" is in the future, so we use will go.
+Ali ___ his homework when the lights went out.|was doing|is doing;does;has done|One action (doing homework) was going on when another happened (the lights went out): was doing.
+I ___ my keys. I cannot find them anywhere.|have lost|lose;am losing;will lose|The action happened earlier and still matters now, so we use the present perfect: have lost.
+The sun ___ in the east.|rises|rose;rising;is rise|Facts that are always true use the simple present: rises.
+Last night, the baby ___ for an hour before she fell asleep.|cried|cries;cry;is crying|"Last night" is in the past: cried.
+She ___ the piano since she was six.|has played|plays;played;is played|"Since she was six" goes with the present perfect: has played.
+While Tom was reading, his sister ___ a cake.|was baking|bakes;is baking;has baked|Two actions were going on at the same time in the past: was baking.
+The train ___ at 9 o'clock tomorrow morning.|leaves|left;has left;leaving|Timetables and schedules often use the simple present, even for the future: leaves.
+Have you ever ___ a durian?|eaten|ate;eat;eating|After "have" we use the past participle: eaten.
+Every Sunday, the family ___ breakfast at a hawker centre.|has|have;having;had had|"The family" is one group, and "every Sunday" shows a habit: has.
+The boys ___ football when it started to rain.|were playing|was playing;are playing;play|"The boys" is plural, and the action was going on when it started to rain: were playing.`),
+sva:PB(`
+Each of the pupils ___ a library card.|has|have;having;are having|"Each" is singular, so the verb is singular: has.
+Neither Ali nor his brothers ___ at home now.|are|is;was;has|With "neither…nor", the verb agrees with the noun closer to it: "brothers" is plural, so are.
+The box of crayons ___ on the table.|is|are;were;have|The subject is "the box" (singular), not "crayons": is.
+My friends and I ___ going to the beach.|are|is;am;was|"My friends and I" is plural: are.
+Everyone in the class ___ excited about the trip.|is|are;were;have|"Everyone" is singular: is.
+Either the cat or the dogs ___ eaten the fish.|have|has;is;was|The verb agrees with the closer noun, "dogs" (plural): have.
+The teacher, together with her pupils, ___ planting trees.|is|are;were;have|"Together with her pupils" is extra information. The subject is "the teacher": is.
+A flock of birds ___ across the sky.|flies|fly;flying;are fly|"A flock" is one group: flies.
+There ___ some sweets in the jar.|are|is;was;has|"Sweets" is plural: are.
+Mathematics ___ my favourite subject.|is|are;were;have|"Mathematics" is a single subject, so it takes a singular verb: is.
+The scissors ___ very sharp.|are|is;was;has|"Scissors" is always plural: are.
+Neither of the twins ___ to swim.|likes|like;are liking;have like|"Neither of" takes a singular verb: likes.
+The children's toys ___ all over the floor.|were|was;is;has|"Toys" is plural: were.
+One of my classmates ___ from Malaysia.|comes|come;coming;are coming|The subject is "one", which is singular: comes.`),
+pron:PB(`
+Mrs Tan gave Ravi and ___ a sweet each.|me|I;my;mine|After the verb "gave", we use the object pronoun: me.
+The dog wagged ___ tail happily.|its|it's;his;their|"Its" shows belonging. "It's" means "it is".
+This bag is not mine. It is ___.|hers|her;she;herself|We use the possessive pronoun "hers" on its own at the end.
+The boys hurt ___ while playing.|themselves|themself;theirselves;them|The reflexive pronoun for "the boys" is themselves.
+___ and her sister went shopping.|She|Her;Hers;Herself|"She" is the subject of the sentence.
+Is this umbrella ___ or yours?|ours|our;us;we|We use the possessive pronoun "ours" on its own.
+The man ___ helped me is my uncle.|who|which;whose;whom|We use "who" for people.
+The book ___ cover is torn belongs to Jane.|whose|who;which;who's|"Whose" shows belonging: the cover of the book.
+Ben made the model by ___.|himself|him;his;hisself|The reflexive pronoun for Ben is himself.
+The cake ___ Mum baked was delicious.|which|who;whose;whom|We use "which" (or "that") for things.
+Tell ___ what happened, Sally and Tom.|us|we;our;ours|After "tell" we need the object pronoun: us.
+My brother and ___ cleaned the car.|I|me;myself;mine|"My brother and I" is the subject: I.`),
+prep:PB(`
+The cat is hiding ___ the sofa.|under|on;in;over|The cat is below the sofa: under.
+We will meet ___ 3 o'clock.|at|on;in;by|We use "at" for exact times.
+My birthday is ___ June.|in|on;at;by|We use "in" for months.
+The shop is closed ___ Sundays.|on|in;at;by|We use "on" for days.
+Ali has been waiting ___ an hour.|for|since;from;at|"For" is used with a length of time.
+She has lived here ___ 2019.|since|for;from;in|"Since" is used with a starting point in time.
+Jane was tired, ___ she went to bed early.|so|but;because;although|The second part is the result: so.
+I stayed at home ___ it was raining.|because|so;but;although|The second part gives the reason: because.
+___ it was late, Mum let us watch the end of the show.|Although|Because;So;Unless|There is a contrast (late, but allowed): Although.
+You will be late ___ you hurry.|unless|if;because;so|"Unless" means "if not": you will be late if you do not hurry.
+The children ran ___ the field to catch the bus.|across|between;among;along|They went from one side of the field to the other: across.
+The ball rolled ___ the two cars.|between|among;across;along|"Between" is used for two things.
+He divided the sweets ___ his five friends.|among|between;across;along|"Among" is used for more than two.
+She is good ___ drawing.|at|in;on;for|We say "good at" something.`),
+vctx:PB(`
+The little boy was ___ because he could not find his mother.|frightened|delighted;proud;grateful|He was scared: frightened.
+The hawker centre was so ___ that we could hardly hear each other.|noisy|silent;empty;tidy|We could not hear each other because it was noisy.
+Please ___ the rubbish before you leave the classroom.|throw away|pick;keep;give up|We get rid of rubbish: throw away.
+Ravi was ___ when he won first prize.|overjoyed|terrified;ashamed;exhausted|Winning first prize makes you very happy: overjoyed.
+The old man walked ___ with the help of a stick.|slowly|quickly;loudly;angrily|An old man with a walking stick walks slowly.
+After running for an hour, Mei was ___.|exhausted|energetic;relaxed;bored|After running for a long time, you feel very tired: exhausted.
+The teacher ___ the class for being so well-behaved.|praised|scolded;punished;ignored|Good behaviour gets praise: praised.
+It was ___ of you to share your lunch with your friend.|generous|selfish;careless;rude|Sharing is generous.
+The firefighters ___ the people from the burning building.|rescued|attacked;arrested;abandoned|Firefighters save people: rescued.
+Mum asked me to be ___ when carrying the glass bowl.|careful|careless;cheerful;curious|A glass bowl can break, so be careful.
+The sky turned dark and it began to ___ heavily.|pour|shine;freeze;blow|Heavy rain: pour.
+The puppy was so ___ that it chewed all my shoes.|naughty|obedient;sleepy;polite|Chewing shoes is naughty.
+We ___ the bus by a minute and had to wait for the next one.|missed|caught;boarded;drove|We were late for the bus: missed.
+The magician's trick ___ all the children.|amazed|bored;annoyed;scared away|A good magic trick amazes people.`),
+synant:PB(`
+Which word means the SAME as "huge"?|enormous|tiny;narrow;weak|Huge and enormous both mean very big.
+Which word means the SAME as "begin"?|start|end;stop;finish|Begin and start mean the same.
+Which word means the SAME as "angry"?|furious|calm;cheerful;gentle|Furious means very angry.
+Which word means the SAME as "quick"?|fast|slow;late;lazy|Quick and fast mean the same.
+Which word means the SAME as "brave"?|courageous|cowardly;timid;nervous|Brave and courageous mean the same.
+Which word means the SAME as "shout"?|yell|whisper;mumble;sing|Shout and yell mean the same.
+Which word means the OPPOSITE of "ancient"?|modern|old;broken;famous|Ancient means very old; the opposite is modern.
+Which word means the OPPOSITE of "generous"?|selfish|kind;helpful;rich|The opposite of generous is selfish.
+Which word means the OPPOSITE of "noisy"?|quiet|loud;busy;crowded|The opposite of noisy is quiet.
+Which word means the OPPOSITE of "arrive"?|leave|reach;come;enter|The opposite of arrive is leave (depart).
+Which word means the OPPOSITE of "strong"?|weak|powerful;heavy;tall|The opposite of strong is weak.
+Which word means the OPPOSITE of "polite"?|rude|kind;gentle;honest|The opposite of polite is rude.
+Which word means the SAME as "difficult"?|hard|easy;simple;soft|Difficult and hard mean the same.
+Which word means the OPPOSITE of "remember"?|forget|recall;think;learn|The opposite of remember is forget.`),
+colphr:PB(`
+a ___ of fish|school|herd;pack;flock|A group of fish is a school (or a shoal).
+a ___ of cows|herd|school;swarm;bunch|A group of cows is a herd.
+a ___ of bees|swarm|herd;pride;litter|A group of bees is a swarm.
+a ___ of lions|pride|pack;flock;herd|A group of lions is a pride.
+a ___ of wolves|pack|pride;school;bunch|A group of wolves is a pack.
+a ___ of sheep|flock|pack;swarm;school|A group of sheep is a flock.
+a ___ of grapes|bunch|flock;pack;herd|Grapes grow in a bunch.
+a ___ of puppies|litter|swarm;pride;school|Puppies born together are a litter.
+The fire alarm went ___ and everyone left the building.|off|on;out;away|When an alarm rings, it "goes off".
+Please ___ your shoes before you enter the house.|take off|put on;take after;look after|We remove our shoes: take off.
+Ravi ___ his father; they both have curly hair.|takes after|takes off;looks for;gives up|To "take after" someone is to look or behave like a parent or relative.
+Don't ___! Keep trying and you will succeed.|give up|give in to;give away;give back|"Give up" means to stop trying.
+Can you ___ my cat while I am on holiday?|look after|look for;look up;look into|"Look after" means to take care of.
+It is raining cats and dogs. This means it is|raining very heavily|raining animals;not raining;drizzling lightly|"Raining cats and dogs" is an idiom for very heavy rain.`),
+spell:PB(`
+Which word is spelt correctly?|beautiful|beutiful;beautifull;beatiful|Beautiful: b-e-a-u-t-i-f-u-l.
+Which word is spelt correctly?|necessary|neccessary;necesary;neccesary|Necessary has one c and double s.
+Which word is spelt correctly?|believe|beleive;belive;beleave|"i before e except after c": believe.
+Which word is spelt correctly?|tomorrow|tommorow;tomorow;tommorrow|Tomorrow has one m and double r.
+Which word is spelt correctly?|different|diffrent;diferent;differant|Different: d-i-f-f-e-r-e-n-t.
+Which word is spelt correctly?|friend|freind;frend;frient|Friend: f-r-i-e-n-d.
+Which word is spelt correctly?|library|libary;liberry;librery|Library has two r's: l-i-b-r-a-r-y.
+Which word is spelt correctly?|February|Febuary;Febrary;Februery|February has an r after the b.
+Which word is spelt correctly?|separate|seperate;separete;seperete|Separate: there is "a rat" in sep-a-rate.
+Which word is spelt correctly?|surprise|suprise;surprize;serprise|Surprise starts with "sur".
+Which word is spelt correctly?|address|adress;addres;addresse|Address has double d and double s.
+Which word is spelt correctly?|government|goverment;govenment;governmant|Government has an n before the m.
+Which word is spelt correctly?|answer|anser;answar;ansewr|Answer has a silent w.
+Which word is spelt correctly?|hospital|hospitel;hospitle;hosptal|Hospital: h-o-s-p-i-t-a-l.`),
+punct:PB(`
+Which sentence is punctuated correctly?|"Where are you going?" asked Mum.|"Where are you going," asked Mum?;Where are you going? asked Mum.;"Where are you going"? asked Mum.|The question mark goes inside the quotation marks.
+Which sentence is punctuated correctly?|I bought apples, oranges and bananas.|I bought apples oranges and bananas.;I bought, apples, oranges and bananas.;I bought apples, oranges, and, bananas.|Use commas to separate items in a list.
+Which sentence is punctuated correctly?|Mrs Lee lives in Ang Mo Kio.|mrs lee lives in ang mo kio.;Mrs lee lives in Ang mo kio.;Mrs Lee lives in ang mo kio.|Names of people and places start with capital letters.
+Which sentence is punctuated correctly?|The dog's bone is under the table.|The dogs bone is under the table.;The dogs' bone is under the table;The dog's bone is under the table|An apostrophe shows that the bone belongs to the dog, and a sentence ends with a full stop.
+Which sentence is punctuated correctly?|What a beautiful day it is!|What a beautiful day it is?;what a beautiful day it is!;What a beautiful day it is,|"What a…" shows strong feeling, so it ends with an exclamation mark.
+Which sentence is punctuated correctly?|"I can't come today," said Tom.|"I cant come today," said Tom.;"I can't come today." said Tom.;I can't come today, said Tom.|"Can't" needs an apostrophe, and a comma comes before the closing quotation mark.
+Which sentence is punctuated correctly?|On Monday, we will visit the Science Centre.|on Monday, we will visit the science centre.;On monday we will visit the Science Centre;On Monday, we will visit the science Centre.|Days and names of places take capital letters, and the sentence ends with a full stop.
+Which sentence is punctuated correctly?|Do you like durians?|Do you like durians.;do you like durians?;Do you like durians!|A question ends with a question mark and begins with a capital letter.
+Which sentence is punctuated correctly?|The children's shoes were muddy.|The childrens shoes were muddy.;The childrens' shoes were muddy.;The children's shoes were muddy|"Children" is already plural, so we add 's: children's.
+Which sentence is punctuated correctly?|"Watch out!" shouted the man.|"Watch out"! shouted the man.;Watch out! shouted the man.;"Watch out!," shouted the man.|The exclamation mark stays inside the quotation marks.`),
+comb:PB(`
+Combine: "Sam was hungry. He ate a sandwich."|Sam ate a sandwich because he was hungry.|Sam was hungry because he ate a sandwich.;Sam ate a sandwich although he was hungry.;Sam was hungry so he was a sandwich.|Being hungry is the reason, so: because he was hungry.
+Combine using "although": "It was raining. We went to the park."|Although it was raining, we went to the park.|Although we went to the park, it was raining.;Although it was raining, so we went to the park.;Although it was raining, but we went to the park.|"Although" shows contrast. Do not add "but" or "so".
+Combine using "who": "The girl won the race. She is my cousin."|The girl who won the race is my cousin.|The girl which won the race is my cousin.;The girl who is my cousin won the race she.;The girl won the race who is my cousin.|"Who" joins information about a person.
+Combine using "which": "I lost the pen. Dad gave it to me."|I lost the pen which Dad gave to me.|I lost the pen which Dad gave it to me.;I lost the pen who Dad gave to me.;Dad gave me the pen which I lost it.|After "which", do not repeat "it".
+Combine using "both … and": "Ali likes swimming. Ben likes swimming."|Both Ali and Ben like swimming.|Both Ali and Ben likes swimming.;Both Ali or Ben like swimming.;Ali both and Ben like swimming.|With "both … and", the subject is plural, so "like".
+Combine using "either … or": "You can have tea. You can have coffee."|You can have either tea or coffee.|You can have either tea and coffee.;You can either have tea nor coffee.;Either you can have tea or coffee and.|"Either … or" gives a choice between two things.
+Combine using "neither … nor": "Mei did not sing. Mei did not dance."|Mei neither sang nor danced.|Mei neither sang or danced.;Mei did not neither sing nor dance.;Mei neither sing nor danced.|Use "neither … nor" without "not".
+Combine using "as soon as": "The bell rang. The pupils ran out."|As soon as the bell rang, the pupils ran out.|As soon as the pupils ran out, the bell rang.;The bell rang as soon as the pupils ran out.;As soon the bell rang, the pupils ran out.|The pupils ran out right after the bell rang.
+Combine using "unless": "You must study hard. If not, you will fail."|You will fail unless you study hard.|You will fail unless you do not study hard.;Unless you will study hard, you fail.;You study hard unless you will fail.|"Unless" means "if not". Don't add "not" after it.
+Combine using "and": "Mum cooked dinner. Dad washed the dishes."|Mum cooked dinner and Dad washed the dishes.|Mum cooked dinner, Dad and washed the dishes.;Mum and cooked dinner Dad washed the dishes.;Mum cooked dinner and Dad wash the dishes.|"And" joins two actions.`),
+rel:PB(`
+The man ___ car was stolen called the police.|whose|who;which;whom|The car belongs to the man: whose.
+This is the park ___ we played yesterday.|where|which;who;when|"Where" is used for places.
+I remember the day ___ I first went to school.|when|where;which;who|"When" is used for times.
+The cake ___ she baked was delicious.|which|who;whose;where|"Which" refers to things.
+The boy ___ is sitting there is my brother.|who|which;whose;where|"Who" refers to people.
+The dog ___ tail is short is very friendly.|whose|who;which;who's|The tail belongs to the dog: whose.
+The shop ___ sells toys is closed.|which|who;where;whose|"Which" refers to the shop (a thing) doing the selling.
+The teacher ___ we like best is Mr Ong.|whom|whose;which;where|"Whom" is the object form of "who". (Many people also say "who" here.)
+My grandmother, ___ is 80 years old, still swims every day.|who|which;whose;where|"Who" refers to a person (my grandmother).
+Singapore is the city ___ I was born.|where|which;who;when|"Where" is used for places.
+Do you know the girl ___ bag is red?|whose|who;which;who's|The bag belongs to the girl: whose.
+Saturday is the day ___ we go swimming.|when|where;which;who|"When" is used for times and days.`),
+trans:PT(`
+Rewrite using "too … to": "The box is very heavy. I cannot lift it." → The box is too heavy for me ___ lift.|to|"Too … to" means something is so much that you cannot do it: too heavy for me to lift.
+"The tea is very hot. I cannot drink it." → The tea is ___ hot for me to drink.|too|"Too … to" shows something cannot be done: too hot for me to drink.
+"Ben is very tall. He can reach the top shelf." → Ben is tall ___ to reach the top shelf.|enough|"Enough to" shows something can be done: tall enough to reach.
+"The joke was very funny. We could not stop laughing." → The joke was ___ funny that we could not stop laughing.|so|"So … that" shows a result: so funny that…
+Direct to reported speech: Mei said, "I am tired." → Mei said that she ___ tired.|was|In reported speech, "am" changes to "was".
+Tom said, "I like ice cream." → Tom said that he ___ ice cream.|liked|In reported speech, "like" changes to "liked".
+Change to the passive: "The cat chased the mouse." → The mouse was ___ by the cat.|chased|Passive voice: the mouse was chased by the cat.
+"Jane is not as tall as Mary." → Mary is ___ than Jane.|taller|If Jane is not as tall as Mary, then Mary is taller than Jane.
+"Ali ran fast. Sam ran faster. Ken ran the fastest." → Ken was the ___ runner of the three.|fastest|The highest degree is "fastest".
+Make it a question: "She can swim." → ___ she swim?|Can|To ask a question, move "can" to the front: Can she swim?`),
+};
+const POSTERS=[
+ {html:`<div class="poster"><h3>Sunny Library Storytelling Week</h3><p><b>Date:</b> 3 to 7 June</p><p><b>Time:</b> 10 am to 11 am daily</p><p><b>Venue:</b> Children's Corner, Level 2</p><p><b>For:</b> children aged 7 to 10</p><p>Free entry! Register at the counter by 31 May.</p><p class="small">Bring along a book you love to win a bookmark!</p></div>`,
+  q:PB(`According to the poster, how long is each storytelling session?|One hour|Two hours;Thirty minutes;The whole day|The sessions run from 10 am to 11 am, which is one hour.
+Who can join the storytelling week?|Children aged 7 to 10|Children of all ages;Adults only;Children aged 3 to 6|The poster says it is for children aged 7 to 10.
+What must you do by 31 May?|Register at the counter|Pay for a ticket;Bring a bookmark;Write a story|"Register at the counter by 31 May."
+How can a child win a bookmark?|By bringing a book they love|By coming every day;By registering early;By telling a story on stage|"Bring along a book you love to win a bookmark!"`)},
+ {html:`<div class="poster"><h3>Green Park Clean-Up Day</h3><p><b>Saturday, 12 August, 8 am</b></p><p>Meet at the main gate of Green Park.</p><p>Gloves and bags will be provided.</p><p>Please bring: a water bottle and a hat.</p><p>Every volunteer gets a free T-shirt!</p><p class="small">Organised by the Green Park Residents' Committee</p></div>`,
+  q:PB(`What is the purpose of the event?|To clean up the park|To plant trees;To have a picnic;To sell T-shirts|It is a "Clean-Up Day".
+Which item should volunteers bring themselves?|A water bottle|Gloves;Rubbish bags;A T-shirt|Gloves and bags are provided; volunteers bring a water bottle and a hat.
+Where should volunteers meet?|At the main gate of Green Park|At the community centre;At the playground;At the bus stop|"Meet at the main gate of Green Park."
+Who organised the event?|The Green Park Residents' Committee|The school;The volunteers;The library|The small print at the bottom says who organised it.`)},
+ {html:`<div class="poster"><h3>Swim Smart Holiday Classes</h3><p><b>Beginner:</b> Mon and Wed, 9 am, $60 for 4 lessons</p><p><b>Intermediate:</b> Tue and Thu, 10 am, $80 for 4 lessons</p><p>Venue: Bukit Swimming Complex</p><p>Sign up with a friend and each of you gets <b>$10 off</b>!</p><p class="small">Lessons are cancelled if there is lightning.</p></div>`,
+  q:PB(`On which days are the beginner classes held?|Mondays and Wednesdays|Tuesdays and Thursdays;Saturdays;Every day|Beginner: Mon and Wed.
+How much does one intermediate lesson cost?|$20|$80;$60;$15|$80 for 4 lessons, so each lesson costs $80 ÷ 4 = $20.
+How much would a beginner pay if she signed up with a friend?|$50|$60;$70;$10|$60 − $10 = $50.
+When are lessons cancelled?|When there is lightning|When it is sunny;On public holidays;When fewer than 4 pupils come|"Lessons are cancelled if there is lightning."`)}];
+const PASSAGES=[
+ {t:'The Lost Kitten',p:`On the way home from school, Ravi heard a soft cry coming from a drain. He knelt down and saw a tiny grey kitten shivering in the cold water. Ravi carefully lifted it out and wrapped it in his handkerchief.<br><br>At home, his mother warmed some milk while Ravi dried the kitten with a towel. "We cannot keep it," Mother said gently, "but we can find its owner." The next day, Ravi put up posters around the block. That evening, a girl named Siti knocked on the door. Her eyes lit up when she saw the kitten. "Snowy!" she cried. She thanked Ravi again and again.`,
+  q:PB(`Where did Ravi find the kitten?|In a drain|In a box;Under a car;At school|He heard a cry coming from a drain.
+Why was the kitten shivering?|It was in cold water|It was hungry;It was afraid of Ravi;It was sick|It was "shivering in the cold water".
+What did Ravi do to find the kitten's owner?|He put up posters|He called the police;He asked his teacher;He went to an animal shelter|"Ravi put up posters around the block."
+How did Siti feel when she saw the kitten?|Happy and grateful|Angry;Scared;Bored|Her eyes lit up and she thanked Ravi again and again.`)},
+ {t:'Grandpa\'s Garden',p:`Every Saturday, Mei visits her grandfather. He lives in a small flat, but his corridor is full of plants. There are pots of chilli, basil and even a tiny lime tree.<br><br>"Plants are like people," Grandpa likes to say. "They need water, sunlight and patience." Last month, Mei planted some bean seeds in an old yoghurt cup. She watered them every week, but nothing happened. She almost gave up. Then one morning, a small green shoot poked out of the soil. Mei shouted with joy. Grandpa smiled and said, "See? Patience."`,
+  q:PB(`Where does Grandpa grow his plants?|Along his corridor|In a big garden;On a farm;At a school|"His corridor is full of plants."
+What did Mei use as a pot for her seeds?|An old yoghurt cup|A tin can;A flowerpot;A shoebox|She planted the seeds "in an old yoghurt cup".
+What does the word "patience" in the passage mean?|Being able to wait calmly|Being very strong;Being in a hurry;Being clever|Mei had to wait a long time before the shoot appeared.
+What lesson does Mei learn?|Good things can take time|Plants do not need water;Grandpa is always right;Seeds grow in one day|The seeds took a while to grow, so Mei learned to be patient.`)},
+ {t:'The School Concert',p:`Jun Wei was chosen to play the drums at the school concert. For weeks he practised every afternoon. On the night of the concert, his hands were cold and his heart was beating fast. "What if I make a mistake?" he whispered to his friend Daniel.<br><br>"Just do your best," Daniel replied. When the music began, Jun Wei counted the beats in his head. Halfway through, he missed one beat, but he kept going. At the end, the audience clapped loudly. His parents were waving from the third row. Jun Wei realised that one small mistake did not spoil the whole performance.`,
+  q:PB(`How did Jun Wei feel before the concert?|Nervous|Excited and calm;Angry;Sleepy|His hands were cold and his heart was beating fast.
+What did Daniel tell Jun Wei to do?|Do his best|Stay at home;Play faster;Count the audience|"Just do your best," Daniel replied.
+What happened halfway through the performance?|Jun Wei missed a beat but kept going|Jun Wei stopped playing;The lights went out;Daniel took over the drums|"He missed one beat, but he kept going."
+What did Jun Wei realise at the end?|One small mistake did not spoil the performance|He should never play the drums again;Daniel was a better drummer;The audience did not like the music|The last sentence tells us what he realised.`)}];
+const CCLOZE=[{t:`It was a hot afternoon. Lina and her brother decided to (1) ___ to the beach. They packed sandwiches, towels and a big bottle of water. When they (2) ___, the beach was crowded. They found a shady spot (3) ___ a coconut tree. Lina built a sandcastle (4) ___ her brother swam in the sea.`,
+  q:PB(`(1)|go|going;went;goes|After "decided to", use the base form: go.
+(2)|arrived|arrive;arriving;arrives|The story is in the past: arrived.
+(3)|under|on;between;into|The shady spot is below the tree: under.
+(4)|while|because;so;unless|Two things happened at the same time: while.`)},
+ {t:`Every year, the school holds a Sports Day. This year, Daniel (1) ___ chosen to run in the relay. He practised hard (2) ___ he wanted his team to win. On the day itself, it was (3) ___ windy, but the race went on. Daniel's team came in first, and they were (4) ___ proud of themselves.`,
+  q:PB(`(1)|was|is;were;be|One boy, in the past: was.
+(2)|because|but;although;unless|He practised hard for a reason: because.
+(3)|very|much;many;more|"Very windy" describes how windy it was.
+(4)|extremely|extreme;extremes;extremer|"Extremely" describes the adjective "proud".`)},
+ {t:`Mrs Lim's class went on a trip to the Botanic Gardens. The pupils (1) ___ excited when they got off the bus. Their guide showed them a tree (2) ___ was over a hundred years old. Ben was so busy taking photos (3) ___ he nearly got left behind. At the end of the day, everyone agreed (4) ___ it was the best trip ever.`,
+  q:PB(`(1)|were|was;is;be|"The pupils" is plural and the story is in the past: were.
+(2)|which|who;whose;where|"Which" refers to the tree (a thing).
+(3)|that|than;then;because|"So busy … that" shows the result.
+(4)|that|than;what;who|"Agreed that" introduces what everyone agreed.`)}];
+const EDSPELL=PT(`
+Find the spelling mistake and type the correct word: "We had a wonderfull time at the zoo."|wonderful|Wonderful ends with one l: wonderful.
+Find the spelling mistake and type the correct word: "My freind lent me his pencil."|friend|Friend: i before e.
+Find the spelling mistake and type the correct word: "The resturant was full of people."|restaurant|Restaurant: r-e-s-t-a-u-r-a-n-t.
+Find the spelling mistake and type the correct word: "She was very greatful for the help."|grateful|Grateful: g-r-a-t-e-f-u-l.
+Find the spelling mistake and type the correct word: "We will meet again tommorow."|tomorrow|Tomorrow: one m, double r.
+Find the spelling mistake and type the correct word: "He was not sure wether to go."|whether|"Whether" (with an h) is used for choices.
+Find the spelling mistake and type the correct word: "The childrens' playground is new."|children's|"Children" is plural already; add 's: children's.
+Find the spelling mistake and type the correct word: "I recieved a letter yesterday."|received|"i before e except after c": received.
+Find the spelling mistake and type the correct word: "Our neighbour is very freindly."|friendly|Friendly: f-r-i-e-n-d-l-y.
+Find the spelling mistake and type the correct word: "The library is seperate from the hall."|separate|Separate: s-e-p-a-r-a-t-e.`);
+const EDGRAM=PT(`
+Find the grammar mistake and type the correct word: "Yesterday, my sister <u>go</u> to the market."|went|"Yesterday" means past tense: went.
+Find the grammar mistake and type the correct word: "Each of the boys <u>have</u> a bicycle."|has|"Each" is singular: has.
+Find the grammar mistake and type the correct word: "The dog wagged <u>it's</u> tail."|its|"Its" shows belonging. "It's" means "it is".
+Find the grammar mistake and type the correct word: "There <u>is</u> many people at the party."|are|"Many people" is plural: are.
+Find the grammar mistake and type the correct word: "She has <u>wrote</u> a letter to her pen pal."|written|After "has", use the past participle: written.
+Find the grammar mistake and type the correct word: "My mother and <u>me</u> went shopping."|I|"My mother and I" is the subject: I.
+Find the grammar mistake and type the correct word: "He is the <u>most tall</u> boy in class." (type the correct form)|tallest|For short adjectives, use -est: tallest.
+Find the grammar mistake and type the correct word: "The children <u>was</u> playing in the rain."|were|"Children" is plural: were.
+Find the grammar mistake and type the correct word: "I have lived here <u>for</u> 2020."|since|Use "since" with a starting point in time.
+Find the grammar mistake and type the correct word: "Ali walked <u>slow</u> to the bus stop."|slowly|To describe how he walked, use the adverb: slowly.`);
+const ENH={g:'Look for time words (yesterday, every day, now) and check whether the subject is singular or plural.',v:'Read the whole sentence and think about what makes sense.',e:'Read the sentence aloud in your head. Which word sounds wrong?',s:'Keep the meaning the same. Check the joining word and the verb form.',r:'Find the part of the text that gives the answer before choosing.'};
+function posterQ(){const p=pick(POSTERS),it=pick(p.q),[q,a,w,e]=it;return mcq({key:'po'+POSTERS.indexOf(p)+p.q.indexOf(it),ask:q,fig:()=>p.html,answer:a,wrong:w,explain:e,hint:ENH.r,review:q,optClass:'txt'})}
+function passageQ(){const p=pick(PASSAGES),it=pick(p.q),[q,a,w,e]=it;return mcq({key:'pa'+PASSAGES.indexOf(p)+p.q.indexOf(it),ask:q,fig:()=>`<div class="passage"><h3>${p.t}</h3><p>${p.p}</p></div>`,answer:a,wrong:w,explain:e,hint:ENH.r,review:q,optClass:'txt'})}
+function cclozeQ(){const p=pick(CCLOZE),i=rnd(0,p.q.length-1),[n,a,w,e]=p.q[i];const txt=p.t.replace(/\((\d)\) ___/g,(m,k)=>+k===i+1?`<span class="blank on">(${k}) ______</span>`:`<span class="blank">(${k})</span>`);
+  return mcq({key:'cc'+CCLOZE.indexOf(p)+i,ask:`Choose the best word for blank <b>${n}</b>.`,fig:()=>`<div class="passage"><p>${txt}</p></div>`,answer:a,wrong:w,explain:e,hint:ENH.r,review:`Cloze blank ${n}`})}
+const ELV={
+ egram:[L5('tense','Tenses','Past, present, future and continuous',[()=>bankMCQ(EB.tense,'et',ENH.g)]),L5('sva','Subject–verb agreement','is/are, has/have, each, neither…nor',[()=>bankMCQ(EB.sva,'es',ENH.g)]),L5('pron','Pronouns','me/I, its/it’s, who/which/whose',[()=>bankMCQ(EB.pron,'ep',ENH.g)]),L5('prep','Prepositions and connectors','in/on/at, because/so/although',[()=>bankMCQ(EB.prep,'eo',ENH.g)]),MIX('Grammar mix')],
+ evocab:[L5('vctx','Words in context','Pick the word that fits',[()=>bankMCQ(EB.vctx,'ev',ENH.v)]),L5('synant','Synonyms and antonyms','Same and opposite meanings',[()=>bankMCQ(EB.synant,'ey',ENH.v)]),L5('colphr','Collective nouns and phrases','A pride of lions, give up…',[()=>bankMCQ(EB.colphr,'ec',ENH.v)]),L5('spell','Spelling','Which word is spelt correctly?',[()=>bankMCQ(EB.spell,'ez',ENH.v)]),MIX('Word mix')],
+ eedit:[L5('edspell','Spelling errors','Type the correct spelling',[()=>bankText(EDSPELL,'ed',ENH.e)]),L5('edgram','Grammar errors','Type the correct word',[()=>bankText(EDGRAM,'eg',ENH.e)]),L5('punct','Punctuation','Capitals, commas, apostrophes, speech marks',[()=>bankMCQ(EB.punct,'eu',ENH.e)]),MIX('Editing mix')],
+ esynth:[L5('comb','Joining sentences','because, although, either…or',[()=>bankMCQ(EB.comb,'ej',ENH.s)]),L5('rel','who, which, whose, where','Relative pronouns',[()=>bankMCQ(EB.rel,'er',ENH.s)]),L5('trans','Transformation','too…to, so…that, reported speech',[()=>bankText(EB.trans,'ex',ENH.s)]),MIX('Synthesis mix')],
+ eread:[L5('visual','Visual texts','Posters and notices',[posterQ]),L5('story','Story passages','Read and answer',[passageQ]),L5('ccloze','Comprehension cloze','Fill the gaps in a passage',[cclozeQ]),MIX('Reading mix')]};
+/* English learn pages */
+let TV='walk',TT='past';
+const VERBS={walk:['walk','walks','walked','walked','walking'],eat:['eat','eats','ate','eaten','eating'],go:['go','goes','went','gone','going'],write:['write','writes','wrote','written','writing'],swim:['swim','swims','swam','swum','swimming']};
+function drawTense(){const v=VERBS[TV],rows={past:[['Simple past','Yesterday, I '+v[2]+'.','A finished action in the past'],['Past continuous','I was '+v[4]+' when the phone rang.','An action going on in the past']],present:[['Simple present','I '+v[0]+' every day. She '+v[1]+' every day.','Habits and facts (add -s for he/she/it)'],['Present continuous','Look! I am '+v[4]+' now.','Happening right now'],['Present perfect','I have '+v[3]+' already.','Happened before now, still matters']],future:[['Simple future','Tomorrow, I will '+v[0]+'.','Something that will happen']]}[TT];
+  $('#tbox').innerHTML=`<div class="tline">${['past','present','future'].map(t=>`<button class="tl${t===TT?' on':''}" data-tt="${t}">${cap(t)}</button>`).join('')}</div>`+tableHTML(['Tense','Example','When to use it'],rows,null,true);$$('#tverb .chip').forEach(b=>b.classList.toggle('on',b.dataset.tv===TV))}
+const eGramLearn=()=>`<div class="card"><h1>Tenses on a timeline</h1><p class="lead">Pick a verb, then tap past, present or future to see how it changes.</p>${chips('tverb',Object.keys(VERBS).map(k=>[k,k]),TV,'data-tv')}<div id="tbox"></div></div>
+<div class="card"><h1>Subject–verb agreement</h1>${tableHTML(['Rule','Example'],[['One person or thing → verb with -s','The <b>dog barks</b>. My <b>father goes</b> to work.'],['More than one → verb without -s','The <b>dogs bark</b>. My <b>parents go</b> to work.'],['each, every, everyone, neither of → singular','<b>Each</b> of the boys <b>has</b> a bag.'],['either…or / neither…nor → follow the nearer noun','Neither Ali nor his <b>brothers are</b> here.'],['Ignore "together with", "as well as"','The teacher, together with her pupils, <b>is</b> here.']],null,true)}</div>
+<div class="card"><h1>Pronouns</h1>${tableHTML(['Subject','Object','Possessive','Reflexive'],[['I','me','mine','myself'],['you','you','yours','yourself'],['he','him','his','himself'],['she','her','hers','herself'],['it','it','its','itself'],['we','us','ours','ourselves'],['they','them','theirs','themselves']],null,true)}<p class="say"><b>its</b> = belonging (the dog wagged its tail). <b>it's</b> = it is.</p></div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+const eVocabLearn=()=>`<div class="card"><h1>Collective nouns</h1><div class="cgridw">${[['a school of','fish'],['a herd of','cows'],['a swarm of','bees'],['a pride of','lions'],['a pack of','wolves'],['a flock of','sheep / birds'],['a bunch of','grapes / flowers'],['a litter of','puppies / kittens']].map(([a,b])=>`<div class="wcardx"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>
+<div class="card"><h1>Phrasal verbs</h1>${tableHTML(['Phrase','Meaning'],[['give up','stop trying'],['look after','take care of'],['take after','look or act like a parent'],['take off','remove (clothes, shoes)'],['go off','ring (an alarm) or explode'],['put off','delay to a later time']],null,true)}</div>
+<div class="steps"><div class="step"><span class="n">1</span><h2>Read the whole sentence</h2><p>Clues are often after the blank, not just before it.</p></div><div class="step"><span class="n">2</span><h2>Try each word</h2><p>Say the sentence with each option. Which one makes sense?</p></div><div class="step"><span class="n">3</span><h2>Spelling tricks</h2><p>"i before e except after c": believe, receive. Say silent letters to remember them: Wed-nes-day.</p></div></div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+const eEditLearn=()=>`<div class="card"><h1>How to edit</h1><div class="steps inner"><div class="step"><span class="n">1</span><h2>Read slowly</h2><p>Read the sentence in your head as if you were the teacher.</p></div><div class="step"><span class="n">2</span><h2>Check the verb</h2><p>Is it the right tense? Does it agree with the subject?</p></div><div class="step"><span class="n">3</span><h2>Check the spelling</h2><p>Look for double letters, silent letters and ie/ei.</p></div></div></div>
+<div class="card"><h1>Punctuation checklist</h1>${tableHTML(['Mark','Use it for','Example'],[['Capital letter','Start of sentence, names, places, days, months','On <b>M</b>onday, <b>M</b>ei went to <b>S</b>entosa.'],['. ? !','Ending a statement, question or exclamation','Do you like durians?'],[',','Lists, and before closing speech marks','"I\'m ready," said Tom.'],["'",'Belonging and short forms',"the dog's bone, can't"],['" "','Exact words someone says','"Watch out!" shouted the man.']],null,true)}</div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+const eSynthLearn=()=>`<div class="card"><h1>Joining and changing sentences</h1>${tableHTML(['Pattern','Example'],[['because / so','I stayed home <b>because</b> it rained. It rained, <b>so</b> I stayed home.'],['although (no "but")','<b>Although</b> it rained, we went out.'],['who / which / whose','The girl <b>who</b> won is my cousin. The pen <b>which</b> Dad gave me is lost.'],['both … and (plural verb)','<b>Both</b> Ali <b>and</b> Ben <b>like</b> swimming.'],['either … or / neither … nor','You can have <b>either</b> tea <b>or</b> coffee. Mei <b>neither</b> sang <b>nor</b> danced.'],['too … to / enough to','The box is <b>too</b> heavy <b>to</b> lift. He is tall <b>enough to</b> reach it.'],['so … that','The joke was <b>so</b> funny <b>that</b> we laughed.'],['unless (= if not)','You will be late <b>unless</b> you hurry.'],['Reported speech','Mei said, "I <b>am</b> tired." → Mei said that she <b>was</b> tired.']],null,true)}</div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+const eReadLearn=()=>`<div class="steps"><div class="step"><span class="n">1</span><h2>Read the questions first</h2><p>Then you know what to look for.</p></div><div class="step"><span class="n">2</span><h2>Find the evidence</h2><p>Underline the words in the text that give the answer.</p></div><div class="step"><span class="n">3</span><h2>Feelings</h2><p>Look at what characters do and say. Cold hands and a fast heartbeat mean nervous.</p></div><div class="step"><span class="n">4</span><h2>Posters</h2><p>Check the small print: dates, prices, who it is for.</p></div><div class="step"><span class="n">5</span><h2>Cloze</h2><p>Read the whole passage first. Check tense and meaning for each gap.</p></div></div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+const engPics={
+ egram:SP(`<rect y="108" width="300" height="22" class="s-hill"/>${['is','are','was','were'].map((t,i)=>`<g transform="translate(${30+i*64},${36+(i%2)*14})"><rect width="52" height="52" rx="12" fill="${['#2f7fe0','#46ad4b','#ff7a1a','#e8445a'][i]}"/><text x="26" y="34" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#fff" text-anchor="middle">${t}</text></g>`).join('')}`),
+ evocab:SP(`<rect x="60" y="24" width="180" height="86" rx="10" fill="#fff" stroke="#14263a" stroke-width="3"/><text x="150" y="62" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="#14263a" text-anchor="middle">huge</text><text x="150" y="94" font-family="Fredoka,sans-serif" font-weight="600" font-size="18" fill="#46ad4b" text-anchor="middle">= enormous</text>`),
+ eedit:SP(`<rect x="40" y="34" width="220" height="64" rx="10" fill="#fff" stroke="#14263a" stroke-width="3"/><text x="70" y="74" font-family="Fredoka,sans-serif" font-weight="600" font-size="22" fill="#14263a">freind</text><path d="M66,80 q20,8 70,0" stroke="#e8445a" stroke-width="3" fill="none"/><text x="160" y="74" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#46ad4b">friend</text>`),
+ esynth:SP(`<rect x="20" y="30" width="110" height="34" rx="8" fill="#c5ddff"/><rect x="20" y="76" width="110" height="34" rx="8" fill="#bfeccb"/><path d="M140,70 L170,70" stroke="#14263a" stroke-width="4"/><path d="M164,60 l10,10 l-10,10" stroke="#14263a" stroke-width="4" fill="none"/><rect x="182" y="46" width="100" height="48" rx="8" fill="#ffd8b0"/><text x="232" y="76" font-family="Fredoka,sans-serif" font-weight="700" font-size="16" fill="#14263a" text-anchor="middle">because</text>`),
+ eread:SP(`<rect y="110" width="300" height="20" class="s-hill"/><path d="M70,40 L150,48 L230,40 L230,104 L150,112 L70,104Z" fill="#fff" stroke="#14263a" stroke-width="3"/><path d="M150,48 L150,112" stroke="#14263a" stroke-width="2"/>${[0,1,2,3].map(i=>`<path d="M84,${60+i*11} h52 M164,${60+i*11} h52" stroke="#9aa5b1" stroke-width="4" stroke-linecap="round"/>`).join('')}`)};
+
+/* ================= HIGHER CHINESE 高级华文 (P4) ================= */
+const ZB={
+bianzi:PB(`
+选出正确的字：我（___）经做完功课了。|已|己;巳;以|“已经”的“已”，上面开一个小口。“自己”的“己”不封口。
+选出正确的字：这是我（___）己画的图画。|自|白;目;日|“自己”的“自”。
+选出正确的字：今天是（___）天，阳光很好。|晴|睛;清;请|天气好用“晴”，有“日”字旁。
+选出正确的字：他的眼（___）又大又亮。|睛|晴;清;情|眼睛的“睛”是“目”字旁。
+选出正确的字：老师的话我听得很（___）楚。|清|晴;请;情|“清楚”的“清”是三点水。
+选出正确的字：（___）问，图书馆在哪里？|请|清;晴;情|“请问”的“请”是言字旁，和说话有关。
+选出正确的字：考了一百分，我的心（___）很好。|情|请;清;晴|“心情”的“情”是竖心旁，和心情有关。
+选出正确的字：上课时要（___）意听讲。|注|住;往;柱|“注意”的“注”是三点水。
+选出正确的字：我（___）在一栋组屋里。|住|注;往;柱|“住”是单人旁，人住在房子里。
+选出正确的字：一直（___）前走就到了。|往|住;注;柱|“往前走”的“往”是双人旁，和行走有关。
+选出正确的字：（___）末我们去公园野餐。|周|同;用;调|“周末”是一个星期的最后两天。
+选出正确的字：周（___）我和家人去海边玩。|末|未;木;朱|“周末”的“末”上面一横长。“未来”的“未”上面一横短。
+选出正确的字：请你在这个（___）位上坐下。|座|坐;做;作|名词“座位”用“座”。动作“坐下”用“坐”。
+选出正确的字：我每天放学后先（___）功课。|做|作;坐;座|“做功课”用“做”。
+选出正确的字：明天（___）见！|再|在;才;载|“再”表示又一次。“在”表示在什么地方。
+选出正确的字：妈妈（___）厨房里煮饭。|在|再;才;存|表示地点用“在”。
+选出正确的字：哥哥打球打得很（___）害。|厉|历;励;力|“厉害”的“厉”。
+选出正确的字：老师（___）励我继续努力。|鼓|故;古;苦|“鼓励”的“鼓”。`),
+bushou:PB(`
+“河”字的部首是什么？|氵|口;可;亻|“河”和水有关，部首是三点水。
+“想”字的部首是什么？|心|木;目;相|“想”和心有关，部首是“心”。
+“妈”字的部首是什么？|女|马;口;又|“妈”是女性，部首是“女”。
+“树”字的部首是什么？|木|又;寸;对|树是植物，部首是“木”。
+“说”字的部首是什么？|讠|口;兑;八|说话用嘴巴，部首是言字旁“讠”。
+“打”字的部首是什么？|扌|丁;木;亻|打要用手，部首是提手旁“扌”。
+“明”字的部首是什么？|日|月;目;口|“明”的部首是“日”。
+“饭”字的部首是什么？|饣|反;又;食|吃饭的“饭”，部首是食字旁“饣”。
+“草”字的部首是什么？|艹|早;日;十|花草的“草”，部首是草字头“艹”。
+“进”字的部首是什么？|辶|井;二;走|“进”和行走有关，部首是走之“辶”。
+“热”字的部首是什么？|灬|扌;丸;火|“热”下面四点是“灬”，和火有关。
+“家”字的部首是什么？|宀|豕;一;冖|“家”上面是宝盖头“宀”，表示房子。
+“跑”字的部首是什么？|⻊|包;口;止|“跑”要用脚，部首是足字旁。
+“铁”字的部首是什么？|钅|失;金;人|“铁”是金属，部首是金字旁“钅”。
+“笑”字的部首是什么？|⺮|夭;大;人|“笑”上面是竹字头。
+“病”字的部首是什么？|疒|丙;广;人|生病的“病”，部首是病字旁“疒”。`),
+duoyin:PB(`
+“长大”的“长”读什么？|zhǎng|cháng;chǎng;zhàng|长大、校长的“长”读 zhǎng；长短的“长”读 cháng。
+“长短”的“长”读什么？|cháng|zhǎng;chàng;zháng|长短、长城的“长”读 cháng。
+“快乐”的“乐”读什么？|lè|yuè;luò;yào|快乐的“乐”读 lè；音乐的“乐”读 yuè。
+“音乐”的“乐”读什么？|yuè|lè;yè;lùe|音乐、乐器的“乐”读 yuè。
+“银行”的“行”读什么？|háng|xíng;hàng;xǐng|银行的“行”读 háng；行走的“行”读 xíng。
+“行人”的“行”读什么？|xíng|háng;xìng;hǎng|行人、步行的“行”读 xíng。
+“睡觉”的“觉”读什么？|jiào|jué;jiǎo;juè|睡觉的“觉”读 jiào；觉得的“觉”读 jué。
+“觉得”的“觉”读什么？|jué|jiào;jiǎo;juě|觉得、感觉的“觉”读 jué。
+“还书”的“还”读什么？|huán|hái;hàn;huàn|还书（把东西给回去）的“还”读 huán；还有的“还”读 hái。
+“重要”的“重”读什么？|zhòng|chóng;zhǒng;chòng|重要、很重的“重”读 zhòng；重新的“重”读 chóng。
+“重新”的“重”读什么？|chóng|zhòng;chǒng;zhōng|重新、重复的“重”读 chóng。
+“爱好”的“好”读什么？|hào|hǎo;háo;hāo|爱好的“好”读 hào；好人的“好”读 hǎo。
+“种树”的“种”读什么？|zhòng|zhǒng;chóng;zhōng|种树（动作）读 zhòng；种子读 zhǒng。
+“头发”的“发”读什么？|fà|fā;fá;fǎ|头发的“发”读 fà；发现的“发”读 fā。
+“少年”的“少”读什么？|shào|shǎo;sháo;shāo|少年的“少”读 shào；多少的“少”读 shǎo。
+“便宜”的“便”读什么？|pián|biàn;biān;piàn|便宜的“便”读 pián；方便的“便”读 biàn。`),
+ciyu:PB(`
+天上（___），看来快要下雨了。|乌云密布|万里无云;阳光灿烂;风和日丽|快下雨时天空布满乌云：乌云密布。
+弟弟做错了事，害怕得不敢（___）妈妈。|面对|面包;对面;面前|“面对”表示正面对着某人或某事。
+我们要（___）用水，不要浪费。|节约|节日;约好;浪费|不浪费就是“节约”。
+小明上课很（___），从来不说话。|专心|开心;伤心;关心|上课认真听讲是“专心”。
+这道数学题很难，我想了很久才（___）。|想出来|想起来;想下去;想过去|找到答案是“想出来”。
+奶奶年纪大了，我们要多（___）她。|关心|开心;专心;担心|照顾、在意别人是“关心”。
+他跑得很快，（___）第一个到达终点。|终于|始终;于是;突然|经过努力最后做到：终于。
+小华（___）想到一个好办法。|忽然|忽视;自然;当然|事情来得很快、没想到：忽然。
+妈妈看到我的成绩进步了，脸上露出了（___）的笑容。|满意|满足;意思;注意|对结果感到高兴是“满意”。
+运动会上，大家都在为选手（___）。|加油|加入;油漆;加上|为别人鼓劲是“加油”。
+这件衣服太贵了，我们买一件比较（___）的吧。|便宜|方便;宜人;便利|价钱低是“便宜”。
+弟弟把房间整理得（___）的。|整整齐齐|乱七八糟;高高兴兴;冷冷清清|房间整理好了很整齐：整整齐齐。`),
+dapei:PB(`
+选出搭配正确的词语：（___）交通规则|遵守|保护;参加;养成|规则要“遵守”。
+选出搭配正确的词语：（___）好习惯|养成|遵守;解决;举行|习惯是慢慢“养成”的。
+选出搭配正确的词语：（___）环境|保护|遵守;发生;举行|“保护环境”。
+选出搭配正确的词语：（___）问题|解决|保护;养成;遵守|问题需要“解决”。
+选出搭配正确的词语：（___）运动会|举行|发生;养成;解决|活动、比赛要“举行”。
+选出搭配正确的词语：（___）困难|克服|遵守;举行;保护|“克服困难”。
+选出搭配正确的词语：（___）脾气|发|做;打;开|生气就是“发脾气”。
+选出搭配正确的词语：（___）建议|提出|举行;养成;遵守|意见、建议要“提出”。
+选出正确的量词：一（___）伞|把|张;条;本|伞有把手，用“把”。
+选出正确的量词：一（___）鱼|条|只;头;张|长长的鱼用“条”。
+选出正确的量词：一（___）纸|张|本;条;把|纸是平平的，用“张”。
+选出正确的量词：一（___）马|匹|头;条;张|马用“匹”。
+选出正确的量词：一（___）山|座|个;块;张|高大固定的东西，如山、桥，用“座”。
+选出正确的量词：一（___）树|棵|朵;根;片|树用“棵”。
+选出正确的量词：一（___）信|封|张;本;份|信用“封”。
+选出正确的量词：一（___）眼镜|副|双;对;个|眼镜用“副”。
+选出正确的量词：一（___）画|幅|张;本;副|画用“幅”，也可以用“张”。这里最好的是“幅”。
+选出正确的量词：一（___）葡萄|串|朵;粒;根|连在一起的葡萄是一“串”。`),
+jinfan:PB(`
+“美丽”的近义词是什么？|漂亮|难看;美味;丽华|美丽和漂亮意思相近。
+“立刻”的近义词是什么？|马上|慢慢;以后;刚才|立刻和马上都表示时间很快。
+“突然”的近义词是什么？|忽然|当然;自然;仍然|突然和忽然意思相近。
+“帮助”的近义词是什么？|帮忙|助手;阻止;妨碍|帮助和帮忙意思相近。
+“高兴”的近义词是什么？|开心|伤心;担心;关心|高兴和开心意思相近。
+“勇敢”的近义词是什么？|大胆|胆小;勇气;害怕|勇敢和大胆意思相近。
+“安静”的反义词是什么？|吵闹|宁静;平静;静止|安静的反面是吵闹。
+“熟悉”的反义词是什么？|陌生|认识;熟练;了解|熟悉的反面是陌生。
+“节约”的反义词是什么？|浪费|节省;约定;保存|节约的反面是浪费。
+“增加”的反义词是什么？|减少|增多;加上;添加|增加的反面是减少。
+“成功”的反义词是什么？|失败|胜利;成绩;完成|成功的反面是失败。
+“粗心”的反义词是什么？|细心|马虎;粗糙;小心眼|粗心的反面是细心。
+“热闹”的反义词是什么？|冷清|热情;闹钟;拥挤|热闹的反面是冷清。
+“危险”的反义词是什么？|安全|危机;紧张;保险|危险的反面是安全。`),
+cymean:PB(`
+“自言自语”是什么意思？|自己跟自己说话|大家一起说话;说话很大声;不说话|“自言自语”就是自己对自己说话。
+“灵机一动”是什么意思？|突然想到一个好办法|身体动了一下;机器坏了;做事很慢|“灵机一动”表示忽然有了好主意。
+“手舞足蹈”是什么意思？|高兴得手和脚都动起来|跳舞跳得很好;手脚受伤了;走路很快|形容非常高兴的样子。
+“闷闷不乐”是什么意思？|心里很不开心|天气很闷热;很快乐;很吵闹|心里有事，不快乐。
+“见义勇为”是什么意思？|看到正义的事勇敢地去做|看见了朋友;做事很害怕;勇敢地打架|看到应该帮忙的事，勇敢地出手。
+“九牛二虎之力”是什么意思？|非常大的力气|九头牛和两只老虎;很小的力气;跑得很快|形容用了很大的力气。
+“倾盆大雨”是什么意思？|雨下得非常大|雨下得很小;盆子很大;天气很好|雨大得像用盆子倒水。
+“目不转睛”是什么意思？|眼睛一动不动地看|眼睛不舒服;不想看;看得很快|形容看得很专心。
+“七上八下”是什么意思？|心里很紧张不安|上楼下楼;数数字;非常高兴|形容心里紧张、不安。
+“兴高采烈”是什么意思？|非常高兴|很生气;很伤心;很害怕|形容兴致很高，非常高兴。
+“小心翼翼”是什么意思？|非常小心|很粗心;很勇敢;飞得很高|形容做事很小心谨慎。
+“争先恐后”是什么意思？|抢着向前，怕落在后面|很害怕;慢慢地走;排队等候|大家都抢着做，怕落后。
+“半途而废”是什么意思？|事情做到一半就放弃|走了一半的路;坚持到底;做得很好|做事不能坚持到底。
+“狼吞虎咽”是什么意思？|吃得又快又急|吃得很慢;不想吃;狼和老虎在吃饭|形容吃东西又猛又急。
+“人山人海”是什么意思？|人非常多|山上有很多树;人很少;海边有山|形容聚集的人非常多。
+“彬彬有礼”是什么意思？|很有礼貌|很没礼貌;收到礼物;很害羞|形容文雅、有礼貌。`),
+cyuse:PB(`
+弟弟看着窗外的雨，（___）地说：“雨什么时候才停呀？”|自言自语|手舞足蹈;狼吞虎咽;人山人海|一个人对着窗外说话：自言自语。
+大家正想不出办法时，小明（___），想到了一个好主意。|灵机一动|闷闷不乐;半途而废;七上八下|突然想到办法：灵机一动。
+听到考试得了第一名，小华高兴得（___）。|手舞足蹈|小心翼翼;目不转睛;闷闷不乐|非常高兴：手舞足蹈。
+国庆检阅那天，看台上（___），热闹极了。|人山人海|乌云密布;小心翼翼;自言自语|人非常多：人山人海。
+妹妹端着一碗热汤，（___）地走进客厅。|小心翼翼|狼吞虎咽;兴高采烈;争先恐后|端热汤要非常小心：小心翼翼。
+上课时，同学们（___）地看着老师做实验。|目不转睛|东张西望;七上八下;半途而废|看得很专心：目不转睛。
+哥哥饿极了，一回到家就（___）地吃起饭来。|狼吞虎咽|彬彬有礼;小心翼翼;手舞足蹈|吃得又快又急：狼吞虎咽。
+学钢琴遇到困难，我们不能（___）。|半途而废|争先恐后;兴高采烈;目不转睛|遇到困难不要放弃：不能半途而废。
+等成绩公布的时候，我的心里（___）的。|七上八下|兴高采烈;人山人海;倾盆大雨|紧张不安：七上八下。
+那位叔叔（___），把落水的小孩救了上来。|见义勇为|自言自语;闷闷不乐;半途而废|勇敢地救人：见义勇为。
+天空乌云密布，不久就下起了（___）。|倾盆大雨|人山人海;九牛二虎之力;灵机一动|雨很大：倾盆大雨。
+我们费了（___），才把桌子抬了起来。|九牛二虎之力|倾盆大雨;灵机一动;目不转睛|用了很大的力气：九牛二虎之力。`),
+nisheng:PB(`
+选出正确的拟声词：小狗（___）地叫个不停。|汪汪|喵喵;嘎嘎;咩咩|狗叫声是“汪汪”。
+选出正确的拟声词：天上打雷了，（___）的雷声真吓人。|轰隆隆|哗啦啦;叮咚;嘀嗒|雷声是“轰隆隆”。
+选出正确的拟声词：门铃“（___）”地响了。|叮咚|汪汪;呼呼;咕噜|门铃声是“叮咚”。
+选出正确的拟声词：大雨（___）地下着。|哗啦啦|叮咚;咕噜噜;汪汪|大雨声是“哗啦啦”。
+选出正确的拟声词：大风（___）地吹着。|呼呼|叮咚;汪汪;嘀嗒|风声是“呼呼”。
+选出正确的拟声词：我饿得肚子（___）地叫。|咕噜噜|轰隆隆;叮咚;喵喵|肚子饿的声音是“咕噜噜”。
+选出正确的拟声词：墙上的钟（___）地走着。|嘀嗒嘀嗒|哗啦啦;汪汪;呼呼|钟走动的声音是“嘀嗒”。
+选出正确的拟声词：小猫（___）地叫着要吃鱼。|喵喵|汪汪;嘎嘎;哞哞|猫叫声是“喵喵”。
+选出正确的拟声词：池塘里的小鸭子（___）地叫。|嘎嘎|汪汪;咩咩;喵喵|鸭子的叫声是“嘎嘎”。
+选出正确的拟声词：山坡上的小羊（___）地叫。|咩咩|嘎嘎;哞哞;汪汪|羊的叫声是“咩咩”。
+选出正确的拟声词：田里的老牛（___）地叫。|哞哞|咩咩;喵喵;嘎嘎|牛的叫声是“哞哞”。
+选出正确的拟声词：树上的小鸟（___）地叫着。|叽叽喳喳|轰隆隆;咕噜噜;哞哞|小鸟的叫声是“叽叽喳喳”。`),
+guanlian:PB(`
+（___）下雨了，（___）运动会改期了。|因为……所以……|虽然……但是……;如果……就……;一边……一边……|前面是原因，后面是结果：因为……所以……
+（___）他很累，（___）还是坚持跑完了全程。|虽然……但是……|因为……所以……;只要……就……;不但……而且……|前后意思相反（累，却坚持）：虽然……但是……
+妹妹（___）会唱歌，（___）会跳舞。|不但……而且……|虽然……但是……;因为……所以……;如果……就……|两件事一层比一层进：不但……而且……
+爷爷（___）喝茶，（___）看报纸。|一边……一边……|因为……所以……;虽然……但是……;只要……就……|两个动作同时进行：一边……一边……
+（___）明天天气好，我们（___）去公园。|如果……就……|虽然……但是……;因为……所以……;一边……一边……|表示假设：如果……就……
+（___）你肯努力，（___）一定会进步。|只要……就……|虽然……但是……;一边……一边……;不但……而且……|有了这个条件就会有结果：只要……就……
+我们（___）洗手，（___）吃饭。|先……再……|虽然……但是……;不但……而且……;因为……所以……|表示先后顺序：先……再……
+小明（___）没有带伞，（___）被雨淋湿了。|因为……所以……|只要……就……;一边……一边……;如果……就……|没带伞是原因，淋湿是结果。
+（___）天气很热，他（___）穿着外套。|虽然……但是……|因为……所以……;如果……就……;一边……一边……|天热却穿外套，前后意思相反。
+弟弟（___）聪明，（___）很勤劳。|不但……而且……|虽然……但是……;因为……所以……;先……再……|聪明、勤劳，一层比一层进。
+（___）你按时做完功课，妈妈（___）带你去动物园。|只要……就……|虽然……但是……;一边……一边……;不但……而且……|做完功课是条件：只要……就……
+哥哥（___）听音乐，（___）做功课。|一边……一边……|因为……所以……;虽然……但是……;如果……就……|两件事同时做：一边……一边……`),
+babei:PB(`
+把“弟弟把杯子打破了。”改成“被”字句。|杯子被弟弟打破了。|弟弟被杯子打破了。;杯子把弟弟打破了。;被弟弟打破了杯子。|“被”字句：受动作的东西放前面，“被”后面是做动作的人。
+把“风把树叶吹落了。”改成“被”字句。|树叶被风吹落了。|风被树叶吹落了。;树叶把风吹落了。;被树叶风吹落了。|树叶受到风吹，所以“树叶被风吹落了”。
+把“小明把作业做完了。”改成“被”字句。|作业被小明做完了。|小明被作业做完了。;作业把小明做完了。;被作业小明做完了。|作业是被做的东西：作业被小明做完了。
+把“饼干被小狗吃光了。”改成“把”字句。|小狗把饼干吃光了。|饼干把小狗吃光了。;小狗被饼干吃光了。;把小狗饼干吃光了。|“把”字句：做动作的放前面，“把”后面是受动作的东西。
+用“谁也”改写：“班上没有人知道这个秘密。”|这个秘密班上谁也不知道。|这个秘密班上谁也知道。;谁也知道这个秘密。;班上谁都知道这个秘密。|“没有人知道”就是“谁也不知道”。
+用“谁都”改写：“班上每个人都喜欢李老师。”|班上谁都喜欢李老师。|班上谁都不喜欢李老师。;李老师谁都不喜欢。;班上谁也喜欢李老师。|“每个人都喜欢”就是“谁都喜欢”。
+用“……得……”合并：“他跑步。他跑得很快。”|他跑步跑得很快。|他跑步很快得。;他得跑步很快。;他跑得步很快。|动作后加“得”，再说动作怎么样：跑得很快。
+用“因为……所以……”合并：“今天下大雨。比赛取消了。”|因为今天下大雨，所以比赛取消了。|因为比赛取消了，所以今天下大雨。;所以今天下大雨，因为比赛取消了。;因为今天下大雨，但是比赛取消了。|下雨是原因，比赛取消是结果。
+把“妈妈把衣服洗干净了。”改成“被”字句。|衣服被妈妈洗干净了。|妈妈被衣服洗干净了。;衣服把妈妈洗干净了。;被衣服妈妈洗干净了。|衣服是被洗的东西，放在前面。
+把“花瓶被小猫打破了。”改成“把”字句。|小猫把花瓶打破了。|花瓶把小猫打破了。;小猫被花瓶打破了。;把花瓶小猫打破了。|做动作的小猫放前面，“把”后面是花瓶。
+用“谁也”改写：“这么重的箱子，没有人搬得动。”|这么重的箱子，谁也搬不动。|这么重的箱子，谁也搬得动。;谁都搬得动这么重的箱子。;这么重的箱子，谁也不搬得动。|“没有人搬得动”就是“谁也搬不动”。
+用“……得……”合并：“妹妹唱歌。她唱得很好听。”|妹妹唱歌唱得很好听。|妹妹唱歌很好听得。;妹妹得唱歌很好听。;妹妹唱得歌很好听。|动作后加“得”：唱得很好听。`),
+dide:PB(`
+选出正确的字：她穿着一件漂亮（___）裙子。|的|地;得;着|“的”后面接名词（裙子）。
+选出正确的字：小鸟快乐（___）唱着歌。|地|的;得;了|“地”后面接动作（唱）。
+选出正确的字：他跑（___）真快。|得|的;地;着|动作（跑）后面用“得”说明怎么样。
+选出正确的字：妈妈高兴（___）笑了。|地|的;得;很|“高兴地笑”，“地”后面接动作。
+选出正确的字：弟弟高兴（___）跳了起来。|得|的;地;着|“高兴得跳了起来”说明高兴到什么程度，用“得”。
+选出正确的字：这是我（___）书包。|的|地;得;了|“我的书包”，“的”后面接名词。
+选出正确的字：雨下（___）很大。|得|的;地;了|动作（下）后面用“得”。
+选出正确的字：同学们认真（___）听老师讲课。|地|的;得;了|“认真地听”，“地”后面接动作。`),
+biaodian:PB(`
+选出标点符号正确的句子。|妈妈说：“快来吃饭吧！”|妈妈说，“快来吃饭吧！”;妈妈说：快来吃饭吧！;妈妈说：“快来吃饭吧！|说话的内容前用冒号，用引号把话括起来。
+选出标点符号正确的句子。|你明天去图书馆吗？|你明天去图书馆吗。;你明天去图书馆吗！;你明天去图书馆吗，|问句用问号。
+选出标点符号正确的句子。|我喜欢吃苹果、香蕉和橙。|我喜欢吃苹果，香蕉，和橙。;我喜欢吃苹果。香蕉和橙。;我喜欢吃苹果、香蕉、和橙。|并列的词语之间用顿号“、”，最后用“和”连接，不加顿号。
+选出标点符号正确的句子。|今天的天气真好啊！|今天的天气真好啊？;今天的天气真好啊、;今天的天气，真好啊|表示感叹用感叹号。
+选出标点符号正确的句子。|老师问：“谁的作业还没交？”|老师问：“谁的作业还没交。”;老师问，谁的作业还没交？;老师问：谁的作业还没交？”|说话内容是问句，引号里面用问号。`),
+};
+const CPASS=[
+ {t:'借拖把',p:`下课时，小文不小心把水壶碰倒了，水洒了一地。她急忙跑到校工伯伯的工作室，用力推开门，大声地喊：“拖把在哪里？”校工伯伯正在整理工具，没有理睬她。<br><br>这时，康康走了过来。他轻轻地敲门，彬彬有礼地说：“伯伯，对不起，打扰您了。可以借我们一个拖把吗？”伯伯笑着把拖把递给他。小文看了，脸红得像番茄，难为情地低下了头。`,
+  q:PB(`小文为什么要借拖把？|她把水洒了一地|她要打扫教室;她要帮伯伯;她的拖把坏了|文章说她碰倒水壶，水洒了一地。
+校工伯伯一开始为什么没有理睬小文？|小文没有礼貌|伯伯没有听到;伯伯不在;伯伯没有拖把|小文用力推门、大声喊，没有礼貌。
+康康是怎样借到拖把的？|他有礼貌地请求伯伯|他大声地喊;他自己拿;他请老师帮忙|他轻轻敲门，彬彬有礼地说话。
+“脸红得像番茄”说明小文觉得怎么样？|很难为情|很生气;很开心;很热|脸红、低头说明她觉得不好意思。`)},
+ {t:'奶奶的生日',p:`星期六是奶奶的七十岁生日。我和妹妹想送奶奶一份特别的礼物。我们存了一个月的零用钱，可是还是不够买奶奶喜欢的花瓶。<br><br>妹妹灵机一动，说：“我们自己画一张生日卡吧！”我们找来彩色笔，在卡片上画了奶奶最爱的兰花，还写上了“祝奶奶身体健康，天天快乐”。生日那天，奶奶收到卡片，眼睛湿湿的，紧紧地抱着我们说：“这是我收过最好的礼物！”`,
+  q:PB(`我们一开始想送奶奶什么？|花瓶|兰花;生日卡;蛋糕|文章说钱不够买奶奶喜欢的花瓶。
+是谁想到画生日卡的？|妹妹|我;奶奶;妈妈|“妹妹灵机一动”。
+卡片上画了什么？|兰花|花瓶;蛋糕;奶奶|“画了奶奶最爱的兰花”。
+奶奶收到卡片后心情怎样？|很感动|很生气;很失望;很害怕|眼睛湿湿的，紧紧抱着我们，说是最好的礼物。`)},
+ {t:'马路如虎口',p:`放学后，志明和同学站在路口等绿灯。一个小男孩看到对面的冰淇淋车，没等绿灯亮起，就冲过马路。一辆汽车急忙刹车，发出刺耳的声音，差点儿撞到他。<br><br>志明赶紧把小男孩拉回人行道，告诉他：“过马路一定要遵守交通规则，马路如虎口啊！”小男孩吓得脸都白了，点点头说：“我以后一定等绿灯再过马路。”`,
+  q:PB(`小男孩为什么冲过马路？|他想去买冰淇淋|他要赶校车;他在追小狗;他迟到了|他看到对面的冰淇淋车。
+汽车为什么急忙刹车？|小男孩突然冲过马路|红灯亮了;前面有小狗;司机看到朋友|小男孩没等绿灯就冲出去。
+“马路如虎口”是什么意思？|马路很危险|马路上有老虎;马路很宽;马路很热闹|老虎的嘴巴很危险，马路也一样危险。
+从这件事，我们学到什么？|过马路要遵守交通规则|要多吃冰淇淋;马路上不能走路;要跑得快|志明提醒小男孩要遵守交通规则。`)}];
+const CCLOZE2=[{t:`星期天早上，天空（1）___，我们一家人去植物园野餐。妹妹（2）___地在草地上跑来跑去。中午，爸爸拿出三明治，我们吃得（3）___。下午，天空突然乌云密布，我们只好（4）___收拾东西回家。`,
+  q:PB(`（1）|万里无云|乌云密布;倾盆大雨;电闪雷鸣|早上去野餐，天气很好：万里无云。
+（2）|兴高采烈|闷闷不乐;小心翼翼;自言自语|在草地上跑来跑去很开心：兴高采烈。
+（3）|津津有味|半途而废;七上八下;一模一样|吃得很香：津津有味。
+（4）|赶紧|慢慢;终于;从来|快要下雨了，要很快地收拾：赶紧。`)},
+ {t:`今天是学校的食物义卖会。我们班（1）___了很多好吃的食物，有咖喱角、蛋糕和果冻。义卖会一开始，大家就（2）___地来买东西。不到一个小时，食物就卖完了。老师说，我们筹到的钱会（3）___给有需要的老人。听了老师的话，同学们都觉得这一天过得很（4）___。`,
+  q:PB(`（1）|准备|准时;准确;标准|义卖会前先把食物做好：准备。
+（2）|争先恐后|小心翼翼;闷闷不乐;自言自语|大家抢着来买：争先恐后。
+（3）|捐|借;卖;还|把钱送给有需要的人：捐给。
+（4）|有意义|不耐烦;没精神;难为情|帮助了别人，这一天过得很有意义。`)},
+ {t:`小明的数学考试成绩不理想，他（1）___地回到家。妈妈看见了，（2）___地问他发生了什么事。小明把事情告诉了妈妈。妈妈说：“失败不可怕，（3）___你努力，下次一定会进步。”小明听了，（4）___地点了点头。`,
+  q:PB(`（1）|闷闷不乐|兴高采烈;手舞足蹈;得意洋洋|成绩不理想，心里不开心：闷闷不乐。
+（2）|温和|粗鲁;骄傲;生气|妈妈很关心小明，说话很温和。
+（3）|只要|虽然;因为;不但|“只要……就……”，这里是“只要你努力，下次一定会进步”。
+（4）|认真|生气;害怕;伤心|小明听进了妈妈的话：认真地点头。`)}];
+const CHH={zi:'仔细看部首和字的样子，想想字的意思。',ci:'把每个词语放进句子里读一读，看哪个最通顺。',cy:'先想想成语的意思，再看句子的情境。',ju:'想想前后两部分是什么关系：原因、相反、假设还是同时？',yd:'先找到文章中有答案的句子，再选择。'};
+function cpassQ(){const p=pick(CPASS),it=pick(p.q),[q,a,w,e]=it;return mcq({key:'cp'+CPASS.indexOf(p)+p.q.indexOf(it),ask:q,fig:()=>`<div class="passage cn"><h3>${p.t}</h3><p>${p.p}</p></div>`,answer:a,wrong:w,explain:e,hint:CHH.yd,review:q,optClass:'txt'})}
+function cclozeZh(){const p=pick(CCLOZE2),i=rnd(0,p.q.length-1),[n,a,w,e]=p.q[i];const txt=p.t.replace(/（(\d)）___/g,(m,k)=>+k===i+1?`<span class="blank on">（${k}）______</span>`:`<span class="blank">（${k}）</span>`);
+  return mcq({key:'cz'+CCLOZE2.indexOf(p)+i,ask:`选出最适合填在第${n}题的词语。`,fig:()=>`<div class="passage cn"><p>${txt}</p></div>`,answer:a,wrong:w,explain:e,hint:CHH.yd,review:`短文填空 ${n}`})}
+const CLV={
+ czi:[L5('bianzi','辨字','己/已、晴/睛/清/请/情…',[()=>bankMCQ(ZB.bianzi,'cb',CHH.zi)]),L5('bushou','部首','找出字的部首',[()=>bankMCQ(ZB.bushou,'cs',CHH.zi)]),L5('duoyin','多音字','长、乐、行、觉的读音',[()=>bankMCQ(ZB.duoyin,'cd',CHH.zi)]),MIX('汉字大挑战')],
+ cci:[L5('ciyu','词语选择','选出适合的词语',[()=>bankMCQ(ZB.ciyu,'cy',CHH.ci)]),L5('dapei','词语搭配与量词','遵守规则、一把伞',[()=>bankMCQ(ZB.dapei,'cp',CHH.ci)]),L5('jinfan','近义词和反义词','美丽—漂亮，安静—吵闹',[()=>bankMCQ(ZB.jinfan,'cj',CHH.ci)]),MIX('词语大挑战')],
+ ccy:[L5('cymean','成语的意思','自言自语、灵机一动…',[()=>bankMCQ(ZB.cymean,'cm',CHH.cy)]),L5('cyuse','用成语填空','在句子里用对成语',[()=>bankMCQ(ZB.cyuse,'cu',CHH.cy)]),L5('nisheng','拟声词','汪汪、轰隆隆、叮咚',[()=>bankMCQ(ZB.nisheng,'cn',CHH.cy)]),MIX('成语大挑战')],
+ cju:[L5('guanlian','关联词','因为……所以……',[()=>bankMCQ(ZB.guanlian,'cg',CHH.ju)]),L5('babei','句子改写','“把”“被”、谁也、……得……',[()=>bankMCQ(ZB.babei,'ca',CHH.ju)]),L5('dide','的、地、得与标点','漂亮的花、快乐地唱、跑得快',[()=>bankMCQ(ZB.dide,'ce',CHH.ju),()=>bankMCQ(ZB.biaodian,'cf',CHH.ju)]),MIX('句子大挑战')],
+ cyd:[L5('yuedu','阅读理解','读短文，回答问题',[cpassQ]),L5('tiankong','短文填空','选出适合的词语',[cclozeZh]),MIX('阅读大挑战')]};
+/* Chinese learn pages */
+const canTTS=()=>'speechSynthesis' in window;
+function say(t,lang){if(!canTTS())return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.8;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.replace('_','-').toLowerCase().startsWith(lang.toLowerCase().slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+const spk=(t,lang='zh-CN')=>canTTS()?`<button class="spk" data-say="${esc(t)}" data-lang="${lang}" aria-label="Listen"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button>`:'';
+const XJZ=[['己 / 已 / 巳','自己 · 已经','“己”不封口，“已”半封口，“巳”全封口。'],['晴 / 睛 / 清 / 请 / 情','晴天 · 眼睛 · 清楚 · 请问 · 心情','看部首：日（天气）、目（眼睛）、氵（水）、讠（说话）、忄（心情）。'],['住 / 往 / 注','住在 · 往前 · 注意','亻人住、彳行走、氵注水。'],['坐 / 座','坐下 · 座位','动作用“坐”，东西（座位）用“座”。'],['在 / 再','在家 · 再见','表示地方用“在”，又一次用“再”。'],['末 / 未','周末 · 未来','“末”上横长，“未”上横短。']];
+let BBI=0;const BBS=[['弟弟','杯子','打破了'],['风','树叶','吹落了'],['小狗','饼干','吃光了'],['哥哥','房间','打扫干净了']];let BBM='ba';
+function drawBB(){const[a,b,c]=BBS[BBI];$('#bbbox').innerHTML=BBM==='ba'?`<div class="bbrow"><span class="bbw a">${a}</span><span class="bbk">把</span><span class="bbw b">${b}</span><span class="bbw c">${c}</span>。</div>`:`<div class="bbrow"><span class="bbw b">${b}</span><span class="bbk">被</span><span class="bbw a">${a}</span><span class="bbw c">${c}</span>。</div>`;
+  $('#bbsay').innerHTML=BBM==='ba'?`“把”字句：<b>做动作的人</b>（${a}）在前，“把”后面是<b>受动作的东西</b>（${b}）。`:`“被”字句：<b>受动作的东西</b>（${b}）在前，“被”后面是<b>做动作的人</b>（${a}）。`}
+const cZiLearn=()=>`<div class="card cn"><h1>形近字小贴士</h1><p class="lead">样子很像的字，看部首就能分清楚。</p>${tableHTML(['字','词语','小贴士'],XJZ,null,true)}</div>
+<div class="card cn"><h1>常见部首</h1><div class="cgridw">${[['氵','水：河、湖、洗'],['扌','手：打、拍、推'],['讠','说话：说、读、请'],['忄','心：情、快、慢'],['亻','人：你、住、休'],['艹','草：花、草、菜'],['辶','走：进、远、送'],['⻊','脚：跑、跳、踢'],['饣','吃：饭、饿、饱'],['钅','金属：铁、钟、钱']].map(([a,b])=>`<div class="wcardx"><b class="big">${a}</b><span>${b}</span></div>`).join('')}</div></div>
+<div class="card cn"><h1>多音字</h1>${tableHTML(['字','读音一','读音二'],[['长','zhǎng 长大 '+spk('长大'),'cháng 长短 '+spk('长短')],['乐','lè 快乐 '+spk('快乐'),'yuè 音乐 '+spk('音乐')],['行','xíng 行人 '+spk('行人'),'háng 银行 '+spk('银行')],['觉','jué 觉得 '+spk('觉得'),'jiào 睡觉 '+spk('睡觉')],['重','zhòng 重要 '+spk('重要'),'chóng 重新 '+spk('重新')],['好','hǎo 好人 '+spk('好人'),'hào 爱好 '+spk('爱好')]],null,true)}${canTTS()?'<p class="small">按喇叭听读音。（读音由你的设备朗读。）</p>':''}</div>
+<div class="center"><button class="go" data-sub="play">准备好了，开始挑战！</button></div>`;
+const cCiLearn=()=>`<div class="card cn"><h1>常用量词</h1><div class="cgridw">${[['一把','伞、椅子'],['一条','鱼、河、裙子'],['一张','纸、桌子、床'],['一匹','马'],['一座','山、桥'],['一棵','树'],['一朵','花、云'],['一封','信'],['一副','眼镜、手套'],['一幅','画'],['一串','葡萄、钥匙'],['一辆','车']].map(([a,b])=>`<div class="wcardx"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>
+<div class="card cn"><h1>词语搭配</h1>${tableHTML(['动词','搭配'],[['遵守','规则、纪律'],['养成','习惯'],['保护','环境、动物'],['解决','问题'],['举行','比赛、运动会'],['克服','困难'],['提出','建议、问题']],null,true)}</div>
+<div class="card cn"><h1>近义词和反义词</h1>${tableHTML(['词语','近义词','反义词'],[['美丽','漂亮','难看'],['安静','宁静','吵闹'],['勇敢','大胆','胆小'],['节约','节省','浪费'],['熟悉','了解','陌生']],null,true)}</div>
+<div class="center"><button class="go" data-sub="play">准备好了，开始挑战！</button></div>`;
+const CYC=[['自言自语','自己跟自己说话'],['灵机一动','突然想到一个好办法'],['手舞足蹈','高兴得手脚都动起来'],['闷闷不乐','心里很不开心'],['见义勇为','看到正义的事勇敢地去做'],['九牛二虎之力','非常大的力气'],['目不转睛','眼睛一动不动地看'],['七上八下','心里紧张不安'],['小心翼翼','非常小心'],['狼吞虎咽','吃得又快又急'],['人山人海','人非常多'],['彬彬有礼','很有礼貌']];
+const cCyLearn=()=>`<div class="card cn"><h1>成语卡片</h1><p class="lead">先猜一猜意思，再按卡片翻过来。</p><div class="flips">${CYC.map(([a,b],i)=>`<button class="flip" data-flip="${i}"><span class="ff">${a}</span><span class="fb2">${b}</span></button>`).join('')}</div>${canTTS()?'<p class="small center">翻开的卡片会读出成语。</p>':''}</div>
+<div class="card cn"><h1>拟声词</h1><div class="cgridw">${[['汪汪','小狗'],['喵喵','小猫'],['轰隆隆','打雷'],['哗啦啦','大雨'],['呼呼','大风'],['叮咚','门铃'],['嘀嗒','时钟'],['咕噜噜','肚子饿']].map(([a,b])=>`<div class="wcardx"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>
+<div class="center"><button class="go" data-sub="play">准备好了，开始挑战！</button></div>`;
+const cJuLearn=()=>`<div class="card cn"><h1>“把”字句和“被”字句</h1><p class="lead">换一个句子，再按按钮看看词语怎样换位置。</p><div id="bbbox"></div><p class="say" id="bbsay"></p><div class="row"><button class="go" id="bbflip">把 ⇄ 被</button><button class="ghost" id="bbnext">换一个句子</button></div></div>
+<div class="card cn"><h1>关联词</h1>${tableHTML(['关联词','关系','例句'],[['因为……所以……','原因和结果','因为下雨，所以比赛取消了。'],['虽然……但是……','意思相反','虽然很累，但是他坚持跑完。'],['不但……而且……','更进一层','妹妹不但会唱歌，而且会跳舞。'],['一边……一边……','同时做','爷爷一边喝茶，一边看报纸。'],['如果……就……','假设','如果明天天晴，我们就去公园。'],['只要……就……','条件','只要努力，就会进步。']],null,true)}</div>
+<div class="card cn"><h1>的、地、得</h1>${tableHTML(['字','后面接','例子'],[['的','名词（人、东西）','漂亮<b>的</b>裙子'],['地','动作','快乐<b>地</b>唱歌'],['得','说明动作怎么样','跑<b>得</b>很快']],null,true)}</div>
+<div class="center"><button class="go" data-sub="play">准备好了，开始挑战！</button></div>`;
+const cYdLearn=()=>`<div class="steps cn"><div class="step"><span class="n">1</span><h2>先看问题</h2><p>知道要找什么，读的时候更快找到答案。</p></div><div class="step"><span class="n">2</span><h2>找关键句</h2><p>在文章里找到有答案的句子，画一画线。</p></div><div class="step"><span class="n">3</span><h2>人物的心情</h2><p>看人物的动作和表情：脸红、低头表示难为情；眼睛湿湿的表示感动。</p></div><div class="step"><span class="n">4</span><h2>短文填空</h2><p>先读完整篇短文，再把词语放进去读一读。</p></div></div>
+<div class="center"><button class="go" data-sub="play">准备好了，开始挑战！</button></div>`;
+const ZT=t=>`<text x="150" y="86" font-size="46" font-weight="700" fill="#fff" text-anchor="middle">${t}</text>`;
+const chiPics={czi:SP(`<rect x="40" y="26" width="64" height="64" rx="10" fill="#d62828"/><rect x="118" y="26" width="64" height="64" rx="10" fill="#2f7fe0"/><rect x="196" y="26" width="64" height="64" rx="10" fill="#46ad4b"/><text x="72" y="72" font-size="38" font-weight="700" fill="#fff" text-anchor="middle">己</text><text x="150" y="72" font-size="38" font-weight="700" fill="#fff" text-anchor="middle">已</text><text x="228" y="72" font-size="38" font-weight="700" fill="#fff" text-anchor="middle">巳</text><rect y="108" width="300" height="22" class="s-hill"/>`),
+ cci:SP(`<rect y="108" width="300" height="22" class="s-hill"/><circle cx="90" cy="64" r="34" fill="#ff7a1a"/><circle cx="210" cy="64" r="34" fill="#2f7fe0"/><text x="90" y="74" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">遵守</text><text x="210" y="74" font-size="24" font-weight="700" fill="#fff" text-anchor="middle">规则</text><path d="M126,64 h48" stroke="#14263a" stroke-width="4"/>`),
+ ccy:SP(`<rect x="70" y="20" width="160" height="92" rx="12" fill="#d62828"/><rect x="78" y="28" width="144" height="76" rx="8" fill="none" stroke="#ffd23f" stroke-width="2"/><text x="150" y="78" font-size="30" font-weight="700" fill="#ffd23f" text-anchor="middle">灵机一动</text>`),
+ cju:SP(`<rect y="108" width="300" height="22" class="s-hill"/><rect x="24" y="40" width="70" height="40" rx="8" fill="#c5ddff"/><rect x="115" y="40" width="70" height="40" rx="8" fill="#ffd8b0"/><rect x="206" y="40" width="70" height="40" rx="8" fill="#bfeccb"/><text x="59" y="68" font-size="20" font-weight="700" fill="#14263a" text-anchor="middle">弟弟</text><text x="150" y="68" font-size="22" font-weight="700" fill="#d62828" text-anchor="middle">把</text><text x="241" y="68" font-size="20" font-weight="700" fill="#14263a" text-anchor="middle">杯子</text>`),
+ cyd:SP(`<rect y="110" width="300" height="20" class="s-hill"/><path d="M70,36 L150,44 L230,36 L230,104 L150,112 L70,104Z" fill="#fff" stroke="#14263a" stroke-width="3"/><path d="M150,44 L150,112" stroke="#14263a" stroke-width="2"/><text x="110" y="84" font-size="30" font-weight="700" fill="#d62828" text-anchor="middle">读</text>${[0,1,2,3].map(i=>`<path d="M164,${58+i*11} h52" stroke="#9aa5b1" stroke-width="4" stroke-linecap="round"/>`).join('')}`)};
+
 const W={
   round:{name:'Number Mountain',topics:'Numbers to 100,000: place value, comparing, patterns, rounding and estimating',pic:mtnPic,levels:RLV,learn:roundLearn,init:roundInit,gen:roundQ,typeToggle:true},
   fm:{name:'Factor Garden',topics:'Factors, multiples, common factors, common multiples and word problems',pic:gardenPic,levels:FLV,learn:fmLearn,init:fmInit,gen:fmQ},
@@ -1925,7 +2476,17 @@ const W={
   sbody:{name:'Body Systems',topics:'Organ systems and the digestive system',pic:bodyPic,levels:SBLV,learn:sBodyLearn,init:sInit.sbody,gen:sgen(SBLV),is3d:true},
   smatter:{name:'Matter',topics:'Mass and space, solids, liquids and gases, measuring',pic:matterPic,levels:SMLV,learn:sMatterLearn,init:sInit.smatter,gen:sgen(SMLV),is3d:true},
   slight:{name:'Light and Shadows',topics:'How we see, how shadows form, shadow experiments',pic:lightPic,levels:SLLV,learn:sLightLearn,init:sInit.slight,gen:sgen(SLLV),is3d:true},
-  sheat:{name:'Heat',topics:'Temperature, heat flow, expansion and conductors',pic:heatPic,levels:SHTLV,learn:sHeatLearn,init:sInit.sheat,gen:sgen(SHTLV),is3d:true}
+  sheat:{name:'Heat',topics:'Temperature, heat flow, expansion and conductors',pic:heatPic,levels:SHTLV,learn:sHeatLearn,init:sInit.sheat,gen:sgen(SHTLV),is3d:true},
+  egram:{name:'Grammar Grove',topics:'Tenses, subject–verb agreement, pronouns, prepositions and connectors',pic:engPics.egram,levels:ELV.egram,learn:eGramLearn,init:()=>drawTense(),gen:sgen(ELV.egram)},
+  evocab:{name:'Word Workshop',topics:'Words in context, synonyms and antonyms, collective nouns, phrasal verbs, spelling',pic:engPics.evocab,levels:ELV.evocab,learn:eVocabLearn,init:()=>{},gen:sgen(ELV.evocab)},
+  eedit:{name:'Editing Station',topics:'Spot and correct spelling, grammar and punctuation errors',pic:engPics.eedit,levels:ELV.eedit,learn:eEditLearn,init:()=>{},gen:sgen(ELV.eedit)},
+  esynth:{name:'Sentence Lab',topics:'Synthesis and transformation: joining and rewriting sentences',pic:engPics.esynth,levels:ELV.esynth,learn:eSynthLearn,init:()=>{},gen:sgen(ELV.esynth)},
+  eread:{name:'Reading Room',topics:'Visual texts, story passages and comprehension cloze',pic:engPics.eread,levels:ELV.eread,learn:eReadLearn,init:()=>{},gen:sgen(ELV.eread)},
+  czi:{name:'汉字乐园',en:'Character Park',topics:'辨字、部首、多音字 · Look-alike characters, radicals, multi-sound characters',pic:chiPics.czi,levels:CLV.czi,learn:cZiLearn,init:()=>{},gen:sgen(CLV.czi)},
+  cci:{name:'词语花园',en:'Word Garden',topics:'词语选择、搭配、量词、近义词和反义词 · Choosing words, collocations, measure words',pic:chiPics.cci,levels:CLV.cci,learn:cCiLearn,init:()=>{},gen:sgen(CLV.cci)},
+  ccy:{name:'成语宝库',en:'Idiom Treasury',topics:'成语的意思和用法、拟声词 · Idioms and sound words',pic:chiPics.ccy,levels:CLV.ccy,learn:cCyLearn,init:()=>{},gen:sgen(CLV.ccy)},
+  cju:{name:'句子工坊',en:'Sentence Workshop',topics:'关联词、“把”“被”、的地得、标点 · Connectors, sentence patterns, punctuation',pic:chiPics.cju,levels:CLV.cju,learn:cJuLearn,init:()=>{BBM='ba';drawBB()},gen:sgen(CLV.cju)},
+  cyd:{name:'阅读小屋',en:'Reading Hut',topics:'阅读理解、短文填空 · Comprehension and cloze passages',pic:chiPics.cyd,levels:CLV.cyd,learn:cYdLearn,init:()=>{},gen:sgen(CLV.cyd)}
 };
 const mathPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><rect y="104" width="300" height="26" class="s-hill"/>${[['+','#ff7a1a',30],['−','#2f7fe0',100],['×','#46ad4b',170],['÷','#e8445a',240]].map(([t,c,x],i)=>`<rect x="${x}" y="${30+(i%2)*14}" width="54" height="54" rx="12" fill="${c}"/><text x="${x+27}" y="${70+(i%2)*14}" font-family="Fredoka,sans-serif" font-weight="700" font-size="38" fill="#fff" text-anchor="middle">${t}</text>`).join('')}</svg>`;
 const engPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><path d="M60,30 L150,40 L240,30 L240,110 L150,120 L60,110Z" fill="#fff" stroke="#14263a" stroke-width="3"/><path d="M150,40 L150,120" stroke="#14263a" stroke-width="3"/><text x="105" y="90" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#2f7fe0" text-anchor="middle">Aa</text><path d="M170,62 h50 M170,78 h50 M170,94 h36" stroke="#9aa5b1" stroke-width="5" stroke-linecap="round"/></svg>`;
@@ -1933,8 +2494,8 @@ const chiPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" he
 const SUBJ={
   math:{name:'Mathematics',lead:'Seven worlds covering the Primary 4 maths syllabus. Learn each topic, then take on the challenges.',note:'Topics follow the MOE 2021 Primary Mathematics syllabus for Primary 4.',worlds:['round','fm','ops','frac','dec','shape','data'],pic:mathPic},
   sci:{name:'Science',lead:'Five worlds with 3D models to explore, covering the Primary 4 science syllabus.',note:'Topics follow the MOE 2023 Primary Science syllabus for Primary 4.',worlds:['splant','sbody','smatter','slight','sheat'],pic:sciPic},
-  eng:{name:'English',soon:true,pic:engPic},
-  chi:{name:'Higher Chinese',sub:'高级华文',soon:true,pic:chiPic}};
+  eng:{name:'English',lead:'Five worlds covering the Primary 4 English language skills: grammar, vocabulary, editing, sentence synthesis and reading.',note:'Skills follow the MOE 2020 English Language syllabus and the Primary 4 paper formats.',worlds:['egram','evocab','eedit','esynth','eread'],pic:engPic},
+  chi:{name:'Higher Chinese',sub:'高级华文',lead:'五个世界，练习汉字、词语、成语、句子和阅读。Five worlds for Primary 4 Higher Chinese.',note:'内容参照小学华文课程《欢乐伙伴》四年级。Topics follow the MOE Primary Chinese (欢乐伙伴) Primary 4 curriculum.',worlds:['czi','cci','ccy','cju','cyd'],pic:chiPic}};
 const SORDER=['math','sci','eng','chi'];let curSubj='math';
 let curW='round';
 const avatar=(p,sz=34)=>`<span class="av" style="width:${sz}px;height:${sz}px;background:${PCOL[p.col%PCOL.length]};font-size:${Math.round(sz*.48)}px">${esc((p.name||'?').trim()[0]||'?').toUpperCase()}</span>`;
@@ -1954,11 +2515,11 @@ function choose(id){ST.cur=id;S=ST.profiles.find(p=>p.id===id);save();head();sub
 function subjects(){if(!S)return profiles();show('subjects');$('#shello').textContent=`Hi ${S.name}! What shall we learn today?`;
   $('#subs').innerHTML=SORDER.map(k=>{const sj=SUBJ[k];if(sj.soon)return`<div class="scard soonc">${sj.pic}<span class="wbody"><span class="wname">${sj.name}${sj.sub?` <span class="zh">${sj.sub}</span>`:''}</span><span class="wtop">Coming soon</span></span></div>`;
     const tot=sj.worlds.reduce((a,id)=>a+W[id].levels.length*3,0),got=sj.worlds.reduce((a,id)=>a+W[id].levels.reduce((s2,l)=>s2+(S.best[id+':'+l.id]||0),0),0);
-    return`<button class="scard" data-subj="${k}">${sj.pic}<span class="wbody"><span class="wname">${sj.name}</span><span class="wtop">${sj.worlds.length} worlds</span><span class="wstars">${star(true,18)} ${got} / ${tot} stars</span></span></button>`}).join('')}
+    return`<button class="scard" data-subj="${k}">${sj.pic}<span class="wbody"><span class="wname">${sj.name}${sj.sub?` <span class="zh">${sj.sub}</span>`:''}</span><span class="wtop">${sj.worlds.length} worlds</span><span class="wstars">${star(true,18)} ${got} / ${tot} stars</span></span></button>`}).join('')}
 function home(){
   if(!S)return profiles();show('home');const sj=SUBJ[curSubj];$('#subname').textContent=sj.name;$('#sublead').textContent=sj.lead;$('#subnote').textContent=sj.note;
   $('#worlds').innerHTML=sj.worlds.map(id=>{const w=W[id],tot=w.levels.length*3,got=w.levels.reduce((s,l)=>s+(S.best[id+':'+l.id]||0),0);
-    return`<button class="wcard" data-world="${id}">${w.pic}<span class="wbody"><span class="wname">${w.name}</span><span class="wtop">${w.topics}</span><span class="wstars">${star(true,18)} ${got} / ${tot} stars${w.is3d?' · <b class="tag3">3D</b>':''}</span></span></button>`}).join('')
+    return`<button class="wcard" data-world="${id}">${w.pic}<span class="wbody"><span class="wname">${w.name}${w.en?` <span class="zh">${w.en}</span>`:''}</span><span class="wtop">${w.topics}</span><span class="wstars">${star(true,18)} ${got} / ${tot} stars${w.is3d?' · <b class="tag3">3D</b>':''}</span></span></button>`}).join('')
 }
 function openWorld(id,sub){curW=id;show('world');$('#wname').textContent=W[id].name;setSub(sub||'learn')}
 function setSub(sub){
@@ -1989,6 +2550,7 @@ function ansUI(q){
   if(q.kind==='mcq')return`<div class="opts${q.optClass?' '+q.optClass:''}">${q.opts.map((s,i)=>`<button class="opt${q.optClass?' '+q.optClass:''}" data-v="${esc(s)}"><kbd>${i+1}</kbd>${q.show?q.show(s):esc(s)}</button>`).join('')}</div>`;
   if(q.kind==='num')return`<form class="tf" id="tf"><input id="ti" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer">${U}<button class="go">Check</button></form>`;
   if(q.kind==='frac')return`<form class="tf" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" aria-label="Your answer as a fraction" placeholder="e.g. 2 3/4">${U}<button class="go">Check</button></form><p class="tnote">Type a fraction like 3/4, or a mixed number like 2 3/4 (with a space).</p>`;
+  if(q.kind==='text')return`<form class="tf" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type the word"><button class="go">Check</button></form>`;
   if(q.kind==='nums')return`<form class="tf3" id="tf" style="grid-template-columns:repeat(${q.answer.length},minmax(0,1fr))">${q.answer.map((_,i)=>`<input class="tin" inputmode="numeric" autocomplete="off" aria-label="${q.labels?q.labels[i]:'Answer '+(i+1)}" placeholder="${q.labels?q.labels[i]:'?'}">`).join('')}<button class="go">Check</button></form>`;
   return`<div class="tiles${q.tileClass?' '+q.tileClass:''}">${q.tiles.map(n=>`<button class="tile" data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><p class="tnote">Tap every correct ${q.tileClass?'answer':'number'}, then press Check.</p><div class="row"><button class="go" id="pickgo">Check</button></div>`
 }
@@ -2029,6 +2591,10 @@ function submit(v){
   }else if(q.kind==='num'){
     const x=num($('#ti').value);if(x===null)return;ok=Math.abs(x-q.answer)<1e-6;
     const i=$('#ti');i.disabled=true;i.classList.add(ok?'right':'wrong');$('#tf button').disabled=true;
+  }else if(q.kind==='text'){
+    const N=t=>String(t).toLowerCase().replace(/[‘’`]/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?,;:"]+$/,'');
+    const x=N($('#ti').value);if(!x)return;ok=q.answer.some(a=>N(a)===x);
+    const i=$('#ti');i.disabled=true;i.classList.add(ok?'right':'wrong');$('#tf button').disabled=true;
   }else if(q.kind==='frac'){
     const p=parseFrac($('#ti').value);if(!p)return;const[an,ad]=q.answer,eq=p.n*ad===an*p.d,sm=gcd(p.r,p.d)===1||p.r===0;
     ok=eq&&sm;if(eq&&!sm)extra='That is equal, but it is not in its simplest form. ';
@@ -2055,7 +2621,7 @@ function submit(v){
   $('#next').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})
 }
 function end(){
-  show('end');const n=G.qs.length,c=G.correct,st=c>=9?3:c>=7?2:c>=5?1:0,k=G.w+':'+G.L.id;
+  show('end');const n=G.qs.length,c=G.correct,st=c/n>=.9?3:c/n>=.7?2:c/n>=.5?1:0,k=G.w+':'+G.L.id;
   if(st>(S.best[k]||0)){S.best[k]=st;save()}
   const r1=rankOf(S.pts),T=['Keep going!','Good effort!','Great work!','Superstar round!'];
   $('#end').innerHTML=`<div class="card end"><p class="small">${W[G.w].name} · ${G.L.name}</p><h1>${T[st]}</h1>
@@ -2089,6 +2655,10 @@ document.addEventListener('click',e=>{
   if(d.co){CO=d.co;return newCol()}
   if(d.fd){FD=+d.fd;FNN=Math.min(FNN,FD*3);return drawPies()}
   if(d.lgi){LGI=+d.lgi;return drawLG()}
+  if(d.tt){TT=d.tt;return drawTense()}
+  if(d.tv){TV=d.tv;return drawTense()}
+  if(d.say)return say(d.say,d.lang);
+  if(d.flip){el.classList.toggle('on');if(el.classList.contains('on'))say(CYC[+d.flip][0],'zh-CN');return}
 
   if(d.fb){FB=+d.fb;return drawGrid()}
   if(d.lv)return start(d.lv);
@@ -2117,6 +2687,8 @@ document.addEventListener('click',e=>{
     case'lgnew':LGD=lineData();LGI=1;drawLG();break;
     case'fminus':FN=Math.max(2,FN-1);drawBeds();break;
     case'fplus':FN=Math.min(60,FN+1);drawBeds();break;
+    case'bbflip':BBM=BBM==='ba'?'bei':'ba';drawBB();break;
+    case'bbnext':BBI=(BBI+1)%BBS.length;drawBB();break;
     case'hint':hint();break;
     case'pickgo':submit();break;
     case'next':G.i++;G.i<G.qs.length?showQ():end();break;
