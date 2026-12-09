@@ -10,7 +10,7 @@
 <title>P4 Quest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Lilita+One&family=Nunito:wght@500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: cheerful, encouraging game hub for a Primary 4 child
    IDEA: a map of worlds; each maths topic is a place (a rounding hill, a factor garden)
@@ -377,7 +377,166 @@ textarea{width:100%;font:500 18px/1.5 Nunito,sans-serif;padding:12px 14px;border
 :root[data-bg=stars] main>section>.wnav h1,:root[data-bg=stars] .hello,:root[data-bg=stars] main>section>.lead,:root[data-bg=stars] #subnote,:root[data-bg=stars] .ttier,:root[data-bg=stars] .chestdone{color:#f2f5fb}:root[data-bg=stars] main>section>.wnav .link{color:#ffd36b}
 .thprev[data-bgprev=squared]{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px}
 @media(max-width:600px){.hub{gap:8px}.hubb{flex-direction:column;text-align:center;gap:4px;padding:10px 6px}.hubb span{justify-items:center}.hubb b{font-size:16px}.hubb small{font-size:11px}.pchip{padding:3px}.pchip span:last-child{display:none}.rank small{display:none}.coinb{font-size:16px;padding:4px 10px 4px 5px}.tsum{grid-template-columns:1fr;justify-items:center}}
+
+/* picture files */
+.wcard>img,.scard>img{width:100%;height:auto;display:block;aspect-ratio:600/260;background:var(--bg)}
+.scard>img{border-bottom:4px solid var(--sh)}.wcard>img{border-bottom:2px solid var(--line)}
+.avimg{display:inline-block;border-radius:50%;overflow:hidden;flex:none;vertical-align:middle}.avimg img{display:block;width:100%;height:100%}
+.av.pic .avimg{width:100%!important;height:100%!important}
+:root[data-theme=dark] .wcard>img,:root[data-theme=dark] .scard>img{filter:brightness(.9)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .wcard>img,:root:not([data-theme=light]) .scard>img{filter:brightness(.9)}}
+
+/* ===== v13 adventure look ===== */
+h1,h2,.wname,.lvn,.go,.verdict,.gtext b,.hubb b,.chest b,.stabs button,.brand,.sitem>b,.tro b,.rev b,.side h3,.next,.pbest,.newrank{font-family:'Lilita One',Fredoka,'Noto Sans SC',Nunito,sans-serif;font-weight:400;letter-spacing:.01em}
+.brand{font-size:26px}
+:root[data-bg=island] body{background:#5fc4f5}
+:root[data-bg=island] body::before{content:'';position:fixed;inset:0;z-index:-1;background:#5fc4f5 url(assets/bg/wide.webp) center/cover no-repeat}
+@media(orientation:portrait){:root[data-bg=island] body::before{background-image:url(assets/bg/tall.webp)}}
+.thprev[data-bgprev=island]{background:#5fc4f5 url(assets/bg/wide.webp) center/cover}
+:root:is([data-bg=island],[data-bg=stars]) :is(.hello,main>section>.lead,.greet .lead,main>section>.wnav h1,#subnote,.ttier,.wallet,main>section>p.small){color:#fff;text-shadow:0 2px 0 rgba(0,40,70,.45),0 0 14px rgba(0,40,70,.4)}
+:root:is([data-bg=island],[data-bg=stars]) main>section>.wnav .link{color:#fff;text-shadow:0 2px 0 rgba(0,40,70,.5)}
+:root:is([data-bg=island],[data-bg=stars]) .foot .link{background:#fff4d6;color:#7a4a26;border:2px solid #c79a62;border-radius:99px;padding:6px 16px;min-height:40px}
+:root:is([data-bg=island],[data-bg=stars]) #home .wnav h1::before{box-shadow:0 0 0 3px #fff}
+/* wooden goal board with parchment */
+.goal{position:relative;background:linear-gradient(#fbefd2,#efdcae);border:6px solid #8a5a36;border-radius:16px;box-shadow:0 0 0 3px #5b3a1e,inset 0 0 0 2px #d9b27c,0 7px 0 3px rgba(40,20,5,.3)}
+.goal::before{content:'';position:absolute;inset:-6px;border-radius:14px;pointer-events:none;background:radial-gradient(circle at 9px 9px,#e3e8ef 3px,#7b8696 4.5px,transparent 5.5px),radial-gradient(circle at calc(100% - 9px) 9px,#e3e8ef 3px,#7b8696 4.5px,transparent 5.5px),radial-gradient(circle at 9px calc(100% - 9px),#e3e8ef 3px,#7b8696 4.5px,transparent 5.5px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#e3e8ef 3px,#7b8696 4.5px,transparent 5.5px)}
+.goal .gtext b{color:#4a2c14;font-size:22px}.goal .gtext span,.goal .streak span{color:#7a5a3a}.goal .streak b{color:#4a2c14}
+/* wooden chest banner */
+.chest{background:linear-gradient(#9a6640,#6b4426);border:3px solid #ffb800;box-shadow:0 0 0 2px #4a2c14,0 6px 0 2px rgba(40,20,5,.3);color:#fff3d0}.chest b{color:#ffd86b;font-size:21px}.chest small{color:#f3dcb0}
+/* stone hub buttons */
+.hubb{background:linear-gradient(#61728f,#3f4c66);border:3px solid #2b3447;box-shadow:inset 0 2px 0 rgba(255,255,255,.28),inset 0 -3px 0 rgba(0,0,0,.18),0 5px 0 #1f2636;color:#fff}
+.hubb:hover{border-color:#ffd86b;filter:brightness(1.06)}.hubb b{font-size:21px;color:#fff}.hubb small{color:#d5deeb}
+/* glowing subject cards */
+.scard{border:4px solid var(--c);box-shadow:0 0 0 2px rgba(255,255,255,.7),0 0 24px var(--c),0 8px 0 var(--sh)}
+.scard:hover{box-shadow:0 0 0 2px #fff,0 0 34px var(--c),0 8px 0 var(--sh)}
+.scard .wname{font-size:30px;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.wcard:hover{box-shadow:0 0 0 2px #fff,0 0 22px var(--acc),0 5px 0 var(--line)}
+@media(max-width:600px){.scard .wname{font-size:26px}.hubb b{font-size:17px}.goal .gtext b{font-size:19px}}
+
+:root:is([data-bg=island],[data-bg=stars]) :is(.hello,main>section>.wnav h1,.ttier){text-shadow:-1.5px -1.5px 0 #1c3554,1.5px -1.5px 0 #1c3554,-1.5px 1.5px 0 #1c3554,1.5px 1.5px 0 #1c3554,0 4px 0 #1c3554,0 0 18px rgba(0,30,60,.4)}
+:root:is([data-bg=island],[data-bg=stars]) :is(main>section>.lead,.greet .lead,#subnote,main>section>p.small,.wallet){display:inline-block;background:rgba(18,42,72,.55);backdrop-filter:blur(4px);border-radius:12px;padding:6px 12px;text-shadow:none}
+:root:is([data-bg=island],[data-bg=stars]) main>section>.wnav .link{background:rgba(18,42,72,.55);border-radius:99px;padding:4px 14px;text-shadow:none}
+.stabs{background:var(--card);border-radius:16px 16px 0 0;padding:4px 8px 0;border:2px solid var(--line);border-bottom-width:2px}
+@media(min-width:1000px){.scard .wname{font-size:23px}}
+
+/* ===== v14 painted art ===== */
+.greet{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+.greet .mascot{height:150px;width:auto;margin:-10px 0 -6px;filter:drop-shadow(0 6px 6px rgba(0,30,60,.25))}
+.scard>img{aspect-ratio:1000/553;object-fit:cover}
+.hubi{width:46px;height:46px;object-fit:contain;flex:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.chesti{width:60px;height:auto;flex:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.chestdone .chesti{width:48px}
+.endm{display:block;height:130px;width:auto;margin:-8px auto 4px}
+.hintm{display:flex;gap:10px;align-items:center}.hintm img{width:40px;height:auto;flex:none}.hintm p{margin:0}
+.wallet img{width:40px;height:auto}
+main>section>p.small:empty,main>section>.lead:empty{display:none!important}
+@media(max-width:600px){.greet .mascot{height:112px}.hubi{width:40px;height:40px}.endm{height:110px}}
+
+/* ===== v15 world pages ===== */
+.wcard.pc{position:relative;display:block;aspect-ratio:1/1.04;overflow:hidden;border:3px solid var(--tint,var(--acc));border-radius:22px;box-shadow:0 0 0 2px rgba(255,255,255,.8),0 0 20px var(--tint,var(--acc)),0 6px 0 rgba(0,0,0,.18);background:#1d2b22;transition:transform .15s}
+.wcard.pc:hover{transform:translateY(-3px);border-color:var(--tint,var(--acc));box-shadow:0 0 0 2px #fff,0 0 30px var(--tint,var(--acc)),0 8px 0 rgba(0,0,0,.18)}
+.wcard.pc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;aspect-ratio:auto;border:0;background:none}
+.wcard.pc .wbody{position:absolute;left:0;right:0;bottom:0;padding:46px 16px 14px;gap:3px;color:#fff;background:linear-gradient(to top,color-mix(in srgb,var(--tint,var(--acc)) 30%,#08140f) 0%,color-mix(in srgb,var(--tint,var(--acc)) 30%,#08140f) 45%,transparent 100%);background:linear-gradient(to top,color-mix(in srgb,var(--tint,var(--acc)) 30%,#08140fee) 0%,color-mix(in srgb,var(--tint,var(--acc)) 25%,#08140fd0) 50%,#08140f00 100%)}
+.wcard.pc .wname{color:#fff;font-size:23px;text-shadow:0 2px 0 rgba(0,0,0,.35)}.wcard.pc .wname .zh{color:rgba(255,255,255,.8)}
+.wcard.pc .wtop{color:rgba(255,255,255,.9);font-size:14px;line-height:1.35;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.wcard.pc .prog{color:#fff}.wcard.pc .prog .pb{background:rgba(255,255,255,.25)}
+.wcard.pc .tag3{background:#fff;color:#1c2541}
+@media(max-width:600px){.wcard.pc{aspect-ratio:4/3.3}}
+/* wooden signboard title and back button on the island */
+:root:is([data-bg=island],[data-bg=stars]) :is(#home,#world) .wnav h1{flex:0 1 auto;background:linear-gradient(#a8743f,#7a4f2c);border:3px solid #4a2c14;border-radius:14px;padding:4px 18px 6px;color:#fff3d0;box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 4px 0 #3a2210;text-shadow:0 2px 0 #3a2210}
+:root:is([data-bg=island],[data-bg=stars]) :is(#home,#world,#progress,#shop,#trophies) .wnav .link{background:linear-gradient(#a8743f,#7a4f2c);border:2px solid #4a2c14;color:#fff3d0;border-radius:12px;padding:4px 14px;box-shadow:0 3px 0 #3a2210;text-shadow:0 1px 0 #3a2210}
+:root:is([data-bg=island],[data-bg=stars]) #home .wnav h1::before{box-shadow:0 0 0 3px #ffd86b}
+/* stone-framed parchment practice paper */
+.paper{grid-template-columns:auto minmax(0,1fr) auto;border:6px solid #5f6f8c;border-radius:18px;background:linear-gradient(#fbefd2,#efdcae);box-shadow:0 0 0 3px #2b3447,inset 0 0 0 2px #d9b27c,0 7px 0 3px rgba(20,25,40,.35);padding:16px 20px;color:#3a2a14}
+.paper:hover{border-style:solid;border-color:#7a8aa8}
+.paper .wname{color:#4a2c14;font-size:24px}.paper .wtop{color:#6b4f30}
+.pstart{pointer-events:none;align-self:center;font-size:20px;padding:10px 26px;background:linear-gradient(#2ea3a3,#1b7f86);box-shadow:0 4px 0 #125a60}
+@media(max-width:600px){.paper{grid-template-columns:minmax(0,1fr)}.pstart{justify-self:start}}
+.papi{width:96px;height:auto;filter:drop-shadow(0 4px 4px rgba(0,0,0,.25))}
+.wcard.pc>img[src$='.webp']{object-position:center 40%}
+@media(max-width:600px){.papi{display:none}}
+
+/* opened chest keeps the same full-width wooden bar */
+.chestdone{display:flex;align-items:center;gap:14px;width:100%;margin:-8px 0 20px;padding:12px 16px;border-radius:18px;background:linear-gradient(#8a5d3b,#614028);border:3px solid #c9a24a;box-shadow:0 0 0 2px #4a2c14,0 6px 0 2px rgba(40,20,5,.3);color:#fff3d0;font-weight:700;text-shadow:none}
+.chestdone b{color:#ffd86b}.chestdone .chesti{width:52px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* v19: question screen as a framed parchment board (from the Gemini concept) */
+:is(#game,#learnBox,#playBox)>.card{color-scheme:light;--card:#fffaf0;--bg:#f3e2b8;--line:#d4b483;--mute:#6b4e30;--ink:#2a1a0c;position:relative;isolation:isolate;color:#2a1a0c;border:0;border-radius:26px;max-width:820px;margin:16px auto 34px;padding:30px clamp(26px,4vw,46px) 32px;
+ background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 11px),linear-gradient(#9c6b42,#6c4426);
+ box-shadow:0 0 0 3px #4a2c14,0 12px 0 3px rgba(40,20,5,.35),0 22px 40px rgba(20,10,0,.3)}
+:is(#game,#learnBox,#playBox)>.card::before{content:"";position:absolute;inset:13px;z-index:-1;border-radius:14px;background:radial-gradient(ellipse at 50% 35%,#fff8e4 0,transparent 75%),linear-gradient(#f6e6c1,#ebd29d);box-shadow:inset 0 0 0 2px #c9a46a,inset 0 0 34px rgba(150,95,30,.35),0 0 0 2px #4a2c14}
+:is(#game,#learnBox,#playBox)>.card::after{content:"";position:absolute;inset:-8px;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 50%,#5a5a54 0 5px,#3e3e3a 6px,transparent 6.5px) 0 0/38px 38px no-repeat,radial-gradient(circle at 42% 36%,#eeeee8 0,#a8a8a1 8px,#78786f 15px,#3e3e3a 15.5px 18px,transparent 18.5px) 0 0/38px 38px no-repeat,radial-gradient(circle at 50% 50%,#5a5a54 0 5px,#3e3e3a 6px,transparent 6.5px) 100% 0/38px 38px no-repeat,radial-gradient(circle at 42% 36%,#eeeee8 0,#a8a8a1 8px,#78786f 15px,#3e3e3a 15.5px 18px,transparent 18.5px) 100% 0/38px 38px no-repeat,radial-gradient(circle at 50% 50%,#5a5a54 0 5px,#3e3e3a 6px,transparent 6.5px) 0 100%/38px 38px no-repeat,radial-gradient(circle at 42% 36%,#eeeee8 0,#a8a8a1 8px,#78786f 15px,#3e3e3a 15.5px 18px,transparent 18.5px) 0 100%/38px 38px no-repeat,radial-gradient(circle at 50% 50%,#5a5a54 0 5px,#3e3e3a 6px,transparent 6.5px) 100% 100%/38px 38px no-repeat,radial-gradient(circle at 42% 36%,#eeeee8 0,#a8a8a1 8px,#78786f 15px,#3e3e3a 15.5px 18px,transparent 18.5px) 100% 100%/38px 38px no-repeat;filter:drop-shadow(0 3px 0 rgba(40,20,5,.35))}
+#game .verdict{font:400 25px 'Lilita One',sans-serif}#game .fb.good,#game .fb.bad,#game .fb.hint{border-width:3px;box-shadow:0 4px 0 rgba(90,55,20,.18)}
+#game .gbar{position:relative;z-index:1;gap:12px;margin-bottom:14px}
+#game #quit{font:400 19px 'Lilita One',sans-serif;color:#fff3d0;text-shadow:0 2px 0 #4a2c14;border:0;min-height:44px;padding:8px 18px 8px 28px;text-decoration:none;
+ background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 10px),linear-gradient(#b8814f,#7a4e2c);clip-path:polygon(18px 0,100% 0,100% 100%,18px 100%,0 50%);filter:drop-shadow(0 3px 0 #4a2c14)}
+#game #quit:hover{filter:brightness(1.08) drop-shadow(0 3px 0 #4a2c14)}
+#game .dots{counter-reset:d;flex:1 1 auto;justify-content:center;gap:5px;max-width:none}
+#game .dots i{counter-increment:d;flex:0 1 26px;width:auto;min-width:9px;height:30px;border-radius:0;display:grid;place-items:center;font:400 15px 'Lilita One',sans-serif;color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.4);
+ clip-path:polygon(50% 0,100% 24%,100% 76%,50% 100%,0 76%,0 24%);background:linear-gradient(#c9c3b4,#8f897c)}
+#game .dots i.now{background:linear-gradient(#9cec74,#2f9e3a);flex-basis:30px;height:34px}#game .dots i.now::before{content:counter(d)}
+#game .dots i.ok{background:linear-gradient(#6fd6a0,#1f8a55)}#game .dots i.no{background:linear-gradient(#f39a8a,#c0392b)}
+#game .gstat{gap:10px}
+#game .gstat span{font:400 17px 'Lilita One',sans-serif;color:#fff;padding:6px 14px;border-radius:12px;text-shadow:0 1px 0 rgba(0,0,0,.35);background:linear-gradient(#a5826a,#6a4a33);box-shadow:0 0 0 2px #e9c46a,0 0 0 4px #4a2c14,0 4px 0 4px rgba(40,20,5,.25)}
+#game .gstat span:nth-last-child(2){background:linear-gradient(#40c4b2,#13827a)}
+#game .gstat span:last-child{background:linear-gradient(#a978ee,#6a3cc0)}#game .gstat span.hot:last-child{background:linear-gradient(#ffb02e,#e8650f)}
+#game .where{position:relative;z-index:1;color:#7a5230;font-weight:800;font-size:14px}
+#game .ask{position:relative;z-index:1;font:400 clamp(21px,3vw,26px)/1.25 'Lilita One','Noto Sans SC',sans-serif;color:#1f2f5c}
+#game .ask.lg{font:400 clamp(25px,4.2vw,36px)/1.2 'Lilita One','Noto Sans SC',sans-serif;max-width:24ch}
+#game .bignum{color:#1f2f5c}
+#game .opts{position:relative;z-index:1;gap:16px;margin-top:20px}
+#game .opt{color:#fff6dc;text-shadow:0 2px 0 rgba(50,25,5,.6);border:0;border-radius:14px;padding:12px 16px 12px 58px;min-height:70px;
+ background:repeating-linear-gradient(180deg,rgba(255,235,200,.07) 0 3px,transparent 3px 12px),linear-gradient(#ad7843,#7a4d27);
+ box-shadow:inset 0 0 0 2px #5a3a1c,inset 0 3px 0 2px rgba(255,220,160,.28),0 0 0 4px #a3a39d,0 0 0 6px #55554f,0 6px 0 6px rgba(40,20,5,.35);transition:transform .1s,filter .1s}
+#game .opt.txt{font:400 clamp(18px,2.4vw,22px)/1.2 'Lilita One','Noto Sans SC',sans-serif}
+#game .opt:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08);box-shadow:inset 0 0 0 2px #5a3a1c,inset 0 3px 0 2px rgba(255,220,160,.28),0 0 0 4px #f2c94c,0 0 0 6px #7a5212,0 8px 0 6px rgba(40,20,5,.35)}
+#game .opt:active:not(:disabled){transform:translateY(4px)}
+#game .opt kbd{display:grid;place-items:center;left:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:8px;background:linear-gradient(#f4d9a0,#c99a55);color:#4a2c14;font:400 18px 'Lilita One',sans-serif;text-shadow:none;box-shadow:0 0 0 2px #4a2c14,inset 0 -3px 0 rgba(90,50,10,.25)}
+#game .opt.right{color:#fff;background:repeating-linear-gradient(180deg,rgba(255,255,255,.07) 0 3px,transparent 3px 12px),linear-gradient(#5cc25f,#2b8a35);box-shadow:inset 0 0 0 2px #1d5a24,0 0 0 4px #b6f09a,0 0 0 6px #1d5a24,0 0 18px 8px rgba(120,230,110,.45)}
+#game .opt.wrong{color:#fff;background:repeating-linear-gradient(180deg,rgba(255,255,255,.07) 0 3px,transparent 3px 12px),linear-gradient(#df6a55,#a3352a);box-shadow:inset 0 0 0 2px #5a1a12,0 0 0 4px #f5b2a5,0 0 0 6px #5a1a12}
+#game .opt:disabled:not(.right):not(.wrong){filter:saturate(.6) brightness(.92)}
+#game .opt.pic{color:#2a1a0c;text-shadow:none;background:linear-gradient(#fff8e6,#f1ddb2);padding:30px 10px 10px}
+#game .opt.pic kbd{top:8px;left:8px;transform:none;width:28px;height:28px;font-size:15px}
+#game .opt.pic.right{background:linear-gradient(#ecfbe6,#c9efbd)}#game .opt.pic.wrong{background:linear-gradient(#fdecea,#f6c9c2)}
+#game #hint{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font:400 17px 'Lilita One',sans-serif;color:#fff3d0;text-shadow:0 1px 0 #4a2c14;border:0;border-radius:99px;padding:6px 22px 6px 12px;min-height:48px;
+ background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 10px),linear-gradient(#b8814f,#7a4e2c);box-shadow:0 0 0 3px #c9a24a,0 0 0 5px #4a2c14,0 5px 0 5px rgba(40,20,5,.3)}
+#game #hint svg{flex:none;filter:drop-shadow(0 1px 0 #4a2c14)}
+#game #hint:disabled{opacity:.6}
+:where(#game) .tf input,:where(#game) .tf3 input,:where(#game) textarea{background:#fffaf0;border-color:#b8894f;color:#2a1a0c}
+:where(#game) .tile{background:#fffaf0;border-color:#b8894f;color:#2a1a0c}
+:where(#game) .cwbox{border-color:#b8894f}
+#game .fb{position:relative;z-index:1}
+#game .qmas{display:none}
+@media(min-width:1000px){#game .qmas{display:block;position:absolute;left:-74px;top:64px;width:118px;height:auto;z-index:0;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(20,10,0,.3))}#game .card:has(.qmas) .ask.lg{max-width:min(24ch,calc(100% - 120px))}}
+@media(max-width:600px){:is(#game,#learnBox,#playBox)>.card{padding:26px 22px 26px;border-radius:22px}:is(#game,#learnBox,#playBox)>.card::before{inset:11px}#game .gstat span{font-size:15px;padding:5px 10px}#game .opt{padding-left:54px}#game #quit{font-size:17px}}
+@media(prefers-reduced-motion:reduce){#game .opt{transition:none}}
+/* v20: Learn and Play tabs on the same parchment boards */
+:is(#learnBox,#playBox)>.card{max-width:none;margin:0 0 30px;padding:38px clamp(30px,4vw,50px) 36px}
+:is(#learnBox,#playBox)>.card :is(h1,h2,h3){font-family:'Lilita One','Noto Sans SC',sans-serif;font-weight:400;color:#1f2f5c}
+#playBox>.card h2{font-size:30px}
+#learnBox>.steps{color-scheme:light;--card:#fffaf0;--bg:#f3e2b8;--line:#d4b483;--mute:#6b4e30;--ink:#2a1a0c;color:#2a1a0c;margin-bottom:22px}
+#learnBox>.steps .step{position:relative;background:radial-gradient(ellipse at 50% 30%,#fff8e4,transparent 80%),linear-gradient(#f6e6c1,#ebd29d);border-radius:14px;box-shadow:inset 0 0 0 2px #c9a46a,0 0 0 5px #8a5d3b,0 0 0 7px #4a2c14,0 8px 0 7px rgba(40,20,5,.3);margin:7px}
+#learnBox>.steps .step b,#learnBox>.steps .step h3{color:#1f2f5c}
+.wnav .sub{border:0;padding:5px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 2px,transparent 2px 10px),linear-gradient(#a8744a,#6c4426);box-shadow:0 0 0 3px #4a2c14,0 5px 0 3px rgba(40,20,5,.3)}
+.wnav .sub button{color:#fff3d0;font:400 19px 'Lilita One',sans-serif;text-shadow:0 1px 0 #4a2c14}
+.wnav .sub .on{background:var(--acc);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+#playBox .side{background:linear-gradient(#efd9a8,#e5ca90);box-shadow:inset 0 0 0 2px #c9a46a,inset 0 0 24px rgba(150,95,30,.25);border-radius:14px}
+#playBox .side h3{color:#1f2f5c}
+#playBox .levels::before{border-left:5px dashed #a87b4a;left:29px}
+#playBox .lvnode{border:0;color:#fff;font:400 26px 'Lilita One',sans-serif;text-shadow:0 2px 0 rgba(0,0,0,.45);background:radial-gradient(circle at 38% 32%,#e6e6e0,#a5a59e 45%,#6f6f68);box-shadow:0 0 0 3px #3e3e3a,inset 0 -5px 0 rgba(0,0,0,.2),inset 0 4px 0 rgba(255,255,255,.35),0 5px 0 3px rgba(40,20,5,.3)}
+#playBox .lv.done .lvnode{color:#fff;background:radial-gradient(circle at 38% 32%,#b8f59a,#4cbf4a 45%,#23802d);box-shadow:0 0 0 3px #1d5a24,inset 0 -5px 0 rgba(0,0,0,.2),inset 0 4px 0 rgba(255,255,255,.4),0 5px 0 3px rgba(40,20,5,.3)}
+#playBox .lv.boss .lvnode{color:#7a4a00;text-shadow:0 1px 0 rgba(255,255,255,.5);background:radial-gradient(circle at 38% 32%,#fff1b0,#f2c24a 45%,#c98a12);box-shadow:0 0 0 3px #6a4200,inset 0 -5px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.45),0 5px 0 3px rgba(40,20,5,.3)}
+#playBox .lvtext{border:0;border-radius:14px;padding:14px 18px;color:#fff6dc;text-shadow:0 2px 0 rgba(50,25,5,.55);background:repeating-linear-gradient(180deg,rgba(255,235,200,.07) 0 3px,transparent 3px 12px),linear-gradient(#ad7843,#7a4d27);box-shadow:inset 0 0 0 2px #5a3a1c,inset 0 3px 0 2px rgba(255,220,160,.28),0 0 0 4px #a3a39d,0 0 0 6px #55554f,0 6px 0 6px rgba(40,20,5,.3);margin:6px 6px 10px;transition:transform .1s,filter .1s}
+#playBox .lvn{font:400 23px 'Lilita One','Noto Sans SC',sans-serif}
+#playBox .lve{color:#fbe9c4;opacity:1}
+#playBox .lvs svg path[fill=none]{stroke:#f3dcae}
+#playBox .lv:hover .lvtext{transform:translateY(-2px);filter:brightness(1.08);box-shadow:inset 0 0 0 2px #5a3a1c,inset 0 3px 0 2px rgba(255,220,160,.28),0 0 0 4px #f2c94c,0 0 0 6px #7a5212,0 8px 0 6px rgba(40,20,5,.3)}
+#playBox .lv:active .lvtext{transform:translateY(3px)}
+#playBox .lv.boss .lvtext{color:#fff;background:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 3px,transparent 3px 12px),linear-gradient(#7d55b8,#4a2b80);box-shadow:inset 0 0 0 2px #2c1650,inset 0 3px 0 2px rgba(220,200,255,.25),0 0 0 4px #f2c24a,0 0 0 6px #6a4200,0 6px 0 6px rgba(40,20,5,.3)}
+#playBox .lv:focus-visible{outline:none}#playBox .lv:focus-visible .lvtext{outline:3px solid #1f2f5c;outline-offset:8px}
+@media(max-width:600px){:is(#learnBox,#playBox)>.card{padding:30px 20px 28px}#playBox .lv{grid-template-columns:48px minmax(0,1fr);gap:6px}#playBox .lvnode{width:48px;height:48px;font-size:21px}#playBox .levels::before{left:22px}#playBox .lvtext{padding:12px 14px}#playBox .lvn{font-size:20px}#playBox>.card h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){#playBox .lvtext{transition:none}}
 </style>
 </head>
 <body>
@@ -387,8 +546,8 @@ textarea{width:100%;font:500 18px/1.5 Nunito,sans-serif;padding:12px 14px;border
 </header>
 <main>
 <section id="profiles" hidden>
-  <h1 class="hello">Who's playing?</h1>
-  <p class="lead">Each player has their own points, stars and ranks, saved on this device.</p>
+  <div class="greet"><div><h1 class="hello">Who's playing?</h1>
+  <p class="lead">Each player has their own points, stars and ranks, saved on this device.</p></div><img class="mascot" src="assets/mascot/point.webp" alt="" width="400" height="640" decoding="async"></div>
   <div class="profs" id="profs"></div>
   <form id="padd" class="card padd" hidden autocomplete="off">
     <h2>New player</h2>
@@ -398,8 +557,8 @@ textarea{width:100%;font:500 18px/1.5 Nunito,sans-serif;padding:12px 14px;border
   </form>
 </section>
 <section id="subjects" hidden>
-  <h1 class="hello" id="shello">What shall we learn today?</h1>
-  <p class="lead">Pick a subject. Each one has its own worlds to explore.</p>
+  <div class="greet"><div><h1 class="hello" id="shello">What shall we learn today?</h1>
+  <p class="lead">Pick a subject. Each one has its own worlds to explore.</p></div><img class="mascot" src="assets/mascot/wave.webp" alt="" width="400" height="640" decoding="async"></div>
   <div id="goal"></div>
   <div class="subs" id="subs"></div>
   <div class="foot"><span></span><button class="link" id="reset">Reset this player’s points</button></div>
@@ -2913,6 +3072,11 @@ const SUBJ={
   eng:{name:'English',lead:'Six skill worlds for Primary 4 English, including a step-by-step Grammar Cloze world, plus an Exam Hall with harder questions in the style of school papers.',note:'Skills follow the MOE 2020 English Language syllabus and the Primary 4 paper formats.',worlds:['egram','ecloze','evocab','eedit','esynth','eread','eexam'],pic:engPic},
   chi:{name:'Higher Chinese',sub:'高级华文',lead:'五个练习世界，加上更难的考试大厅。Five skill worlds plus an exam-level hall.',note:'内容参照小学华文课程《欢乐伙伴》四年级。Topics follow the MOE Primary Chinese (欢乐伙伴) Primary 4 curriculum.',worlds:['czi','cci','ccy','cju','cyd','cexam'],pic:chiPic}};
 const SORDER=['math','sci','eng','chi'];let curSubj='math';
+/* pictures are separate files in assets/ */
+const IMG=(p,alt,w=600,h=260,ext='svg')=>`<img src="assets/${p}.${ext}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+const PAINTED=new Set(Object.keys(W));/* world ids that have painted assets/worlds/<id>.webp */
+const TINT={round:'#4fa85a',fm:'#46ad4b',ops:'#5aa64f',frac:'#ff8a1f',dec:'#2f9be0',shape:'#ee9a78',data:'#46ad4b',splant:'#4fa85a',sbody:'#d19a52',smatter:'#2fa88a',slight:'#6a6fe0',sheat:'#ff8a1f',egram:'#4fa85a',ecloze:'#d19a52',evocab:'#46ad4b',eedit:'#d19a52',esynth:'#2fa88a',eread:'#d19a52',eexam:'#4fa85a',czi:'#46ad4b',cci:'#e85c9c',ccy:'#d4302b',cju:'#d19a52',cyd:'#e85c9c',cexam:'#d4302b'};
+Object.keys(W).forEach(id=>{W[id].pic=PAINTED.has(id)?IMG('worlds/'+id,'',800,800,'webp'):IMG('worlds/'+id,'');W[id].tint=TINT[id]});SORDER.forEach(k=>{SUBJ[k].pic=IMG('subjects/'+k,'',1000,553,'webp')});
 let curW='round';
 const avatar=(p,sz=34)=>p.eq&&p.eq.av&&p.eq.av!=='letter'?`<span class="av pic" style="width:${sz}px;height:${sz}px">${avSVG(p.eq.av,PCOL[p.col%PCOL.length],sz)}</span>`:`<span class="av" style="width:${sz}px;height:${sz}px;background:${PCOL[p.col%PCOL.length]};font-size:${Math.round(sz*.48)}px">${esc((p.name||'?').trim()[0]||'?').toUpperCase()}</span>`;
 function head(){
@@ -2936,7 +3100,7 @@ function subjects(){if(!S)return profiles();show('subjects');$('#shello').textCo
 function home(){
   if(!S)return profiles();show('home');const sj=SUBJ[curSubj];$('#subname').textContent=sj.name;$('#sublead').textContent=sj.lead;$('#subnote').textContent=sj.note;$('#paperBox').innerHTML=paperH(curSubj);
   $('#worlds').innerHTML=sj.worlds.map(id=>{const w=W[id],tot=w.levels.length*3,got=w.levels.reduce((s,l)=>s+(S.best[id+':'+l.id]||0),0);
-    return`<button class="wcard" data-world="${id}">${w.pic}<span class="wbody"><span class="wname">${w.name}${w.en?` <span class="zh">${w.en}</span>`:''}</span><span class="wtop">${w.topics}</span>${w.is3d?'<span class="wtop"><b class="tag3">3D</b> models to explore</span>':''}${progH(got,tot)}</span></button>`}).join('')
+    return`<button class="wcard pc" data-world="${id}"${w.tint?` style="--tint:${w.tint}"`:''}>${w.pic}<span class="wbody"><span class="wname">${w.name}${w.en?` <span class="zh">${w.en}</span>`:''}</span><span class="wtop">${w.topics}</span>${w.is3d?'<span class="wtop"><b class="tag3">3D</b> models to explore</span>':''}${progH(got,tot)}</span></button>`}).join('')
 }
 function openWorld(id,sub){curW=id;show('world');$('#wname').textContent=W[id].name;setSub(sub||'learn')}
 function setSub(sub){
@@ -2991,7 +3155,7 @@ function wsideH(wid){const w=W[wid],tot=w.levels.length*3,got=w.levels.reduce((a
   return`<h3>Your progress here</h3>${progH(got,tot)}<p class="small">${n?`${n} questions answered, ${Math.round(c/n*100)}% correct.`:'No questions answered yet.'}</p>
 <div class="rev${m?'':' off'}"><b>Review my mistakes</b><span>${m?`${m} question${m>1?'s':''} to fix from earlier rounds.`:'Questions you get wrong will collect here, so you can practise them later.'}</span>${m?`<button class="go" id="review">Start review</button>`:''}</div>`}
 /* practice paper card */
-function paperH(k){const pb=S.pbest[k];return`<button class="paper" data-paper="${k}">${examClock}<span class="wbody"><span class="wname">Practice paper</span><span class="wtop">20 mixed questions from every world in ${SUBJ[k].name}, with a timer. Like a school test.</span><span class="wtop">${pb?`Your best: <b>${pb.c} / ${pb.n}</b> in ${fmtT(pb.t)}`:'Not tried yet.'}</span></span></button>`}
+function paperH(k){const pb=S.pbest[k];return`<button class="paper" data-paper="${k}"><img class="papi" src="assets/icons/paper.webp" alt="" width="96" height="96"><span class="wbody"><span class="wname">Practice paper</span><span class="wtop">20 mixed questions from every world in ${SUBJ[k].name}, with a timer. Like a school test.</span><span class="wtop">${pb?`Your best: <b>${pb.c} / ${pb.n}</b> in ${fmtT(pb.t)}`:'Not tried yet.'}</span></span><span class="go pstart">Start</span></button>`}
 const examClock=`<svg viewBox="0 0 120 120" width="88" height="88" aria-hidden="true"><rect x="14" y="10" width="64" height="88" rx="8" fill="#fff" stroke="#1c2541" stroke-width="4"/>${[0,1,2,3].map(i=>`<path d="M26,${30+i*16} h40" stroke="#b9c3d3" stroke-width="5" stroke-linecap="round"/>`).join('')}<circle cx="84" cy="80" r="26" fill="#fff" stroke="#1c2541" stroke-width="4"/><path d="M84,80 V64 M84,80 L95,86" stroke="#1c2541" stroke-width="4" stroke-linecap="round"/></svg>`;
 /* progress page */
 function weekChart(){const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dayKey(d),r=S.days[k]||{q:0,c:0,r:0};days.push({k,d,q:r.q,c:r.c,r:r.r})}
@@ -3020,11 +3184,11 @@ function loadCode(){let p;try{p=dec($('#codein').value)}catch(e){$('#codemsg').t
   const i=ST.profiles.findIndex(x=>x.id===p.id);if(i>=0)ST.profiles[i]=p;else{p.id=p.id||'p'+Date.now();ST.profiles.push(p)}ST.cur=p.id;S=p;save();head();$('#codemsg').textContent=`Loaded ${p.name}: ${p.pts} points.`;setTimeout(subjects,900)}
 
 /* ================= REWARDS: coins, shop, trophies, daily chest ================= */
-const ensureR=p=>{if(typeof p.coins!=='number')p.coins=p.pts||0;p.inv=p.inv||{av:['letter'],th:['squared'],fx:['none']};p.eq=p.eq||{av:'letter',th:'squared',fx:'none'};p.pu=p.pu||{hint:1,shield:1,retry:1};p.tro=p.tro||{};p.cnt=p.cnt||{};return p};
+const ensureR=p=>{if(typeof p.coins!=='number')p.coins=p.pts||0;p.inv=p.inv||{av:['letter'],th:['island','squared'],fx:['none']};p.eq=p.eq||{av:'letter',th:'island',fx:'none'};p.cnt=p.cnt||{};if(!p.cnt.mig13){if(!p.inv.th.includes('island'))p.inv.th.unshift('island');if(p.eq.th==='squared')p.eq.th='island';p.cnt.mig13=1};p.pu=p.pu||{hint:1,shield:1,retry:1};p.tro=p.tro||{};p.cnt=p.cnt||{};return p};
 ST.profiles.forEach(ensureR);
 const coinSvg=(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffb800" stroke="#c98f00" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#c98f00" stroke-width="1.6"/><path d="M12 8.5v7" stroke="#c98f00" stroke-width="2" stroke-linecap="round"/></svg>`;
 /* --- avatars --- */
-const AVS={letter:{n:'Letter',p:0},cat:{n:'Cat',p:150},dog:{n:'Dog',p:150},panda:{n:'Panda',p:250},tiger:{n:'Tiger',p:250},owl:{n:'Owl',p:300},robot:{n:'Robot',p:400},astro:{n:'Astronaut',p:600},dragon:{n:'Dragon',p:1000}};
+const AVS={letter:{n:'Letter',p:0},cat:{n:'Cat',p:150},dog:{n:'Dog',p:150},rabbit:{n:'Rabbit',p:150},fox:{n:'Fox',p:200},penguin:{n:'Penguin',p:200},panda:{n:'Panda',p:250},tiger:{n:'Tiger',p:250},koala:{n:'Koala',p:250},owl:{n:'Owl',p:300},dino:{n:'Dinosaur',p:350},octopus:{n:'Octopus',p:350},robot:{n:'Robot',p:400},unicorn:{n:'Unicorn',p:500},astro:{n:'Astronaut',p:600},merlion:{n:'Merlion',p:800},dragon:{n:'Dragon',p:1000}};
 function faceSVG(id){const E=(x,y,r=3.2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1c2541"/><circle cx="${x+1}" cy="${y-1}" r="${r*.35}" fill="#fff"/>`,M='<path d="M27 41 q5 4 10 0" stroke="#1c2541" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
  return{cat:`<path d="M14 26 L18 8 L28 20Z M50 26 L46 8 L36 20Z" fill="#f4a261"/><path d="M17 22 L19 13 L24 19Z M47 22 L45 13 L40 19Z" fill="#ffd6b8"/><circle cx="32" cy="35" r="19" fill="#f4a261"/>${E(25,32)}${E(39,32)}<path d="M30 38 h4 l-2 2.5Z" fill="#e8445a"/>${M}<path d="M12 36 h9 M12 41 h9 M43 36 h9 M43 41 h9" stroke="#1c2541" stroke-width="1.2" opacity=".6"/>`,
  dog:`<circle cx="32" cy="34" r="19" fill="#d8a06a"/><ellipse cx="14" cy="32" rx="6" ry="13" fill="#8a5a36"/><ellipse cx="50" cy="32" rx="6" ry="13" fill="#8a5a36"/><ellipse cx="32" cy="41" rx="9" ry="7" fill="#f5dcc2"/>${E(25,31)}${E(39,31)}<ellipse cx="32" cy="38" rx="3.6" ry="2.6" fill="#1c2541"/><path d="M28 43 q4 3 8 0" stroke="#1c2541" stroke-width="2" fill="none" stroke-linecap="round"/>`,
@@ -3034,10 +3198,10 @@ function faceSVG(id){const E=(x,y,r=3.2)=>`<circle cx="${x}" cy="${y}" r="${r}" 
  robot:`<path d="M32 10 v6" stroke="#8f99a6" stroke-width="3"/><circle cx="32" cy="9" r="3" fill="#e8445a"/><rect x="14" y="16" width="36" height="34" rx="9" fill="#c9d3df" stroke="#8f99a6" stroke-width="2"/><rect x="20" y="25" width="10" height="8" rx="2" fill="#1c2541"/><rect x="34" y="25" width="10" height="8" rx="2" fill="#1c2541"/><rect x="22" y="27" width="3" height="3" fill="#7fe6c6"/><rect x="36" y="27" width="3" height="3" fill="#7fe6c6"/><rect x="24" y="39" width="16" height="4" rx="2" fill="#8f99a6"/><rect x="9" y="28" width="5" height="10" rx="2" fill="#8f99a6"/><rect x="50" y="28" width="5" height="10" rx="2" fill="#8f99a6"/>`,
  astro:`<circle cx="32" cy="33" r="21" fill="#f4f6fa" stroke="#b9c3d3" stroke-width="2"/><rect x="17" y="22" width="30" height="21" rx="10" fill="#1c2541"/><path d="M22 28 q4 -4 10 -3" stroke="#7ea2ff" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="40" cy="36" r="1.6" fill="#fff"/><rect x="27" y="50" width="10" height="5" rx="2" fill="#e8445a"/>`,
  dragon:`<path d="M18 20 L14 6 L24 16Z M46 20 L50 6 L40 16Z" fill="#ffd23f"/><circle cx="32" cy="34" r="19" fill="#46ad4b"/><ellipse cx="32" cy="43" rx="11" ry="7" fill="#9fdc8a"/><path d="M20 24 q3 -3 7 0 M37 24 q4 -3 7 0" stroke="#1d6b2a" stroke-width="2" fill="none"/>${E(25,31)}${E(39,31)}<circle cx="28.5" cy="42" r="1.4" fill="#1d6b2a"/><circle cx="35.5" cy="42" r="1.4" fill="#1d6b2a"/><path d="M14 40 q-5 2 -6 6 M50 40 q5 2 6 6" stroke="#46ad4b" stroke-width="3" fill="none" stroke-linecap="round"/>`}[id]||''}
-const avSVG=(id,col,sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${col}"/><g transform="translate(32 33) scale(.86) translate(-32 -33)">${faceSVG(id)}</g></svg>`;
+const avSVG=(id,col,sz)=>`<span class="avimg" style="width:${sz}px;height:${sz}px;background:${col}"><img src="assets/avatars/${id}.svg" alt="" width="${sz}" height="${sz}"></span>`;
 /* --- backgrounds --- */
-const THS={squared:{n:'Squared paper',p:0},lined:{n:'Lined paper',p:200},dotted:{n:'Dotted paper',p:200},ocean:{n:'Ocean',p:400},jungle:{n:'Jungle',p:400},stars:{n:'Starry night',p:600}};
-function applyTheme(){const t=S&&S.eq?S.eq.th:'squared';if(t&&t!=='squared')document.documentElement.dataset.bg=t;else delete document.documentElement.dataset.bg}
+const THS={island:{n:'Adventure island',p:0},squared:{n:'Squared paper',p:0},lined:{n:'Lined paper',p:200},dotted:{n:'Dotted paper',p:200},ocean:{n:'Ocean',p:400},jungle:{n:'Jungle',p:400},stars:{n:'Starry night',p:600}};
+function applyTheme(){const t=S&&S.eq?S.eq.th:'island';if(t&&t!=='squared')document.documentElement.dataset.bg=t;else delete document.documentElement.dataset.bg}
 /* --- celebrations --- */
 const FXS={none:{n:'Star pop',p:0,d:'Your stars pop in.'},confetti:{n:'Confetti',p:300,d:'Confetti rains down on 2 and 3 star rounds.'},balloons:{n:'Balloons',p:400,d:'Balloons float up on 2 and 3 star rounds.'},fireworks:{n:'Fireworks',p:500,d:'Fireworks burst on 2 and 3 star rounds.'}};
 function celebrate(kind){if(RM||!kind||kind==='none')return;const c=document.createElement('canvas');c.className='fxc';document.body.appendChild(c);const W0=c.width=innerWidth,H0=c.height=innerHeight,x=c.getContext('2d'),cols=['#e8650f','#0b8f6f','#2f62e8','#d4302b','#ffb800','#8a5cd6'],P=[];
@@ -3106,7 +3270,7 @@ function runToasts(){if(TQbusy||!TQ.length)return;TQbusy=true;const[id,n,t]=TQ.s
  setTimeout(()=>el.classList.add('out'),3200);setTimeout(()=>{el.remove();TQbusy=false;runToasts()},3600)}
 /* --- daily chest --- */
 function chestH(){const d=S.days[today()]||{r:0},open=S.cnt.chestDay===today();if(d.r<GOAL)return'';return open?`<p class="chestdone">${chestIcon(true)}<span>Today's chest is open. Come back tomorrow for another.</span></p>`:`<button class="chest" id="chest">${chestIcon(false)}<span><b>Open today's treasure chest</b><small>You reached today's goal!</small></span></button>`}
-const chestIcon=o=>`<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="22" width="36" height="20" rx="3" fill="#a0703f" stroke="#6b4426" stroke-width="2"/>${o?'<path d="M6 22 L10 8 H38 L42 22Z" fill="#c68b59" stroke="#6b4426" stroke-width="2"/><circle cx="18" cy="20" r="3" fill="#ffb800"/><circle cx="26" cy="18" r="3" fill="#ffb800"/><circle cx="32" cy="21" r="3" fill="#ffb800"/>':'<path d="M6 22 Q24 6 42 22Z" fill="#c68b59" stroke="#6b4426" stroke-width="2"/>'}<rect x="21" y="24" width="6" height="8" rx="1" fill="#ffb800" stroke="#c98f00"/></svg>`;
+const chestIcon=o=>`<img class="chesti" src="assets/icons/${o?'chest-open':'chest'}.webp" alt="" width="60" height="56">`;
 function openChest(){if(S.cnt.chestDay===today())return;S.cnt.chestDay=today();S.cnt.chests=(S.cnt.chests||0)+1;const c=rnd(3,8)*10;S.coins+=c;let extra='';if(Math.random()<.4){const k=pick(Object.keys(PUS));S.pu[k]++;extra=` and a <b>${PUS[k].n}</b>`}save();head();
  if(!ST.mute){[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.3,'triangle',.12))}
  $('#chestbox').innerHTML=`<p class="chestdone">${chestIcon(true)}<span>You found <b>${c} coins</b>${extra}!</span></p>`;celebrate('confetti');checkTro()}
@@ -3120,7 +3284,7 @@ function shop(){if(!S)return profiles();show('shop');const tabs=[['av','Avatars'
  if(SHOPTAB==='th')items=Object.entries(THS).map(([id,a])=>card(`<span class="thprev" data-bgprev="${id}"></span>`,a.n,'',buyBtn('th',id,a.p))).join('');
  if(SHOPTAB==='fx')items=Object.entries(FXS).map(([id,a])=>card(`<button class="ghost fxtry" data-fxtry="${id}">${id==='none'?'Stars':'Preview'}</button>`,a.n,a.d,buyBtn('fx',id,a.p))).join('');
  if(SHOPTAB==='pu')items=Object.entries(PUS).map(([id,a])=>card(puIcon[id],a.n,a.d+` <b>You have ${S.pu[id]}.</b>`,buyBtn('pu',id,a.p))).join('');
- $('#shop').innerHTML=`<div class="wnav"><button class="link" data-go="subjects">← All subjects</button><h1>Shop</h1><span class="wallet">${coinSvg(24)} <b>${S.coins}</b> coins</span></div>
+ $('#shop').innerHTML=`<div class="wnav"><button class="link" data-go="subjects">← All subjects</button><h1>Shop</h1><span class="wallet"><img src="assets/icons/coins.webp" alt="" width="40" height="30"> <b>${S.coins}</b> coins</span></div>
 <p class="lead">You earn coins every time you earn points, plus extra for trophies and the daily chest. Spending coins never lowers your points or rank.</p>
 <div class="stabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${k===SHOPTAB}" class="${k===SHOPTAB?'on':''}" data-stab="${k}">${t}</button>`).join('')}</div><div class="sgrid">${items}</div><p class="small" id="shopmsg" aria-live="polite"></p>`}
 function buy(cat,id){const price=(cat==='av'?AVS:cat==='th'?THS:cat==='fx'?FXS:PUS)[id].p;if(S.coins<price)return;S.coins-=price;S.cnt.bought=(S.cnt.bought||0)+1;
@@ -3132,7 +3296,7 @@ function trophies(){if(!S)return profiles();show('trophies');const got=TRO.filte
 <div class="card tsum"><div class="tlv"><b>${L.lv}</b><span>Trophy level</span></div><div class="tlvbar"><div class="prog"><span class="pb"><i style="width:${L.pct}%"></i></span><span>${got} / ${TRO.length} trophies</span></div><div class="tcount">${['p','g','s','b'].map(k=>`<span>${troSvg(k,true,24)} ${cnt(k)} / ${tot(k)}</span>`).join('')}</div></div></div>
 ${['b','s','g','p'].map(k=>`<h2 class="ttier">${TIER[k].n}</h2><div class="tgrid">${TRO.filter(t=>t[3]===k).map(([id,n,d,t,f])=>{const on=S.tro[id];let r=[0,1];try{r=f()}catch(e){}const pct=Math.min(100,Math.round(r[0]/r[1]*100));
   return`<div class="tro${on?' on':''}">${troSvg(t,on,48)}<div><b>${esc(n)}</b><span>${d}</span>${on?`<small>Unlocked ${on}</small>`:r[1]>1?`<span class="prog"><span class="pb"><i style="width:${pct}%"></i></span><span>${Math.min(r[0],r[1])} / ${r[1]}</span></span>`:''}</div></div>`}).join('')}</div>`).join('')}`}
-function hubH(){const got=TRO.filter(t=>S.tro[t[0]]).length;return`<div class="hub"><button class="hubb" data-go="trophies">${troSvg('g',true,36)}<span><b>Trophies</b><small>${got} of ${TRO.length}, level ${troLevel().lv}</small></span></button><button class="hubb" data-go="shop">${coinSvg(34)}<span><b>Shop</b><small>${S.coins} coins to spend</small></span></button><button class="hubb" data-go="progress"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1" fill="#2f62e8"/><rect x="10" y="7" width="4" height="14" rx="1" fill="#0b8f6f"/><rect x="17" y="3" width="4" height="18" rx="1" fill="#e8650f"/></svg><span><b>Progress</b><small>For parents</small></span></button></div>`}
+function hubH(){const got=TRO.filter(t=>S.tro[t[0]]).length;return`<div class="hub"><button class="hubb" data-go="trophies"><img class="hubi" src="assets/icons/trophy.webp" alt="" width="46" height="46"><span><b>Trophies</b><small>${got} of ${TRO.length}, level ${troLevel().lv}</small></span></button><button class="hubb" data-go="shop"><img class="hubi" src="assets/icons/shop.webp" alt="" width="46" height="46"><span><b>Shop</b><small>${S.coins} coins to spend</small></span></button><button class="hubb" data-go="progress"><img class="hubi" src="assets/icons/map.webp" alt="" width="46" height="46"><span><b>Progress</b><small>For parents</small></span></button></div>`}
 
 /* ================= GAME ENGINE ================= */
 let G=null;
@@ -3157,7 +3321,7 @@ function ansUI(q){
 function showQ(){
   const q=G.qs[G.i];G.hint=false;G.freeHint=false;G.retried=false;G.done=false;G.sel=new Set();if(q.kind==='cloze'){G.cf=q.a.map(()=>'');G.csel=0}
   const big=q.big?val(q.big)('pre'):'';
-  $('#game').innerHTML=`<div class="card">
+  $('#game').innerHTML=`<div class="card"><img class="qmas" src="assets/mascot/wave.webp" alt="" width="389" height="640" decoding="async">
 <div class="gbar"><button class="link" id="quit">← Levels</button><div class="dots" id="dots">${dots()}</div><div class="gstat" id="gstat">${stat()}</div></div>
 <p class="where">${esc(G.mode==='paper'&&q.wname?SUBJ[G.subj].name+' paper · '+q.wname:G.title)}</p>
 <p class="ask${q.big?'':' lg'}">${q.ask}</p>
@@ -3165,7 +3329,7 @@ ${q.big?`<div class="bignum${String(big).replace(/<[^>]+>/g,'').length>9?' sm':'
 ${q.vis?`<div class="hill" id="gvis">${q.vis('pre')}</div>`:''}
 ${q.fig?`<div class="qfig" id="gfig">${val(q.fig)('pre')}</div>`:''}
 <div id="ans">${ansUI(q)}</div>
-<div class="row"><button class="ghost" id="hint">${S.pu.hint>0?`${q.hintLabel||'Hint'} (free hint: ${S.pu.hint} left)`:`${q.hintLabel||'Hint'} (half points)`}</button></div>
+<div class="row"><button class="ghost" id="hint"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="10" cy="11" r="7" fill="#f2c24a" stroke="#7a4a10" stroke-width="2"/><circle cx="10" cy="11" r="2.6" fill="#7a4e2c"/><path d="M15 15l12 12m-4-4l3-3m-6 0l3-3" stroke="#7a4a10" stroke-width="5" stroke-linecap="round"/><path d="M15 15l12 12m-4-4l3-3m-6 0l3-3" stroke="#f2c24a" stroke-width="2.4" stroke-linecap="round"/></svg><span>${S.pu.hint>0?`${q.hintLabel||'Hint'} (free hint: ${S.pu.hint} left)`:`${q.hintLabel||'Hint'} (half points)`}</span></button></div>
 <div class="fb" id="fb" aria-live="polite"></div></div>`;
   q.place&&q.place('pre');
   const fi=$('#tf input');if(fi)fi.focus({preventScroll:true})
@@ -3175,8 +3339,8 @@ function hint(){
   if(q.big)$('#gnum').innerHTML=val(q.big)('hint');
   if(q.vis){$('#gvis').innerHTML=q.vis('hint');q.place&&q.place('hint')}
   if(q.fig)$('#gfig').innerHTML=val(q.fig)('hint');
-  const h=$('#hint');h.disabled=true;h.textContent='Hint used';
-  $('#fb').className='fb hint';$('#fb').innerHTML=`<p>${q.hint}</p>`
+  const h=$('#hint');h.disabled=true;h.querySelector('span').textContent='Hint used';
+  $('#fb').className='fb hint';$('#fb').innerHTML=`<div class="hintm"><img src="assets/mascot/think.webp" alt="" width="40" height="64"><p>${q.hint}</p></div>`
 }
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function parseFrac(t){t=String(t).trim().replace(/\s+/g,' ');let m;
@@ -3225,6 +3389,7 @@ function submit(v){
   if(q.fig)$('#gfig').innerHTML=val(q.fig)('done');
   q.after&&q.after();
   const fb=$('#fb');fb.className='fb '+(ok?'good':'bad');
+  {const m=$('.qmas');if(m)m.src='assets/mascot/'+(ok?'cheer':'think')+'.webp'}
   fb.innerHTML=`<p class="verdict">${ok?pick(['Spot on!','Nice work!','You got it!','Brilliant!','Super!'])+` +${p} points${G.streak>2?` · ${G.streak} in a row`:''}`:`Not quite.</p><p class="ansline">${extra}${q.kind==='cloze'?'Corrections: ':'The answer is '}<b>${q.ansText}</b>${/[.!?。！？]$/.test(String(q.ansText).replace(/<[^>]+>/g,"").trim())?"":"."}`}</p><p>${q.explain}</p><button class="go" id="next">${G.i<G.qs.length-1?'Next question':'See my results'}</button>`;
   if(G.shieldMsg){fb.insertAdjacentHTML('afterbegin',`<p class="pu">${puIcon.shield}<span><b>Streak shield used.</b> Your streak of ${G.streak} is safe. (${S.pu.shield} left)</span></p>`);G.shieldMsg=false}
   S.cnt.bestStreak=Math.max(S.cnt.bestStreak||0,G.best);if(q.kind==='cloze'&&q.r===q.a.length)S.cnt.clozeFull=(S.cnt.clozeFull||0)+1;if(ok&&G.mode!=='level')S.cnt.fixed=(S.cnt.fixed||0)+(q.kind==='cloze'?1:1);save();checkTro();
@@ -3245,7 +3410,7 @@ function end(){
   if(!G.wrong.length&&G.qs.length>=10&&(G.mode==='level'||G.mode==='review'))S.cnt.perfect=(S.cnt.perfect||0)+1;S.cnt.dayBest=Math.max(S.cnt.dayBest||0,streakDays());
   save();sfx.stars(st);if(st>=2)setTimeout(()=>celebrate(S.eq.fx),500);setTimeout(checkTro,900);
   const r1=rankOf(S.pts),lbl=G.mode==='paper'?'Back to worlds':G.mode==='level'?'Pick another level':'Back to levels';
-  $('#end').innerHTML=`<div class="card end"><p class="small">${esc(G.title)}</p><h1>${ttl}</h1>${stars}${mid}
+  $('#end').innerHTML=`<div class="card end"><img class="endm" src="assets/mascot/${st>=2||(G.mode==='practice'&&c===n)?'cheer':'think'}.webp" alt="" width="400" height="640"><p class="small">${esc(G.title)}</p><h1>${ttl}</h1>${stars}${mid}
 <div class="stats"><div><b>${c}/${n}</b><span>${cz?'blanks right':'correct'}</span></div><div><b>+${G.score}</b><span>points and coins</span></div><div><b>${G.best}</b><span>best streak</span></div></div>
 ${r1>G.r0?`<p class="newrank">New rank: ${RANKS[r1][1]}!</p>`:''}${goalNow?`<p class="newrank">${flame} Daily goal done! ${streakDays()} day${streakDays()===1?'':'s'} in a row.</p>`:''}
 ${G.wrong.length?`<h2 style="margin-top:1.2em">The tricky ones</h2><ul class="review">${G.wrong.map(q=>`<li><span>${q.review}</span><b>${q.ansText}</b></li>`).join('')}</ul>`:'<p class="newrank">No mistakes this round!</p>'}
