@@ -326,7 +326,7 @@ textarea{width:100%;font:500 18px/1.5 Nunito,sans-serif;padding:12px 14px;border
 }
 @media(hover:none){.opt kbd{display:none}}
 .tf input::placeholder{font-size:.8em}
-@media(min-width:1000px){.subs{grid-template-columns:repeat(4,minmax(0,1fr))}.scard .wname{font-size:24px}}
+
 @media(max-width:600px){.me{gap:8px}.bar{width:78px}.rank small{font-size:12px}.mute{width:40px;height:40px}.pts{padding:6px 12px;font-size:18px}.pchip{min-width:0;flex:0 1 auto}}
 
 /* cloze */
@@ -537,6 +537,8 @@ main>section>p.small:empty,main>section>.lead:empty{display:none!important}
 #playBox .lv:focus-visible{outline:none}#playBox .lv:focus-visible .lvtext{outline:3px solid #1f2f5c;outline-offset:8px}
 @media(max-width:600px){:is(#learnBox,#playBox)>.card{padding:30px 20px 28px}#playBox .lv{grid-template-columns:48px minmax(0,1fr);gap:6px}#playBox .lvnode{width:48px;height:48px;font-size:21px}#playBox .levels::before{left:22px}#playBox .lvtext{padding:12px 14px}#playBox .lvn{font-size:20px}#playBox>.card h2{font-size:26px}}
 @media(prefers-reduced-motion:reduce){#playBox .lvtext{transition:none}}
+/* v21: subjects in a 2 x 2 grid */
+@media(min-width:620px){.subs{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}.subs .scard .wname{font-size:34px}.subs .scard .wbody{padding:16px 24px 24px}.subs .scard .wtop{font-size:18px}.subs .scard .zh{white-space:nowrap}.subs .scard .prog{font-size:16px}}
 </style>
 </head>
 <body>
