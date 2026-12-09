@@ -2,7 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e8650f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="P4 Quest">
 <title>P4 Quest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -281,13 +285,105 @@ button:focus-visible,input:focus-visible{outline-color:var(--ink)}
 .go,.sub .on,.chip.on,.tile.sel,.step .n,.lv.done .lvnode{color:var(--onAcc)}
 @media(max-width:600px){.top{position:static}}
 .ansline{font-size:18px;margin:-4px 0 10px!important}.ansline b{color:var(--bad)}
+
+/* ===== v9 ===== */
+.mute{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0;flex:none}
+.where{text-align:center;color:var(--mute);font-size:14px;font-weight:700;margin:0 0 2px}
+.goal{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:18px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 20px;margin:0 0 20px;box-shadow:0 5px 0 var(--line)}
+.gtext{display:grid;gap:2px}.gtext b{font:600 20px Fredoka,sans-serif}.gtext span{color:var(--mute);font-size:15px}
+.pips{display:flex;gap:8px}.pips i{width:26px;height:26px;border-radius:50%;border:3px solid var(--gold);background:transparent}.pips i.on{background:var(--gold)}
+.streak{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:6px;line-height:1.1}.streak svg{grid-row:span 2}.streak b{font:700 24px Fredoka,sans-serif}.streak span{font-size:13px;color:var(--mute);font-weight:700}
+.foot{gap:12px;align-items:center;justify-content:space-between}
+.paper{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;width:100%;margin-top:20px;text-align:left;border:3px dashed var(--acc);background:var(--accSoft);border-radius:24px;padding:16px 20px}
+.paper:hover{border-style:solid}.paper .wbody{padding:0}.paper svg{flex:none}
+.playgrid{display:grid;gap:22px}.side{display:grid;gap:10px;align-content:start;background:var(--bg);border-radius:18px;padding:16px}
+.side h3{margin:0;font:600 19px Fredoka,sans-serif}.side .prog{margin-top:0}.side .prog .pb{background:var(--line)}
+.rev{display:grid;gap:6px;background:var(--card);border:2px solid var(--acc);border-radius:16px;padding:14px}.rev.off{border-color:var(--line);border-style:dashed}.rev b{font:600 18px Fredoka,sans-serif}.rev span{color:var(--mute);font-size:15px}.rev .go{justify-self:start;margin-top:4px;min-height:46px;font-size:18px;padding:8px 20px}
+.wbank{display:flex;flex-wrap:wrap;gap:6px;padding:10px;margin:0 0 12px;border:2px dashed var(--line);border-radius:12px}.wbank span{background:var(--accSoft);border-radius:8px;padding:2px 10px;font-weight:700}
+.ed{color:var(--mute)}
+textarea{width:100%;font:500 18px/1.5 Nunito,sans-serif;padding:12px 14px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--ink);resize:vertical}textarea:focus{border-color:var(--acc);outline:none}
+.tf.long input{text-align:left;font:600 19px Nunito,sans-serif}
+.next{font:600 19px Fredoka,sans-serif;color:var(--accInk);margin:0 0 14px}.pbest{font:600 19px Fredoka,sans-serif;color:var(--goldInk);margin:0 0 14px}
+.tmr{background:var(--ink)!important;color:var(--card);font-variant-numeric:tabular-nums}
+.newrank svg{vertical-align:-5px}
+/* progress page */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}.pgrid .card+.card{margin-top:0}
+.wk{width:100%;height:auto;display:block;margin:4px 0 12px}.wkax{stroke:var(--line);stroke-width:1}.wkbar{fill:var(--mute)}.wkbar.now{fill:#e8650f}
+.wkx{font:700 11px Nunito,sans-serif;fill:var(--mute);text-anchor:middle}.wkv{font:700 13px Nunito,sans-serif;fill:var(--ink);text-anchor:middle}
+.weak{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}.weak li{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.wl{display:grid}.wl small{color:var(--mute)}.acc{font:700 18px Fredoka,sans-serif;color:var(--bad)}.weak .ghost{min-height:40px;padding:6px 14px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--sc,#999);flex:none}[data-s=math]{--sc:#e8650f}[data-s=sci]{--sc:#0b8f6f}[data-s=eng]{--sc:#2f62e8}[data-s=chi]{--sc:#d4302b}
+.psub{border-top:1px solid var(--line);padding:6px 0}.psub summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;flex-wrap:wrap}.psub summary span:last-child{color:var(--mute);font-size:15px;margin-left:auto}.psub .dtbl{width:100%;margin:6px 0 10px}
+@media(max-width:600px){.goal{grid-template-columns:1fr auto;gap:10px 14px}.streak{grid-column:2;grid-row:1}.pips{grid-column:1/-1}.paper{grid-template-columns:1fr}.paper svg{display:none}.foot{flex-wrap:wrap}}
+/* bigger screens */
+@media(min-width:900px){
+ main{max-width:1080px}
+ .playgrid{grid-template-columns:minmax(0,1fr) 300px;align-items:start}.side{order:2;position:sticky;top:90px}.pmain{order:1}
+ #game .card,#end .card{max-width:820px;margin:0 auto}
+ .ask{font-size:22px}.ask.lg{font-size:30px;max-width:36ch}.opt{min-height:84px}.opt.txt{font-size:19px;min-height:70px}
+ .bignum{font-size:78px}.passage{max-width:720px;font-size:18px}
+ .levels{max-width:none}
+}
+@media(hover:none){.opt kbd{display:none}}
+.tf input::placeholder{font-size:.8em}
+@media(min-width:1000px){.subs{grid-template-columns:repeat(4,minmax(0,1fr))}.scard .wname{font-size:24px}}
+@media(max-width:600px){.me{gap:8px}.bar{width:78px}.rank small{font-size:12px}.mute{width:40px;height:40px}.pts{padding:6px 12px;font-size:18px}.pchip{min-width:0;flex:0 1 auto}}
+
+/* cloze */
+.cz p{line-height:2.3}.cwbox{display:flex;flex-wrap:wrap;gap:8px;padding:10px;margin:0 0 12px;border:2px dashed var(--line);border-radius:14px}
+.cw{border:2px solid var(--acc);background:var(--card);color:var(--accInk);border-radius:10px;padding:6px 12px;min-height:40px;font-weight:800;font-size:16px}
+.cw:disabled{opacity:.3;text-decoration:line-through;cursor:default}.cw.on{background:var(--acc);color:var(--onAcc)}
+.cb{display:inline-flex;align-items:baseline;gap:4px;min-width:5.5em;min-height:38px;padding:2px 10px;margin:0 2px;border:0;border-bottom:3px solid var(--acc);background:var(--accSoft);border-radius:8px 8px 0 0;font:700 17px Nunito,sans-serif;color:var(--ink);vertical-align:baseline}
+.cb small{font-size:11px;color:var(--mute)}.cb.sel{outline:3px solid var(--acc);outline-offset:1px;background:light-dark(#fff3c4,#4a3d10)}
+.cb.right{background:var(--goodBg);border-color:var(--good);color:var(--good)}.cb.wrong{background:var(--badBg);border-color:var(--bad);color:var(--bad)}.cb.wrong .uw{text-decoration:line-through}.cb.wrong em{font-style:normal;text-decoration:none;color:var(--good);margin-left:6px}
+.cb:disabled{cursor:default}
+.cexp{margin:0 0 12px;padding-left:1.4em}.cexp li{margin:4px 0}.cexp li.no b{color:var(--bad)}.cexp li.ok b{color:var(--good)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}.bin{display:grid;gap:4px;text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:12px;min-height:76px}.bin:hover{border-color:var(--acc)}.bin b{font:600 17px Fredoka,sans-serif}.bin span{color:var(--good);font-weight:700;font-size:15px}
+
+/* ===== rewards ===== */
+.coinb{display:flex;align-items:center;gap:6px;border:2px solid #e0a000;background:var(--card);border-radius:99px;padding:5px 12px 5px 7px;min-height:44px;font:700 18px Fredoka,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.av.pic{background:none;overflow:hidden}.av.pic svg{display:block;width:100%;height:100%}
+.hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.hubb{display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 var(--line);min-height:64px}.hubb:hover{border-color:var(--ink)}
+.hubb span{display:grid}.hubb b{font:600 19px Fredoka,sans-serif}.hubb small{color:var(--mute);font-size:13px}.hubb svg{flex:none}
+.chest{display:flex;align-items:center;gap:14px;width:100%;margin:-8px 0 20px;text-align:left;border:3px solid var(--gold);background:light-dark(#fff8e1,#3a3010);border-radius:18px;padding:12px 16px;animation:wob 2.4s ease-in-out infinite}
+.chest span{display:grid}.chest b{font:600 20px Fredoka,sans-serif}.chest small{color:var(--mute)}
+@keyframes wob{0%,85%,100%{transform:none}90%{transform:rotate(-1.5deg)}95%{transform:rotate(1.5deg)}}
+.chestdone{display:flex;align-items:center;gap:10px;margin:-8px 0 20px;font-weight:700}
+.wallet{display:flex;align-items:center;gap:6px;font-size:18px;margin-left:auto}.wallet b{font:700 24px Fredoka,sans-serif}
+.stabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;border-bottom:2px solid var(--line)}.stabs button{border:0;background:none;padding:10px 16px;min-height:44px;font:600 18px Fredoka,sans-serif;color:var(--mute);border-bottom:4px solid transparent;margin-bottom:-2px}.stabs .on{color:var(--ink);border-bottom-color:var(--gold)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.sitem{display:grid;justify-items:center;align-content:start;gap:8px;text-align:center;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 12px;box-shadow:0 4px 0 var(--line)}
+.sitem>b{font:600 19px Fredoka,sans-serif}.sitem>span{color:var(--mute);font-size:14px}.sitem small{color:var(--mute);font-size:12px}.sitem .go{min-height:44px;font-size:18px;padding:8px 18px;display:flex;align-items:center;gap:6px}.sitem .go:disabled{filter:grayscale(.6)}
+.thprev{width:100%;height:72px;border-radius:12px;border:2px solid var(--line)}
+.fxtry{min-height:72px;width:100%}
+.ttier{margin:22px 0 10px}.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.tro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:12px 14px}.tro.on{border-style:solid;box-shadow:0 4px 0 var(--line)}
+.tro div{display:grid;gap:2px}.tro b{font:600 18px Fredoka,sans-serif}.tro span{color:var(--mute);font-size:14px}.tro small{color:var(--good);font-weight:700;font-size:13px}.tro:not(.on) b{color:var(--mute)}.tro .prog{margin-top:4px}.tro .prog .pb{background:var(--bg)}
+.tsum{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}.tlv{display:grid;justify-items:center;width:96px;height:96px;border-radius:50%;background:var(--ink);color:var(--card);align-content:center}.tlv b{font:700 40px/1 Fredoka,sans-serif}.tlv span{font-size:12px;font-weight:700}
+.tlvbar .prog .pb{background:var(--bg)}.tcount{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-weight:800}.tcount span{display:flex;align-items:center;gap:4px}
+#toasts{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:60;display:grid;gap:8px;pointer-events:none;width:min(92vw,380px)}
+.toast{display:flex;align-items:center;gap:12px;background:#1c2541;color:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:tin .35s cubic-bezier(.2,1.4,.5,1) both}
+.toast div{display:grid}.toast small{color:#ffd36b;font-weight:800;font-size:12px}.toast b{font:600 19px Fredoka,sans-serif}.toast span{display:flex;align-items:center;gap:4px;font-size:13px;color:#cfd8e6}
+.toast.out{animation:tout .35s ease-in both}@keyframes tin{from{transform:translateY(-120%);opacity:0}}@keyframes tout{to{transform:translateY(-120%);opacity:0}}
+.fxc{position:fixed;inset:0;z-index:55;pointer-events:none}
+.pu{display:flex;align-items:center;gap:8px;margin:0 0 10px!important}.pu svg{width:28px;height:28px;flex:none}
+/* backgrounds */
+:root[data-bg=lined] body,.thprev[data-bgprev=lined]{background-color:var(--paper);background-image:linear-gradient(transparent 27px,light-dark(#c9daf2,#22304f) 27px,light-dark(#c9daf2,#22304f) 28px),linear-gradient(90deg,transparent 54px,light-dark(#f2b8b8,#5a2a2a) 54px,light-dark(#f2b8b8,#5a2a2a) 56px,transparent 56px);background-size:100% 28px,100% 100%}
+:root[data-bg=dotted] body,.thprev[data-bgprev=dotted]{background-color:var(--paper);background-image:radial-gradient(light-dark(#b9c6dc,#2c3a5c) 1.6px,transparent 1.8px);background-size:22px 22px}
+:root[data-bg=ocean] body,.thprev[data-bgprev=ocean]{background-color:light-dark(#d9f0fb,#0b2236);background-image:radial-gradient(ellipse 60px 14px at 30px 100%,light-dark(#bfe4f6,#12324d) 98%,transparent 100%),linear-gradient(light-dark(#e9f7fd,#0d2a42),light-dark(#c6e8f7,#081a2a));background-size:60px 28px,100% 100%}
+:root[data-bg=jungle] body,.thprev[data-bgprev=jungle]{background-color:light-dark(#e3f4dc,#0f2418);background-image:radial-gradient(ellipse 14px 22px at 50% 50%,light-dark(#cdeac0,#183a26) 96%,transparent 100%),radial-gradient(ellipse 10px 16px at 50% 50%,light-dark(#d7efcb,#143220) 96%,transparent 100%);background-size:64px 64px,64px 64px;background-position:0 0,32px 32px}
+:root[data-bg=stars] body,.thprev[data-bgprev=stars]{background-color:#101a3a;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#ffd36b 1.2px,transparent 1.7px),radial-gradient(rgba(255,255,255,.6) .8px,transparent 1.2px);background-size:90px 90px,140px 140px,50px 50px;background-position:0 0,40px 70px,20px 30px}
+:root[data-bg=stars] main>section>.wnav h1,:root[data-bg=stars] .hello,:root[data-bg=stars] main>section>.lead,:root[data-bg=stars] #subnote,:root[data-bg=stars] .ttier,:root[data-bg=stars] .chestdone{color:#f2f5fb}:root[data-bg=stars] main>section>.wnav .link{color:#ffd36b}
+.thprev[data-bgprev=squared]{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:14px 14px}
+@media(max-width:600px){.hub{gap:8px}.hubb{flex-direction:column;text-align:center;gap:4px;padding:10px 6px}.hubb span{justify-items:center}.hubb b{font-size:16px}.hubb small{font-size:11px}.pchip{padding:3px}.pchip span:last-child{display:none}.rank small{display:none}.coinb{font-size:16px;padding:4px 10px 4px 5px}.tsum{grid-template-columns:1fr;justify-items:center}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
   <button class="brand" data-go="subjects"><svg width="34" height="28" viewBox="0 0 34 28" aria-hidden="true"><path d="M1 27 L13 6 L20 17 L24 11 L33 27Z" fill="#46ad4b"/><circle cx="13" cy="5" r="4" fill="#ff7a1a"/></svg>P4 Quest</button>
-  <div class="me"><button class="pchip" id="pchip" data-go="profiles" aria-label="Switch player"></button><div class="rank" id="rank"></div><div class="pts"><span id="pts">0</span> pts</div></div>
+  <div class="me"><button class="pchip" id="pchip" data-go="profiles" aria-label="Switch player"></button><div class="rank" id="rank"></div><button class="mute" id="mute"></button><div class="pts"><span id="pts">0</span> pts</div><button class="coinb" id="coinb" data-go="shop" aria-label="Coins. Open the shop"></button></div>
 </header>
 <main>
 <section id="profiles" hidden>
@@ -304,33 +400,41 @@ button:focus-visible,input:focus-visible{outline-color:var(--ink)}
 <section id="subjects" hidden>
   <h1 class="hello" id="shello">What shall we learn today?</h1>
   <p class="lead">Pick a subject. Each one has its own worlds to explore.</p>
+  <div id="goal"></div>
   <div class="subs" id="subs"></div>
-  <div class="foot"><button class="link" id="reset">Reset this player’s points</button></div>
+  <div class="foot"><span></span><button class="link" id="reset">Reset this player’s points</button></div>
 </section>
 <section id="home" hidden>
   <div class="wnav"><button class="link" data-go="subjects">← All subjects</button><h1 id="subname"></h1></div>
   <p class="lead" id="sublead"></p>
   <div class="worlds" id="worlds"></div>
+  <div id="paperBox"></div>
   <p class="small center" id="subnote" style="margin-top:18px"></p>
 </section>
 <section id="world" hidden>
   <div class="wnav"><button class="link" data-go="home">← All worlds</button><h1 id="wname"></h1>
     <div class="sub"><button data-sub="learn">Learn</button><button data-sub="play">Play</button></div></div>
   <div id="learnBox"></div>
-  <div id="playBox" hidden><div class="card">
+  <div id="playBox" hidden><div class="card playgrid"><aside class="side" id="wside"></aside><div class="pmain">
     <h2>Pick your challenge</h2>
     <p class="lead">Each round has up to 10 questions. Get half right for one star, 7 in 10 for two, 9 in 10 for three. Answer correctly in a row to build a streak and earn bonus points.</p>
     <div id="typBox"></div>
     <div class="levels" id="levels"></div>
-  </div></div>
+  </div></div></div>
 </section>
+<section id="progress" hidden></section>
+<section id="shop" hidden></section>
+<section id="trophies" hidden></section>
 <section id="game" hidden></section>
 <section id="end" hidden></section>
 </main>
+<div id="toasts" aria-live="polite"></div>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if(location.protocol==='https:'&&/\.github\.io$/.test(location.hostname)){try{const l=document.createElement('link');l.rel='manifest';l.href='manifest.webmanifest';document.head.appendChild(l);const a=document.createElement('link');a.rel='apple-touch-icon';a.href='icon-180.png';document.head.appendChild(a);if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 const KEY='p4Quest2';
 let ST={profiles:[],cur:null},S=null;
 try{
@@ -2545,6 +2649,234 @@ const chiPics={czi:SP(`<rect x="40" y="26" width="64" height="64" rx="10" fill="
  cju:SP(`<rect y="108" width="300" height="22" class="s-hill"/><rect x="24" y="40" width="70" height="40" rx="8" fill="#c5ddff"/><rect x="115" y="40" width="70" height="40" rx="8" fill="#ffd8b0"/><rect x="206" y="40" width="70" height="40" rx="8" fill="#bfeccb"/><text x="59" y="68" font-size="20" font-weight="700" fill="#14263a" text-anchor="middle">弟弟</text><text x="150" y="68" font-size="22" font-weight="700" fill="#d62828" text-anchor="middle">把</text><text x="241" y="68" font-size="20" font-weight="700" fill="#14263a" text-anchor="middle">杯子</text>`),
  cyd:SP(`<rect y="110" width="300" height="20" class="s-hill"/><path d="M70,36 L150,44 L230,36 L230,104 L150,112 L70,104Z" fill="#fff" stroke="#14263a" stroke-width="3"/><path d="M150,44 L150,112" stroke="#14263a" stroke-width="2"/><text x="110" y="84" font-size="30" font-weight="700" fill="#d62828" text-anchor="middle">读</text>${[0,1,2,3].map(i=>`<path d="M164,${58+i*11} h52" stroke="#9aa5b1" stroke-width="4" stroke-linecap="round"/>`).join('')}`)};
 
+/* ================= EXAM LEVEL: English Exam Hall + 考试大厅 ================= */
+const PSX=s=>s.trim().split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const[q,m,h]=l.split('|');return[q,m,h]});
+const GCL=[
+ {t:`Last Saturday, Mr Tan took (1) ___ class to the Science Centre. The pupils (2) ___ very excited (3) ___ they had never been there before. They saw (4) ___ exhibit about electricity (5) ___ made their hair stand up. (6) ___ the trip was long, nobody felt tired.`,
+  bank:['his','were','because','an','which','although','their','was','so','a','who','unless'],
+  a:[['his','The class belongs to Mr Tan: his class.'],['were','"The pupils" is plural and the story is in the past: were.'],['because','The second part gives the reason they were excited: because.'],['an','"Exhibit" begins with a vowel sound, so we use an.'],['which','"Which" refers to the exhibit (a thing).'],['although','There is a contrast: long trip, but nobody was tired. Although.']]},
+ {t:`My grandmother has lived in the same flat (1) ___ 1985. Every morning, she (2) ___ to the market to buy fresh vegetables. Yesterday, she (3) ___ a purse on the floor. She handed it to a police officer, (4) ___ thanked her for her honesty. The owner, (5) ___ name was on a card inside, called her later that day.`,
+  bank:['since','goes','found','who','whose','for','went','finds','which','where'],
+  a:[['since','"Since" is used with a starting point in time (1985).'],['goes','"Every morning" is a habit, and "she" is singular: goes.'],['found','"Yesterday" means past tense: found.'],['who','"Who" refers to the police officer (a person).'],['whose','The name belongs to the owner: whose.']]},
+ {t:`Dolphins are clever animals. They live in groups (1) ___ pods. Each dolphin makes (2) ___ own whistle, so the others know who (3) ___ calling. Dolphins (4) ___ breathe underwater, (5) ___ they must swim to the surface often.`,
+  bank:['called','its','is','cannot','so','it\'s','are','can','but','because'],
+  a:[['called','The groups are named pods: called.'],['its','"Its" shows belonging. "It\'s" means "it is".'],['is','"Who" refers to one dolphin, so the verb is singular: is.'],['cannot','They must swim up to breathe, so they cannot breathe underwater.'],['so','The second part is the result: so.']]}];
+const EDP=[
+ {t:`During the school holidays, my family (1) [go] to Malacca. We visited a (2) [musuem] that showed how people lived long ago. My brother and I (3) [was] amazed by the old ships. In the evening, we ate chicken rice balls, (4) [wich] were delicious.`,
+  a:[['went','The holidays are over, so use the past tense: went.'],['museum','Museum: m-u-s-e-u-m.'],['were','"My brother and I" is plural: were.'],['which','Which: w-h-i-c-h.']]},
+ {t:`Every morning, Siti (1) [wake] up at six o'clock. She brushes her teeth and (2) [eat] her breakfast quickly. Her mother always (3) [remind] her to take her water bottle. Siti walks to school with her (4) [freinds].`,
+  a:[['wakes','"Siti" is singular and this is a habit: wakes.'],['eats','Match "brushes": she eats.'],['reminds','"Her mother" is singular: reminds.'],['friends','Friends: i before e.']]},
+ {t:`Yesterday, there (1) [is] a fire drill at our school. When the alarm rang, all the pupils (2) [walk] out of the classrooms (3) [quick]. Our teacher told us not to (4) [panick]. It was a (5) [usefull] lesson.`,
+  a:[['was','"Yesterday" means past tense: was.'],['walked','Past tense: walked.'],['quickly','To describe how they walked, use the adverb: quickly.'],['panic','Panic has no k at the end.'],['useful','Useful ends with one l.']]}];
+const SYNF=PT(`
+Combine using "although": "Ben was tired. He finished his homework."|Although Ben was tired, he finished his homework./Ben finished his homework although he was tired.|"Although" shows a contrast. Do not add "but".
+Rewrite using "too … to": "The shelf is very high. Mei cannot reach it."|The shelf is too high for Mei to reach.|Pattern: too + adjective + for someone + to + verb.
+Combine using "who": "The boy is my cousin. He won the race."|The boy who won the race is my cousin.|Put "who won the race" right after "the boy".
+Combine using "which": "I read the book. Dad bought it for me."|I read the book which Dad bought for me./I read the book that Dad bought for me.|After "which", leave out "it".
+Change to reported speech: Tom said, "I am hungry."|Tom said that he was hungry./Tom said he was hungry.|"I" becomes "he", and "am" becomes "was".
+Combine using "not only … but also": "Sara can sing. She can dance."|Sara can not only sing but also dance./Not only can Sara sing but she can also dance.|"Not only" goes before the first action, "but also" before the second.
+Combine using "unless": "You must water the plant. If not, it will die."|The plant will die unless you water it./Unless you water the plant, it will die.|"Unless" means "if not", so do not add another "not".
+Combine using "as soon as": "The rain stopped. We went out to play."|As soon as the rain stopped, we went out to play./We went out to play as soon as the rain stopped.|We went out right after the rain stopped.
+Change to the passive: "The dog bit the postman."|The postman was bitten by the dog.|Passive: the postman + was bitten + by the dog.
+Rewrite using "so … that": "The soup was very hot. I could not drink it."|The soup was so hot that I could not drink it.|Pattern: so + adjective + that + result.
+Combine using "neither … nor": "Ali does not like durians. Ken does not like durians."|Neither Ali nor Ken likes durians.|The verb follows the nearer subject, Ken (singular): likes.
+Combine using "instead of": "Mum took a taxi. She did not take the bus."|Mum took a taxi instead of the bus./Mum took a taxi instead of taking the bus./Instead of taking the bus, Mum took a taxi.|"Instead of" replaces "did not".`);
+const OPEN=[
+ {t:'The Broken Vase',p:`Wei Ming was playing football in the living room even though his mother had told him many times not to. With one hard kick, the ball flew across the room and knocked over Grandma's blue vase. It shattered into pieces. Wei Ming's heart sank.<br><br>He could hide the pieces under the sofa and pretend nothing had happened. Instead, he picked up the phone and called his mother at work. "Mum, I broke Grandma's vase," he said in a small voice. There was a long silence. Then his mother said, "Thank you for telling me the truth. We will talk about it when I get home." That evening, Wei Ming used his savings to help buy a new vase.`,
+  q:PSX(`What had Wei Ming's mother told him many times?|Not to play football in the living room.|Look at the first sentence.
+Which phrase shows that Wei Ming felt worried after the vase broke?|"Wei Ming's heart sank." ("In a small voice" is also accepted.)|Copy the exact words from the passage, in quotation marks.
+What could Wei Ming have done instead of telling the truth?|He could have hidden the pieces under the sofa and pretended nothing had happened.|Find the sentence that starts "He could…".
+Do you think Wei Ming was a responsible boy? Give one reason from the passage.|Yes. He told his mother the truth, and he used his savings to help buy a new vase.|Give your opinion, then support it with something he did in the passage.`)},
+ {t:'The Community Garden',p:`The empty field beside Block 215 used to be full of weeds and litter. Then Mrs Rahman had an idea. She asked her neighbours to help turn it into a garden. At first, only three people came. They cleared the rubbish and planted kang kong, chilli and pandan.<br><br>Slowly, more neighbours joined them. Children watered the plants after school, and older residents shared tips on growing herbs. A year later, the field was green and full of life. Neighbours who had never spoken before now chatted while they worked. "We grew more than vegetables," Mrs Rahman said with a smile. "We grew friendships."`,
+  q:PSX(`What was the field like before the garden was started?|It was empty and full of weeds and litter.|Look at the first sentence.
+How did the children help in the garden?|They watered the plants after school.|Look in the second paragraph.
+Give one piece of evidence that the garden became popular.|More and more neighbours joined in over time (or: a year later the field was green and full of life).|Look for how the number of helpers changed.
+What did Mrs Rahman mean when she said, "We grew friendships"?|Working in the garden brought the neighbours together, so people who had never spoken before became friends.|Think about what happened between the neighbours, not the plants.`)},
+ {t:'Lost at the Zoo',p:`Priya was looking at the orang utans when she realised her family was no longer beside her. She looked left and right, but all she saw were strangers. Her hands felt cold and her eyes filled with tears.<br><br>Then she remembered what her father always said: "If you get lost, find someone in uniform." Priya spotted a zookeeper feeding the otters nearby. She walked up to him and explained what had happened. The zookeeper spoke into his walkie-talkie, and within ten minutes, Priya's parents came hurrying towards her. Her mother hugged her tightly. "You did exactly the right thing," her father said.`,
+  q:PSX(`Where was Priya when she realised she was lost?|She was looking at the orang utans.|Look at the first sentence.
+How did Priya feel when she realised she was lost? How do you know?|She felt frightened. Her hands felt cold and her eyes filled with tears.|Two parts: the feeling, then the evidence.
+Why did Priya go up to the zookeeper?|Her father had told her to find someone in uniform if she got lost.|What did she remember?
+Why did Priya's father say she "did exactly the right thing"?|She followed his advice and asked someone in uniform for help, so her parents found her quickly.|Link what she did to what happened next.`)}];
+const VOC2=PB(`
+The children were ___ by the magician's tricks; they could not explain how he did them.|baffled|bored;annoyed;frightened|"Baffled" means puzzled and unable to understand.
+After hours of searching, the boy was ___ to find his lost puppy.|relieved|disappointed;jealous;ashamed|You feel relieved when a worry ends happily.
+The old wooden bridge was so ___ that it shook when we walked on it.|rickety|sturdy;ancient;elegant|"Rickety" means weak and likely to break.
+Mei was ___ about her exam results and could not sleep.|anxious|confident;cheerful;careless|Not being able to sleep shows she was worried: anxious.
+The firefighter showed great ___ when he ran into the burning building.|courage|fear;laziness;pride|Running into a fire to help takes courage.
+Please do not ___ the speaker while she is talking.|interrupt|interview;introduce;invite|To interrupt is to break in while someone is talking.
+The hikers were ___ after climbing Bukit Timah Hill under the hot sun.|exhausted|energetic;amused;refreshed|A hard climb in the heat leaves you very tired: exhausted.
+The teacher asked us to ___ the main points of the story in three sentences.|summarise|exaggerate;memorise;illustrate|To summarise is to give the main points briefly.
+Mr Lim is very ___; he always keeps his promises.|reliable|forgetful;impatient;stubborn|Someone who keeps promises is reliable.
+The detective looked for ___ that would prove who stole the painting.|evidence|excuses;rumours;instructions|Evidence is what proves something is true.
+She ___ the invitation because she had another event that day.|declined|accepted;designed;delivered|To decline is to say no politely.
+The crowd ___ loudly when the team scored the winning goal.|cheered|whispered;sighed;yawned|A happy crowd cheers.
+The ___ of the story was that honesty is always the best choice.|moral|title;author;setting|The moral is the lesson a story teaches.`);
+function gclozeQ(){const p=pick(GCL),i=rnd(0,p.a.length-1),[a,e]=p.a[i];const txt=p.t.replace(/\((\d)\) ___/g,(m,k)=>+k===i+1?`<span class="blank on">(${k}) ______</span>`:`<span class="blank">(${k})</span>`);
+  return mcq({key:'gc'+GCL.indexOf(p)+i,ask:`Choose the word from the box for blank <b>(${i+1})</b>.`,fig:()=>`<div class="passage"><div class="wbank">${p.bank.map(w=>`<span>${w}</span>`).join('')}</div><p>${txt}</p></div>`,answer:a,wrong:p.bank.filter(w=>w.toLowerCase()!==a.toLowerCase()),explain:e,hint:'Read the whole sentence. Is a verb, a pronoun, a joining word or an article missing?',review:`Grammar cloze blank ${i+1}`})}
+function edpassQ(){const p=EDP[rnd(0,EDP.length-1)],i=rnd(0,p.a.length-1),[a,e]=p.a[i];const txt=p.t.replace(/\((\d)\) \[([^\]]+)\]/g,(m,k,w)=>+k===i+1?`<span class="blank on">(${k}) <u>${w}</u></span>`:`<span class="ed">(${k}) <u>${w}</u></span>`);
+  return{kind:'text',key:'ep'+EDP.indexOf(p)+i,ask:`Each underlined word has a mistake. Type the correct word for <b>(${i+1})</b>.`,fig:()=>`<div class="passage"><p>${txt}</p></div>`,answer:[a],ansText:a,explain:e,hint:'Check the tense, singular or plural, and the spelling.',review:`Editing passage (${i+1})`,pts:15}}
+function synfQ(){const it=pick(SYNF),[q,a,e]=it;return{kind:'text',long:true,key:'sf'+SYNF.indexOf(it),ask:q,answer:a,ansText:a[0],explain:e+(a.length>1?` Also accepted: ${a.slice(1).join(' / ')}`:''),hint:'Keep the meaning the same. Check punctuation and the verb form.',review:q.replace(/<[^>]+>/g,''),pts:20}}
+function openQ(){const p=pick(OPEN),i=rnd(0,p.q.length-1),[q,m,h]=p.q[i];return{kind:'self',key:'oq'+OPEN.indexOf(p)+i,ask:q,fig:()=>`<div class="passage"><h3>${p.t}</h3><p>${p.p}</p></div>`,model:m,answer:'y',ansText:m,explain:`<b>Model answer:</b> ${m}`,hint:h,review:q,pts:15}}
+const ZJ=PB(`
+小明做事<u>一丝不苟</u>，老师常常称赞他。“一丝不苟”的意思是：|做事非常认真细心|做事很马虎;做事很快;做事很慢|一点儿也不马虎，形容做事认真细心。
+听到这个好消息，大家都<u>欢天喜地</u>。“欢天喜地”的意思是：|非常高兴|非常吃惊;非常伤心;非常安静|形容非常高兴。
+弟弟<u>不知不觉</u>就睡着了。“不知不觉”的意思是：|没有察觉到|故意地;很快乐地;很害怕地|自己没有发觉。
+他把房间收拾得<u>井井有条</u>。“井井有条”的意思是：|整齐，有条理|乱七八糟;空空的;很漂亮|形容整齐有条理。
+爷爷虽然年纪大了，身体还很<u>硬朗</u>。“硬朗”的意思是：|健康强壮|很硬;很瘦;很冷淡|老人身体健壮叫“硬朗”。
+妹妹<u>迫不及待</u>地打开了礼物。“迫不及待”的意思是：|急得不能再等|慢慢地;不想打开;害怕地|急迫得不能再等待。
+老师的话让我<u>恍然大悟</u>。“恍然大悟”的意思是：|一下子明白了|更加糊涂了;非常生气;很想睡觉|忽然完全明白了。
+他做错了事，<u>垂头丧气</u>地走回家。“垂头丧气”的意思是：|情绪低落，不开心|兴高采烈;昂首挺胸;急急忙忙|低着头，没有精神，形容失望、不开心。
+比赛时，队员们<u>齐心协力</u>，终于赢了。“齐心协力”的意思是：|大家一条心，一起努力|各做各的;互相吵架;非常害怕|大家心往一处想，力往一处使。
+看到小狗受伤，她<u>于心不忍</u>。“于心不忍”的意思是：|心里不忍心，很难过|觉得好笑;非常生气;不在乎|心里过意不去，不忍心。
+这个问题很<u>棘手</u>，大家想了很久也没有办法。“棘手”的意思是：|很难处理|很容易;很有趣;很重要|像荆棘刺手一样，形容事情难办。
+他说话<u>吞吞吐吐</u>的，好像有什么秘密。“吞吞吐吐”的意思是：|说话不爽快，不敢说清楚|说话很大声;说话很快;一边吃一边说|形容有话不敢说或说得不痛快。
+这次失败让他<u>耿耿于怀</u>，很久都忘不了。“耿耿于怀”的意思是：|一直记在心里，放不下|很快就忘了;觉得很好笑;很想告诉别人|心里有事，老是放不下。`);
+const ZW=PB(`
+只要我们每天坚持练习，（___）|就一定会进步|但是还是退步了;因为我们很累;所以老师不高兴|“只要……就……”表示条件。
+虽然外面下着大雨，（___）|但是同学们还是准时来上课|所以运动会取消了;因为大家都带了伞;而且天气很冷|“虽然……但是……”表示转折。
+小明不但成绩好，（___）|而且乐于助人|但是不爱读书;所以很骄傲;因为他很聪明|“不但……而且……”表示递进。
+如果你不按时吃饭，（___）|身体就会变差|你就会长高;你的成绩就会进步;妈妈就会很开心|“如果……就……”表示假设，结果要合理。
+因为他没有遵守交通规则，（___）|所以被警察罚款了|但是没有发生意外;而且他很守规矩;虽然他很小心|“因为……所以……”表示因果。
+老师一走进教室，（___）|同学们就安静下来了|同学们一边吃东西;同学们因为很开心;同学们虽然很吵|“一……就……”表示两件事紧接着发生。
+我宁可走路回家，（___）|也不愿意坐陌生人的车|就可以早点到家;所以坐了陌生人的车;因为走路很累|“宁可……也不……”表示选择。
+与其在家里发呆，（___）|不如去图书馆看书|就去图书馆看书;所以去图书馆看书;而且去图书馆看书|“与其……不如……”表示选择后者。
+他一边听音乐，（___）|一边做功课|所以做完了功课;因为功课很多;但是不做功课|“一边……一边……”表示同时进行。
+无论遇到什么困难，（___）|我们都不能放弃|我们就放弃;我们也很开心;所以我们要放弃|“无论……都……”表示在任何情况下结果都一样。
+即使明天下雨，（___）|比赛也会照常进行|比赛就会取消;所以比赛取消了;因为比赛很重要|“即使……也……”表示假设的让步。
+这次考试考得不好，是因为（___）|我考试前没有好好复习|我得了一百分;老师很喜欢我;考试很容易|后半句要说出考不好的原因。`);
+const ZBJ=PB(`
+选出没有错误的句子。|我们要养成按时睡觉的好习惯。|我们要提高按时睡觉的好习惯。;我们要按时养成睡觉的好习惯。;我们要养成按时睡觉得好习惯。|习惯要“养成”，不是“提高”。“的”后面接名词。
+选出没有错误的句子。|他高兴地跳了起来。|他高兴的跳了起来。;他高兴得地跳了起来。;他跳了高兴地起来。|“地”后面接动作：高兴地跳。
+选出没有错误的句子。|经过大家的努力，教室变得干净整齐了。|经过大家的努力，使教室变得干净整齐了。;经过大家的努力，教室变得干净整齐了的。;教室经过变得大家的努力干净整齐了。|“经过……使……”会让句子缺少主语。
+选出没有错误的句子。|公园里的花开得很美丽。|公园里的花开得很美丽极了。;公园里的花开地很美丽。;公园里的花很美丽地开得。|“很”和“极了”意思重复，不能一起用。
+选出没有错误的句子。|妈妈买了苹果、香蕉和橙。|妈妈买了苹果、香蕉和水果。;妈妈买了苹果、香蕉、和橙。;妈妈买了苹果和香蕉和橙。|苹果、香蕉也是水果，不能并列。“和”前面不加顿号。
+选出没有错误的句子。|他的作文写得又快又好。|他的作文写的又快又好。;他的作文又快写得又好。;他的作文写得又快又好的。|动作后面说明怎么样，用“得”。
+选出没有错误的句子。|我用了一个小时左右才做完功课。|我大约用了一个小时左右才做完功课。;我用了一个小时左右才做完了完功课。;我用了一个小时左右才功课做完。|“大约”和“左右”意思重复，只能用一个。
+选出没有错误的句子。|听了老师的话，我明白了这个道理。|听了老师的话，使我明白了这个道理。;听了老师的话，我明白这个道理了的。;我听了老师的话，明白这个道理了吗。|“听了……使……”会让句子缺少主语。
+选出没有错误的句子。|弟弟把玩具收拾好了。|弟弟把玩具收拾。;弟弟被玩具收拾好了。;玩具把弟弟收拾好了。|“把”字句的动词后面要有结果，例如“好了”。
+选出没有错误的句子。|我们要保护环境，不乱丢垃圾。|我们要保护环境，不乱丢垃圾的环境。;我们要爱护环境，乱丢垃圾。;我们要保护垃圾，不乱丢环境。|意思要通顺，词语搭配要正确。
+选出没有错误的句子。|这本书非常有趣。|这本书非常很有趣。;这本书非常有趣极了。;这本书有趣非常。|“非常”“很”“极了”不能重复使用。
+选出没有错误的句子。|春天来了，公园里开满了五颜六色的花。|春天来了，公园里开满了五颜六色的白花。;春天来了，公园里开满了五颜六色的花朵们。;春天来了，五颜六色的公园里开满了花。|“五颜六色”和“白花”互相矛盾。`);
+const ZCA=PB(`
+小华学习（___），每天都认真复习。|一丝不苟|三心二意;半途而废;粗心大意|认真复习就是一丝不苟。
+他做事总是（___），一会儿做这个，一会儿做那个。|三心二意|专心致志;一心一意;全神贯注|一会儿这个一会儿那个，就是三心二意。
+同学们（___），很快就把课室打扫干净了。|齐心协力|自言自语;东张西望;垂头丧气|大家一起努力：齐心协力。
+这幅画画得（___），画里的小鸟好像要飞出来一样。|栩栩如生|乱七八糟;无精打采;半途而废|形容画得像活的一样。
+听了老师的解释，我（___），终于明白了这道题。|恍然大悟|莫名其妙;目瞪口呆;胸有成竹|一下子明白：恍然大悟。
+比赛前，他已经练习了很多次，所以（___）。|胸有成竹|手忙脚乱;垂头丧气;七上八下|心里早有把握：胸有成竹。
+看到地上的钱包，他（___）地交给了老师。|毫不犹豫|犹豫不决;慢条斯理;偷偷摸摸|马上就做，一点也不犹豫。
+哥哥做事（___），从来不拖拖拉拉。|雷厉风行|慢条斯理;拖泥带水;优柔寡断|做事又快又果断：雷厉风行。
+春天到了，公园里（___），美丽极了。|百花齐放|冰天雪地;秋高气爽;寸草不生|春天各种花都开了：百花齐放。
+这个故事早已（___），几乎每个人都听过。|家喻户晓|无人知晓;一无所知;默默无闻|每家每户都知道：家喻户晓。
+弟弟考试不及格，（___）地回到家。|垂头丧气|眉开眼笑;得意洋洋;兴高采烈|考得不好，很失望：垂头丧气。
+他（___）地看着魔术师表演，生怕错过任何细节。|聚精会神|心不在焉;东张西望;无精打采|非常专心：聚精会神。
+我们做事要（___），不能只说不做。|脚踏实地|好高骛远;纸上谈兵;画蛇添足|做事踏实认真：脚踏实地。`);
+const ZGP=[
+ {t:'一碗热汤',p:`寒冷的冬夜，街上的行人越来越少。面馆的老板正准备关门，一位衣衫单薄的老奶奶推门走了进来。她从口袋里掏出几枚硬币，小心翼翼地数了又数，然后不好意思地问：“请问，这些钱可以买一碗汤吗？”<br><br>老板看了看硬币，又看了看老奶奶冻得通红的双手，笑着说：“当然可以！今天是我们面馆的周年纪念，汤是免费的。”说完，他端来一大碗热气腾腾的鸡汤，还加了一份面条和两个荷包蛋。<br><br>老奶奶吃得津津有味，临走时连声道谢。老板的女儿疑惑地问：“爸爸，今天不是周年纪念啊！”老板摸摸她的头，说：“帮助别人的时候，也要顾及别人的自尊心。”`,
+  q:PB(`老奶奶走进面馆时，老板正准备做什么？|关门|开门;装修;庆祝周年纪念|“面馆的老板正准备关门”。
+从哪里可以看出老奶奶的钱不多？|她把几枚硬币小心翼翼地数了又数|她的双手冻得通红;她吃得津津有味;她连声道谢|只有几枚硬币，还要数了又数，说明钱很少。
+老板为什么说今天是周年纪念？|他不想让老奶奶觉得难为情|面馆真的在庆祝周年纪念;他想多卖几碗汤;他想让女儿开心|最后一句：要顾及别人的自尊心。
+“热气腾腾”说明汤怎么样？|汤很热|汤很香;汤很多;汤很凉|热气不断往上冒，说明汤很热。
+老板的女儿为什么感到疑惑？|她知道今天不是周年纪念|她不认识老奶奶;她觉得汤太贵;她想吃荷包蛋|她说：“今天不是周年纪念啊！”
+从这篇文章可以看出老板是个怎样的人？|善良又细心|小气又粗心;骄傲又自私;胆小又害羞|他帮助老奶奶，还照顾她的自尊心。`)},
+ {t:'第一次当小老师',p:`星期一，华文老师宣布这个星期由同学们轮流当“小老师”。我被安排在星期三讲解成语故事。听到这个消息，我的心怦怦直跳，因为我平时最怕在全班面前说话。<br><br>回家后，我选了“守株待兔”这个故事。我先把故事读了好几遍，再用自己的话写成讲稿。妈妈当我的观众，我对着她练习了一次又一次。一开始，我说话结结巴巴的，妈妈鼓励我说：“慢慢来，看着观众的眼睛，你一定行！”<br><br>星期三终于到了。我站在讲台上，深深吸了一口气，开始讲故事。讲到农夫天天坐在树下等兔子的时候，同学们都哈哈大笑起来。讲完后，教室里响起了热烈的掌声。老师说我讲得生动有趣。那一刻，我明白了：只要肯努力，就能克服心中的恐惧。`,
+  q:PB(`“我”被安排在哪一天当小老师？|星期三|星期一;星期二;星期五|“我被安排在星期三讲解成语故事”。
+听到要当小老师，“我”的心情怎样？|紧张|兴奋;生气;失望|“心怦怦直跳”，平时最怕在全班面前说话。
+“我”是怎样准备的？（选出最完整的答案）|读故事、写讲稿，再对着妈妈练习|只是把故事读了一遍;请妈妈帮忙讲故事;上网看别人讲故事|第二段写了三个步骤。
+妈妈给了“我”什么建议？|慢慢说，看着观众的眼睛|说得越快越好;不要看观众;把讲稿背下来就好|妈妈说：“慢慢来，看着观众的眼睛。”
+同学们为什么哈哈大笑？|农夫天天坐在树下等兔子，很好笑|“我”说错了话;老师讲了笑话;“我”结结巴巴的|讲到农夫等兔子时，大家笑了。
+这篇文章告诉我们什么道理？|只要肯努力，就能克服恐惧|当小老师很容易;不要在全班面前说话;成语故事很好笑|最后一句说出了道理。`)}];
+function zgpQ(){const p=pick(ZGP),it=pick(p.q),[q,a,w,e]=it;return mcq({key:'zg'+ZGP.indexOf(p)+p.q.indexOf(it),ask:q,fig:()=>`<div class="passage cn"><h3>${p.t}</h3><p>${p.p}</p></div>`,answer:a,wrong:w,explain:e,hint:CHH.yd,review:q,optClass:'txt'})}
+const XLV={
+ eexam:[L5('gcloze','Grammar cloze','Fill a passage from a word box',[gclozeQ]),L5('edpass','Editing passage','Correct the underlined mistakes',[edpassQ]),L5('synfull','Synthesis: whole sentence','Type the full rewritten sentence',[synfQ]),L5('openq','Open-ended comprehension','Write, then check with a model answer',[openQ]),L5('vocab2','Exam vocabulary','Harder words in context',[()=>bankMCQ(VOC2,'v2',ENH.v)]),MIX('Exam mix')],
+ cexam:[L5('jieshi','词语解释','画线词语是什么意思？',[()=>bankMCQ(ZJ,'zj',CHH.ci,{optClass:'txt'})]),L5('wancheng','完成句子','选出最合适的后半句',[()=>bankMCQ(ZW,'zw',CHH.ju,{optClass:'txt'})]),L5('bingju','病句','选出没有错误的句子',[()=>bankMCQ(ZBJ,'zb',CHH.ju,{optClass:'txt'})]),L5('cyadv','成语进阶','更难的成语',[()=>bankMCQ(ZCA,'zc',CHH.cy)]),L5('gaoyuedu','高级阅读','较长的文章',[zgpQ]),MIX('考试大挑战')]};
+const eExamLearn=()=>`<div class="card"><h1>How the exam questions work</h1><p class="lead">These rounds are closer to real Primary 4 school papers. Take your time.</p>${tableHTML(['Section','What to do','Tip'],[['Grammar cloze','Pick words from a box to fill a passage','Each word in the box is used once. Cross out words as you use them.'],['Editing','Correct the underlined spelling or grammar mistake','Check tense, singular or plural, and spelling.'],['Synthesis','Rewrite or join sentences using the given word','Keep the meaning the same. Check the full stop and capital letter.'],['Open-ended comprehension','Answer in full sentences','Use words from the passage, then explain in your own words.'],['Vocabulary','Choose the word that fits','Read the whole sentence for clues.']],null,true)}</div>
+<div class="card"><h1>Marking your own answers</h1><p>For open-ended questions, write your answer first, then press <b>Check with the model answer</b>. If your answer has the same key idea, even in different words, tap <b>I got it</b>. Be honest: the points are for learning!</p></div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+const cExamLearn=()=>`<div class="card cn"><h1>考试题型</h1><p class="lead">这些题目更接近学校的考试，难度比较高。</p>${tableHTML(['题型','做法','小贴士'],[['词语解释','选出画线词语的意思','把答案放回句子里读一读，意思通不通。'],['完成句子','选出最合适的后半句','先找关联词，想想前后是什么关系。'],['病句','选出没有错误的句子','常见错误：词语重复、搭配不当、缺少主语、的地得用错。'],['成语进阶','选出合适的成语','先想成语的意思，再看句子的情境。'],['高级阅读','读较长的文章回答问题','先看问题，再到文章里找答案。']],null,true)}</div>
+<div class="center"><button class="go" data-sub="play">准备好了，开始挑战！</button></div>`;
+const examPicE=SP(`<rect y="108" width="300" height="22" class="s-hill"/><rect x="70" y="18" width="120" height="96" rx="8" fill="#fff" stroke="#14263a" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<path d="M86,${38+i*14} h${[86,70,80,60,76][i]}" stroke="#9aa5b1" stroke-width="5" stroke-linecap="round"/>`).join('')}<path d="M88,38 l5,5 l9,-10" stroke="#46ad4b" stroke-width="4" fill="none"/><circle cx="226" cy="60" r="32" fill="#fff" stroke="#14263a" stroke-width="3"/><path d="M226,60 V40 M226,60 L240,68" stroke="#14263a" stroke-width="4" stroke-linecap="round"/>`);
+const examPicC=SP(`<rect y="108" width="300" height="22" class="s-hill"/><rect x="70" y="18" width="120" height="96" rx="8" fill="#fff" stroke="#14263a" stroke-width="3"/><text x="130" y="62" font-size="30" font-weight="700" fill="#d62828" text-anchor="middle">考试</text>${[0,1,2].map(i=>`<path d="M86,${78+i*12} h88" stroke="#9aa5b1" stroke-width="5" stroke-linecap="round"/>`).join('')}<circle cx="226" cy="60" r="32" fill="#fff" stroke="#14263a" stroke-width="3"/><path d="M226,60 V40 M226,60 L240,68" stroke="#14263a" stroke-width="4" stroke-linecap="round"/>`);
+
+/* ================= GRAMMAR CLOZE WORLD (Cloze Corner) ================= */
+const CT={v:'A verb (doing or being word)',p:'A pronoun (he, its, who…)',ar:'An article (a, an, the)',q:'A quantity word (much, many, some…)',j:'A joining word (and, because, when…)',pr:'A preposition (in, at, for…)'};
+const CTS={v:'verb',p:'pronoun',ar:'article',q:'quantity word',j:'joining word',pr:'preposition'};
+const CM=[
+ {t:`Every Saturday, my father (1) ___ us to the park. We (2) ___ badminton while he (3) ___ around the lake. Last week, it (4) ___, so we stayed at home.`,bank:['takes','took','play','plays','jogs','jogged','rained','rains'],
+  a:[['takes','v','"Every Saturday" is a habit and "my father" is one person: takes.'],['play','v','"We" is plural, so no -s: play.'],['jogs','v','"He" is one person and this is a habit: jogs.'],['rained','v','"Last week" is in the past: rained.']]},
+ {t:`Look! The children (1) ___ kites in the field. They (2) ___ the kites themselves. Yesterday, they (3) ___ them when it started to rain.`,bank:['are flying','is flying','have made','has made','were painting','was painting'],
+  a:[['are flying','v','"Look!" means it is happening now, and "the children" is plural: are flying.'],['have made','v','Made earlier, still true now, and "they" is plural: have made.'],['were painting','v','An action going on in the past when something else happened; "they" is plural: were painting.']]},
+ {t:`Mei Ling (1) ___ in Tampines since 2020. Before that, she (2) ___ in Jurong. Next year, her family (3) ___ to Punggol.`,bank:['has lived','lived','lives','will move','moved','moving'],
+  a:[['has lived','v','"Since 2020" goes with has/have + past participle: has lived.'],['lived','v','"Before that" is finished past time: lived.'],['will move','v','"Next year" is the future: will move.']]},
+ {t:`Each of the pupils (1) ___ a library card. Neither Tom nor his sisters (2) ___ at home now. The box of crayons (3) ___ on the table. Everyone in the class (4) ___ the new teacher.`,bank:['has','have','are','is','was','likes','like','were'],
+  a:[['has','v','"Each" is singular: has.'],['are','v','With neither…nor, follow the nearer noun, "sisters" (plural): are.'],['is','v','The subject is "the box" (one box): is.'],['likes','v','"Everyone" is singular: likes.']]},
+ {t:`Yesterday, Siti (1) ___ up late. She (2) ___ to the bus stop, but the bus (3) ___ already. She (4) ___ to walk to school instead.`,bank:['woke','wakes','ran','runs','had left','has left','decided','decides'],
+  a:[['woke','v','"Yesterday" is past: woke.'],['ran','v','The story is in the past: ran.'],['had left','v','The bus left before she arrived (an earlier past): had left.'],['decided','v','Past tense: decided.']]},
+ {t:`Raju found (1) ___ old box in (2) ___ grandfather's store room. Inside it, there was (3) ___ map. He showed the map to Priya, (4) ___ was very excited. "Let (5) ___ look for the treasure!" she said.`,bank:['an','a','the','his','him','who','which','us','we'],
+  a:[['an','ar','"Old" begins with a vowel sound: an.'],['his','p','The store room belongs to Raju\'s grandfather, so "his grandfather".'],['a','ar','One map, mentioned for the first time, starting with a consonant sound: a.'],['who','p','"Who" refers to Priya, a person.'],['us','p','After "let", use the object pronoun: us.']]},
+ {t:`There is not (1) ___ milk left in the fridge, so Mum asked me to buy (2) ___. At the shop, there were (3) ___ people in the queue. I bought (4) ___ packet of milk and (5) ___ orange.`,bank:['much','many','some','any','a','an','the','few'],
+  a:[['much','q','Milk cannot be counted, so "not much milk".'],['some','q','In a request or offer, use "some".'],['many','q','People can be counted: many.'],['a','ar','"Packet" begins with a consonant sound: a.'],['an','ar','"Orange" begins with a vowel sound: an.']]},
+ {t:`My cat loves to play with (1) ___ ball. When I come home, she runs to greet (2) ___. My brother and (3) ___ take turns to feed her. The cat, (4) ___ name is Mochi, is three years old.`,bank:['its','it\'s','me','I','my','whose','who','which'],
+  a:[['its','p','"Its" shows belonging. "It\'s" means "it is".'],['me','p','After "greet", use the object pronoun: me.'],['I','p','"My brother and I" is the subject of the sentence.'],['whose','p','The name belongs to the cat: whose.']]},
+ {t:`Grandma baked (1) ___ cake for (2) ___ whole family. There were only (3) ___ slices left after dinner, so (4) ___ of us had just one more.`,bank:['a','an','the','a few','a little','each','every','much'],
+  a:[['a','ar','One cake, first mention, consonant sound: a.'],['the','ar','We mean a particular family (ours): the whole family.'],['a few','q','Slices can be counted, and there were not many: a few.'],['each','q','"Each of us" means every person, one by one.']]},
+ {t:`Ali wanted to go swimming, (1) ___ it was raining. He stayed at home (2) ___ read a book. (3) ___ the rain stopped, he called his friends. They went to the pool (4) ___ the sun was shining again.`,bank:['but','and','when','because','so','although','unless','or'],
+  a:[['but','j','Wanting to swim and the rain are opposite ideas: but.'],['and','j','Two actions joined together: stayed at home and read.'],['when','j','At the time the rain stopped: When.'],['because','j','The second part gives the reason: because.']]},
+ {t:`The school concert was held (1) ___ Friday evening. It started (2) ___ 7 o'clock. Parents sat (3) ___ the hall, and the pupils waited (4) ___ the stage.`,bank:['on','at','in','behind','under','since','for','by'],
+  a:[['on','pr','Use "on" with days: on Friday.'],['at','pr','Use "at" with clock times: at 7 o\'clock.'],['in','pr','Inside a place: in the hall.'],['behind','pr','At the back of the stage: behind.']]},
+ {t:`Jun has been learning the violin (1) ___ three years. He practises every day (2) ___ he can play well. (3) ___ it is hard, he never gives up. His concert is (4) ___ December.`,bank:['for','since','so','because','although','unless','in','on'],
+  a:[['for','pr','Use "for" with a length of time: for three years.'],['so','j','"So" here means "in order that": so he can play well.'],['although','j','Hard, but he never gives up: a contrast, so Although.'],['in','pr','Use "in" with months: in December.']]},
+ {t:`Ben lost (1) ___ water bottle (2) ___ recess. He looked everywhere (3) ___ could not find it. A girl (4) ___ was in his class found it and gave it back to (5) ___.`,bank:['his','him','he','during','since','but','so','who','which'],
+  a:[['his','p','The bottle belongs to Ben: his.'],['during','pr','In the middle of a period of time: during recess.'],['but','j','He looked but did not find it: opposite ideas.'],['who','p','"Who" refers to the girl, a person.'],['him','p','After "to", use the object pronoun: him.']]},
+ {t:`The children waited (1) ___ the classroom (2) ___ the teacher arrived. (3) ___ she opened the door, they rushed (4) ___ the room.`,bank:['outside','inside','until','unless','as soon as','although','into','onto'],
+  a:[['outside','pr','They could not go in yet, so they waited outside.'],['until','j','They waited up to the time she arrived: until.'],['as soon as','j','Right after she opened the door: As soon as.'],['into','pr','Moving from outside to inside: into.']]}];
+const CFULL=[
+ {title:'A Snowy Holiday',t:`Last December, my family (1) ___ to Japan for a holiday. It (2) ___ my first time seeing snow. On the first morning, my brother and I (3) ___ outside (4) ___ built a snowman. We were so cold (5) ___ our fingers turned red. Mum gave (6) ___ hot chocolate to warm up. (7) ___ the weather was freezing, it was (8) ___ best holiday ever.`,
+  bank:['went','goes','was','were','ran','run','and','but','that','so','us','we','although','because','the','a'],
+  a:[['went','"Last December" is past: went.'],['was','"It" is singular, past tense: was.'],['ran','Past tense: ran.'],['and','Two actions together: ran outside and built.'],['that','"So cold that…" shows the result.'],['us','After "gave", use the object pronoun: us.'],['although','Freezing, but the best holiday: a contrast.'],['the','We say "the best" for the top one.']]},
+ {title:'Mr Lee\'s Chicken Rice',t:`Mr Lee is a hawker (1) ___ sells chicken rice at the food centre near my home. He (2) ___ up at four every morning (3) ___ prepare the food. His stall is always crowded (4) ___ his chicken rice is delicious. Last week, a newspaper reporter (5) ___ him. Now, even more people (6) ___ at (7) ___ stall. Mr Lee says he will keep cooking (8) ___ he is too old.`,
+  bank:['who','which','wakes','woke','to','for','because','although','interviewed','interviews','queue','queues','his','their','until','unless'],
+  a:[['who','"Who" refers to Mr Lee, a person.'],['wakes','A habit, and "he" is singular: wakes.'],['to','"To" + verb shows purpose: to prepare.'],['because','The second part is the reason: because.'],['interviewed','"Last week" is past: interviewed.'],['queue','"People" is plural: queue.'],['his','The stall belongs to Mr Lee: his.'],['until','Up to the time he is too old: until.']]},
+ {title:'How Plants Grow',t:`Plants need sunlight, water and air (1) ___ grow. (2) ___ leaves make food using sunlight. If a plant (3) ___ not get enough water, (4) ___ leaves will droop. That is (5) ___ we must water our plants regularly. Some plants, (6) ___ cactuses, can live (7) ___ very little water (8) ___ they store water in their stems.`,
+  bank:['to','for','their','there','does','do','its','it\'s','why','how','such as','with','without','because','so','which'],
+  a:[['to','"To" + verb shows purpose: to grow.'],['their','The leaves belong to the plants: their.'],['does','"A plant" is singular: does not.'],['its','"Its" shows belonging (the plant\'s leaves).'],['why','"That is why…" gives the reason.'],['such as','"Such as" introduces an example.'],['with','"With very little water" means having only a little.'],['because','The second part is the reason: because.']]},
+ {title:'The Relay Race',t:`On Sports Day, our class took part (1) ___ the relay race. I (2) ___ the last runner. When the baton reached me, we (3) ___ in third place. I ran as fast as I (4) ___. (5) ___ before the finish line, I overtook two runners! My classmates cheered (6) ___. It was (7) ___ exciting moment, and our teacher was proud (8) ___ us.`,
+  bank:['in','at','was','were','can','could','just','still','loudly','loud','an','a','of','for','is','are'],
+  a:[['in','We say "take part in".'],['was','"I", past tense: was.'],['were','"We", past tense: were.'],['could','Past tense of can: could.'],['just','"Just before" means a very short time before.'],['loudly','To describe how they cheered, use the adverb: loudly.'],['an','"Exciting" begins with a vowel sound: an.'],['of','We say "proud of".']]}];
+GCL.forEach((p,i)=>CFULL.push({title:['The Science Centre Trip','Grandma\'s Honesty','Clever Dolphins'][i],t:p.t,bank:p.bank,a:p.a}));
+const CBL=[];CM.forEach((p,pi)=>p.a.forEach((x,bi)=>CBL.push({pi,bi,ty:x[1]})));
+const clozeTxt=(t,on,shown)=>t.replace(/\((\d)\) ___/g,(m,k)=>+k===on?`<span class="blank on">(${k}) ______</span>`:shown&&shown[k-1]?`<span class="blank">${shown[k-1]}</span>`:`<span class="blank">(${k})</span>`);
+const wbankH=b=>`<div class="wbank">${b.map(w=>`<span>${w}</span>`).join('')}</div>`;
+function cmQ(types,pre){const pool=CBL.filter(x=>types.includes(x.ty)),x=pick(pool),p=CM[x.pi],[a,ty,e]=p.a[x.bi];
+  return mcq({key:pre+x.pi+'-'+x.bi,ask:`Choose the word from the box for blank <b>(${x.bi+1})</b>.`,fig:()=>`<div class="passage">${wbankH(p.bank)}<p>${clozeTxt(p.t,x.bi+1)}</p></div>`,answer:a,wrong:p.bank.filter(w=>w!==a),explain:e,hint:`This blank needs ${/^[aeiou]/.test(CTS[ty])?'an':'a'} <b>${CTS[ty]}</b>. Look at the words just before and after it.`,review:`Cloze: blank ${x.bi+1} (${CTS[ty]})`})}
+function ctypeQ(){const x=pick(CBL),p=CM[x.pi],[a,ty,e]=p.a[x.bi];
+  return mcq({key:'ct'+x.pi+'-'+x.bi,ask:`What <b>type of word</b> is missing in blank <b>(${x.bi+1})</b>?`,fig:()=>`<div class="passage"><p>${clozeTxt(p.t,x.bi+1)}</p></div>`,answer:CT[ty],wrong:Object.values(CT),optClass:'txt',explain:`The missing word is <b>${a}</b>, which is ${/^[aeiou]/.test(CTS[ty])?'an':'a'} ${CTS[ty]}. ${e}`,hint:'Cover the blank and read the words around it. Is something doing an action? Is a noun coming next? Are two ideas being joined?',review:`Word type for blank ${x.bi+1}`})}
+function cfullQ(){const i=rnd(0,CFULL.length-1),p=CFULL[i];return{kind:'cloze',key:'cf'+i,ask:`Fill in each blank with a word from the box. Each word can be used only once.`,title:p.title,t:p.t,bank:p.bank,a:p.a,ansText:'',explain:'',hint:'Read the whole passage first. For each blank, decide the type of word needed, then check the tense and whether it is singular or plural.',review:`Passage: ${p.title}`,pts:5}}
+function clozeUI(q,done){const f=G.cf,sel=G.csel,used=new Set(f.filter(Boolean).map((w,i)=>w));const cnt={};f.forEach(w=>{if(w)cnt[w]=(cnt[w]||0)+1});
+  const txt=q.t.replace(/\((\d)\) ___/g,(m,k)=>{const i=k-1,w=f[i],cls=done?(w&&w.toLowerCase()===q.a[i][0].toLowerCase()?' right':' wrong'):(i===sel?' sel':'');
+    return`<button class="cb${cls}" data-cb="${i}" ${done?'disabled':''} aria-label="Blank ${k}${w?': '+esc(w):''}"><small>${k}</small>${w?`<span class="uw">${esc(w)}</span>`:'&nbsp;'}${done&&!(w&&w.toLowerCase()===q.a[i][0].toLowerCase())?`<em>${esc(q.a[i][0])}</em>`:''}</button>`});
+  const usedCount={};return`<div class="passage cz"><h3>${esc(q.title)}</h3><div class="cwbox">${q.bank.map((w,j)=>{usedCount[w]=(usedCount[w]||0)+1;const isUsed=(cnt[w]||0)>=usedCount[w];return`<button class="cw" data-cw="${esc(w)}" ${isUsed||done?'disabled':''}>${esc(w)}</button>`}).join('')}</div><p>${txt}</p></div>
+${done?'':`<p class="tnote">Tap a blank, then tap a word. Tap a filled blank to take the word out.</p><div class="row"><button class="go" id="clzgo" ${f.filter(Boolean).length?'':'disabled'}>Check my answers</button></div>`}`}
+function drawCloze(){const q=G.qs[G.i];$('#ans').innerHTML=clozeUI(q,G.done)}
+const CLV2=[L5('ctype','What type of word?','Spot the word each blank needs',[ctypeQ]),L5('cverb','Verbs and tenses','is/are, has/have, past and present',[()=>cmQ(['v'],'cv')]),L5('cpron','Pronouns and articles','his/him, who/whose, a/an/the, much/many',[()=>cmQ(['p','ar','q'],'cp')]),L5('cjoin','Joining words and prepositions','because, although, until, in/on/at',[()=>cmQ(['j','pr'],'cj')]),
+  Object.assign(L5('cfull','Full passage','Fill a whole passage, like the exam',[cfullQ]),{n:3,exH:'Fill a whole passage, like the exam. 3 passages, marked blank by blank.'}),MIX('Cloze mix')];
+const clozeGen=L=>{if(L.mix)return pick(pick(CLV2.slice(0,4)).gens)();return pick(L.gens)()};
+/* learn page: sort the word box */
+const SORTW=[['went','v'],['is','v'],['their','p'],['who','p'],['an','ar'],['the','ar'],['because','j'],['although','j'],['since','pr'],['under','pr'],['many','q'],['much','q']];
+let SRT={sel:null,done:{}};
+function drawSort(){const left=SORTW.filter(([w])=>!SRT.done[w]);
+  $('#sortw').innerHTML=left.length?left.map(([w])=>`<button class="cw${SRT.sel===w?' on':''}" data-sw="${w}">${w}</button>`).join(''):'<p class="say">All sorted. Well done! You can now name the type of word in any blank.</p>';
+  $('#sortb').innerHTML=Object.keys(CTS).map(t=>`<button class="bin" data-sb="${t}"><b>${cap(CTS[t])}s</b><span>${SORTW.filter(([w,ty])=>ty===t&&SRT.done[w]).map(([w])=>w).join(', ')||'&nbsp;'}</span></button>`).join('')}
+const eClozeLearn=()=>`<div class="card"><h1>How to crack grammar cloze</h1><p class="lead">In a grammar cloze, every blank needs a certain <b>type</b> of word. Work out the type first, and the answer becomes much easier.</p>
+<div class="steps inner"><div class="step"><span class="n">1</span><h2>Read it all first</h2><p>Read the whole passage once before filling anything in. Is it in the past or the present?</p></div>
+<div class="step"><span class="n">2</span><h2>Name the type</h2><p>Look before and after each blank. Is it a verb, a pronoun, an article, a joining word or a preposition?</p></div>
+<div class="step"><span class="n">3</span><h2>Check the form</h2><p>Verbs: tense, and singular or plural. a or an: the next sound. his or him: before a noun, or after a verb?</p></div>
+<div class="step"><span class="n">4</span><h2>Cross out and re-read</h2><p>Each word in the box is used once. Cross it out, then read the sentence again to hear if it sounds right.</p></div></div></div>
+<div class="card"><h1>Sort the word box</h1><p class="lead">Tap a word, then tap the box it belongs in.</p><div class="cwbox" id="sortw"></div><div class="bins" id="sortb"></div><p class="say" id="sortsay">Start with any word.</p><div class="row"><button class="ghost" id="sortreset">Start again</button></div></div>
+<div class="card"><h1>Clues to look for</h1>${tableHTML(['Clue near the blank','What it usually needs','Example'],[['A time word: yesterday, every day, now, since','A verb in the right tense','<b>Yesterday</b>, she <b>went</b>…'],['A noun comes right after the blank','An article (a, an, the) or a word like his, their, its','<b>an</b> old box, <b>their</b> leaves'],['After a verb, or after to, for, with','An object pronoun: me, him, us, them','gave <b>us</b>, back to <b>him</b>'],['Two ideas next to each other','A joining word: and, but, because, although, so','It rained, <b>so</b> we stayed in.'],['A place or a time follows','A preposition: in, on, at, since, for','<b>on</b> Friday, <b>at</b> 7 o\'clock'],['Something that can or cannot be counted','A quantity word: many (count), much (cannot count)','<b>many</b> people, <b>much</b> milk']],null,true)}</div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+const clozePic=SP(`<rect y="108" width="300" height="22" class="s-hill"/><rect x="34" y="16" width="232" height="58" rx="10" fill="#fff" stroke="#14263a" stroke-width="3"/><path d="M50,36 h40 M150,36 h50 M50,56 h22 M128,56 h66" stroke="#9aa5b1" stroke-width="5" stroke-linecap="round"/><rect x="96" y="27" width="48" height="18" rx="4" fill="#ffd23f"/><path d="M78,62 h44" stroke="#2f62e8" stroke-width="3" stroke-dasharray="5 4"/><path d="M206,36 h44" stroke="#2f62e8" stroke-width="3" stroke-dasharray="5 4"/>${['was','who','because'].map((w,i)=>`<g transform="translate(${44+i*76},84)"><rect width="${[50,50,70][i]}" height="22" rx="6" fill="#2f62e8"/><text x="${[25,25,35][i]}" y="16" font-family="Fredoka,sans-serif" font-weight="600" font-size="14" fill="#fff" text-anchor="middle">${w}</text></g>`).join('')}`);
+
 const W={
   round:{name:'Number Mountain',topics:'Numbers to 100,000: place value, comparing, patterns, rounding and estimating',pic:mtnPic,levels:RLV,learn:roundLearn,init:roundInit,gen:roundQ,typeToggle:true},
   fm:{name:'Factor Garden',topics:'Factors, multiples, common factors, common multiples and word problems',pic:gardenPic,levels:FLV,learn:fmLearn,init:fmInit,gen:fmQ},
@@ -2567,6 +2899,9 @@ const W={
   cci:{name:'词语花园',en:'Word Garden',topics:'词语选择、搭配、量词、近义词和反义词 · Choosing words, collocations, measure words',pic:chiPics.cci,levels:CLV.cci,learn:cCiLearn,init:()=>{},gen:sgen(CLV.cci)},
   ccy:{name:'成语宝库',en:'Idiom Treasury',topics:'成语的意思和用法、拟声词 · Idioms and sound words',pic:chiPics.ccy,levels:CLV.ccy,learn:cCyLearn,init:()=>{},gen:sgen(CLV.ccy)},
   cju:{name:'句子工坊',en:'Sentence Workshop',topics:'关联词、“把”“被”、的地得、标点 · Connectors, sentence patterns, punctuation',pic:chiPics.cju,levels:CLV.cju,learn:cJuLearn,init:()=>{BBM='ba';drawBB()},gen:sgen(CLV.cju)},
+  ecloze:{name:'Cloze Corner',topics:'Grammar cloze step by step: spot the word type, then fill whole passages from a word box',pic:clozePic,levels:CLV2,learn:eClozeLearn,init:()=>{SRT={sel:null,done:{}};drawSort()},gen:clozeGen},
+  eexam:{name:'Exam Hall',topics:'Exam-style questions: word-box cloze, editing passages, full-sentence synthesis, open-ended comprehension',pic:examPicE,levels:XLV.eexam,learn:eExamLearn,init:()=>{},gen:sgen(XLV.eexam)},
+  cexam:{name:'考试大厅',en:'Exam Hall',topics:'词语解释、完成句子、病句、成语进阶、高级阅读 · Harder, exam-style questions',pic:examPicC,levels:XLV.cexam,learn:cExamLearn,init:()=>{},gen:sgen(XLV.cexam)},
   cyd:{name:'阅读小屋',en:'Reading Hut',topics:'阅读理解、短文填空 · Comprehension and cloze passages',pic:chiPics.cyd,levels:CLV.cyd,learn:cYdLearn,init:()=>{},gen:sgen(CLV.cyd)}
 };
 const mathPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><rect y="104" width="300" height="26" class="s-hill"/>${[['+','#ff7a1a',30],['−','#2f7fe0',100],['×','#46ad4b',170],['÷','#e8445a',240]].map(([t,c,x],i)=>`<rect x="${x}" y="${30+(i%2)*14}" width="54" height="54" rx="12" fill="${c}"/><text x="${x+27}" y="${70+(i%2)*14}" font-family="Fredoka,sans-serif" font-weight="700" font-size="38" fill="#fff" text-anchor="middle">${t}</text>`).join('')}</svg>`;
@@ -2575,18 +2910,18 @@ const chiPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" he
 const SUBJ={
   math:{name:'Mathematics',lead:'Seven worlds covering the Primary 4 maths syllabus. Learn each topic, then take on the challenges.',note:'Topics follow the MOE 2021 Primary Mathematics syllabus for Primary 4.',worlds:['round','fm','ops','frac','dec','shape','data'],pic:mathPic},
   sci:{name:'Science',lead:'Five worlds with 3D models to explore, covering the Primary 4 science syllabus.',note:'Topics follow the MOE 2023 Primary Science syllabus for Primary 4.',worlds:['splant','sbody','smatter','slight','sheat'],pic:sciPic},
-  eng:{name:'English',lead:'Five worlds covering the Primary 4 English language skills: grammar, vocabulary, editing, sentence synthesis and reading.',note:'Skills follow the MOE 2020 English Language syllabus and the Primary 4 paper formats.',worlds:['egram','evocab','eedit','esynth','eread'],pic:engPic},
-  chi:{name:'Higher Chinese',sub:'高级华文',lead:'五个世界，练习汉字、词语、成语、句子和阅读。Five worlds for Primary 4 Higher Chinese.',note:'内容参照小学华文课程《欢乐伙伴》四年级。Topics follow the MOE Primary Chinese (欢乐伙伴) Primary 4 curriculum.',worlds:['czi','cci','ccy','cju','cyd'],pic:chiPic}};
+  eng:{name:'English',lead:'Six skill worlds for Primary 4 English, including a step-by-step Grammar Cloze world, plus an Exam Hall with harder questions in the style of school papers.',note:'Skills follow the MOE 2020 English Language syllabus and the Primary 4 paper formats.',worlds:['egram','ecloze','evocab','eedit','esynth','eread','eexam'],pic:engPic},
+  chi:{name:'Higher Chinese',sub:'高级华文',lead:'五个练习世界，加上更难的考试大厅。Five skill worlds plus an exam-level hall.',note:'内容参照小学华文课程《欢乐伙伴》四年级。Topics follow the MOE Primary Chinese (欢乐伙伴) Primary 4 curriculum.',worlds:['czi','cci','ccy','cju','cyd','cexam'],pic:chiPic}};
 const SORDER=['math','sci','eng','chi'];let curSubj='math';
 let curW='round';
-const avatar=(p,sz=34)=>`<span class="av" style="width:${sz}px;height:${sz}px;background:${PCOL[p.col%PCOL.length]};font-size:${Math.round(sz*.48)}px">${esc((p.name||'?').trim()[0]||'?').toUpperCase()}</span>`;
+const avatar=(p,sz=34)=>p.eq&&p.eq.av&&p.eq.av!=='letter'?`<span class="av pic" style="width:${sz}px;height:${sz}px">${avSVG(p.eq.av,PCOL[p.col%PCOL.length],sz)}</span>`:`<span class="av" style="width:${sz}px;height:${sz}px;background:${PCOL[p.col%PCOL.length]};font-size:${Math.round(sz*.48)}px">${esc((p.name||'?').trim()[0]||'?').toUpperCase()}</span>`;
 function head(){
-  const pc=$('#pchip');$('.me').style.visibility=S?'':'hidden';if(!S)return;pc.innerHTML=avatar(S,30)+`<span>${esc(S.name)}</span>`;
+  const pc=$('#pchip');$('.me').style.visibility=S?'':'hidden';drawMute();applyTheme();if(!S)return;$('#coinb').innerHTML=coinSvg(20)+`<span>${S.coins}</span>`;pc.innerHTML=avatar(S,30)+`<span>${esc(S.name)}</span>`;
   const r=rankOf(S.pts),nx=RANKS[r+1];$('#pts').textContent=S.pts;
   $('#rank').innerHTML=`<b>${RANKS[r][1]}</b>`+(nx?`<span class="bar"><i style="width:${Math.round((S.pts-RANKS[r][0])/(nx[0]-RANKS[r][0])*100)}%"></i></span><small>${nx[0]-S.pts} pts to ${nx[1]}</small>`:'<small>Top rank!</small>')
 }
 const progH=(got,tot)=>`<span class="prog"><span class="pb"><i style="width:${tot?Math.round(got/tot*100):0}%"></i></span><span>${star(true,16)} ${got} / ${tot}</span></span>`;
-function show(n){if(n==='profiles'||n==='subjects')delete document.documentElement.dataset.subj;else document.documentElement.dataset.subj=curSubj;['profiles','subjects','home','world','game','end'].forEach(s=>$('#'+s).hidden=s!==n);scrollTo(0,0)}
+function show(n){if(['profiles','subjects','progress','shop','trophies'].includes(n))delete document.documentElement.dataset.subj;else document.documentElement.dataset.subj=curSubj;['profiles','subjects','progress','shop','trophies','home','world','game','end'].forEach(s=>$('#'+s).hidden=s!==n);scrollTo(0,0)}
 let PCI=0;
 function profiles(){show('profiles');$('#padd').hidden=true;
   $('#profs').innerHTML=ST.profiles.map(p=>`<div class="prof"><button class="pbtn" data-pid="${p.id}">${avatar(p,64)}<span class="pname">${esc(p.name)}</span><span class="small">${p.pts} pts · ${RANKS[rankOf(p.pts)][1]}</span></button><button class="link pdel" data-pdel="${p.id}" aria-label="Remove ${esc(p.name)}">Remove</button></div>`).join('')+`<button class="prof addp" id="paddbtn"><span class="av plus">+</span><span class="pname">Add a player</span></button>`;
@@ -2594,12 +2929,12 @@ function profiles(){show('profiles');$('#padd').hidden=true;
 function openAdd(){const f=$('#padd');f.hidden=false;PCI=ST.profiles.length%PCOL.length;$('#pname').value='';drawPcol();$('#pname').focus();f.scrollIntoView({block:'nearest'})}
 function drawPcol(){$('#pcol').innerHTML=PCOL.map((c,i)=>`<button type="button" class="swatch${i===PCI?' on':''}" data-pci="${i}" style="background:${c}" aria-label="Colour ${i+1}"></button>`).join('')}
 function choose(id){ST.cur=id;S=ST.profiles.find(p=>p.id===id);save();head();subjects()}
-function subjects(){if(!S)return profiles();show('subjects');$('#shello').textContent=`Hi ${S.name}! What shall we learn today?`;
+function subjects(){if(!S)return profiles();show('subjects');$('#shello').textContent=`Hi ${S.name}! What shall we learn today?`;$('#goal').innerHTML=goalH()+`<div id="chestbox">${chestH()}</div>`+hubH();checkTro();
   $('#subs').innerHTML=SORDER.map(k=>{const sj=SUBJ[k];if(sj.soon)return`<div class="scard soonc">${sj.pic}<span class="wbody"><span class="wname">${sj.name}${sj.sub?` <span class="zh">${sj.sub}</span>`:''}</span><span class="wtop">Coming soon</span></span></div>`;
     const tot=sj.worlds.reduce((a,id)=>a+W[id].levels.length*3,0),got=sj.worlds.reduce((a,id)=>a+W[id].levels.reduce((s2,l)=>s2+(S.best[id+':'+l.id]||0),0),0);
     return`<button class="scard" data-subj="${k}">${sj.pic}<span class="wbody"><span class="wname">${sj.name}${sj.sub?` <span class="zh">${sj.sub}</span>`:''}</span><span class="wtop">${sj.worlds.length} worlds</span>${progH(got,tot)}</span></button>`}).join('')}
 function home(){
-  if(!S)return profiles();show('home');const sj=SUBJ[curSubj];$('#subname').textContent=sj.name;$('#sublead').textContent=sj.lead;$('#subnote').textContent=sj.note;
+  if(!S)return profiles();show('home');const sj=SUBJ[curSubj];$('#subname').textContent=sj.name;$('#sublead').textContent=sj.lead;$('#subnote').textContent=sj.note;$('#paperBox').innerHTML=paperH(curSubj);
   $('#worlds').innerHTML=sj.worlds.map(id=>{const w=W[id],tot=w.levels.length*3,got=w.levels.reduce((s,l)=>s+(S.best[id+':'+l.id]||0),0);
     return`<button class="wcard" data-world="${id}">${w.pic}<span class="wbody"><span class="wname">${w.name}${w.en?` <span class="zh">${w.en}</span>`:''}</span><span class="wtop">${w.topics}</span>${w.is3d?'<span class="wtop"><b class="tag3">3D</b> models to explore</span>':''}${progH(got,tot)}</span></button>`}).join('')
 }
@@ -2609,50 +2944,234 @@ function setSub(sub){
   const w=W[curW];$('#learnBox').hidden=sub!=='learn';$('#playBox').hidden=sub!=='play';
   if(sub==='learn'){$('#learnBox').innerHTML=w.learn();w.init()}
   else{
-    $('#learnBox').innerHTML='';
+    $('#learnBox').innerHTML='';$('#wside').innerHTML=wsideH(curW);
     $('#typBox').innerHTML=w.typeToggle?`<label class="tog"><input type="checkbox" id="typ"${TYPE?' checked':''}> Type my answers instead of choosing (double points)</label>`:'';
     $('#levels').innerHTML=w.levels.map((l,i)=>{const b=S.best[curW+':'+l.id]||0;return`<button class="lv${l.mix?' boss':''}${b?' done':''}" data-lv="${l.id}"><span class="lvnode" aria-hidden="true">${l.mix?'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M3 18 L5 7 L9.5 12 L12 5 L14.5 12 L19 7 L21 18Z" fill="currentColor"/></svg>':i+1}</span><span class="lvtext"><span class="lvn">${l.name}</span><span class="lve">${l.exH||l.ex}</span><span class="lvs">${[0,1,2].map(k=>star(k<b)).join('')}</span></span></button>`}).join('')
   }
   scrollTo(0,0)
 }
 
+/* ================= v9: tracking, review, papers, daily goal, sound, progress ================= */
+const dayKey=d=>d.toLocaleDateString('en-CA'),today=()=>dayKey(new Date());
+const ensure=p=>{p.best=p.best||{};p.st=p.st||{};p.miss=p.miss||{};p.days=p.days||{};p.pbest=p.pbest||{};return p};
+ST.profiles.forEach(ensure);
+const subjOf=w=>SORDER.find(k=>(SUBJ[k].worlds||[]).includes(w))||curSubj;
+const GOAL=3;
+const fmtT=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function dayRec(){const k=today();return S.days[k]||(S.days[k]={r:0,q:0,c:0})}
+function streakDays(){let n=0;const d=new Date();if(!(S.days[dayKey(d)]||{}).r)d.setDate(d.getDate()-1);while((S.days[dayKey(d)]||{}).r){n++;d.setDate(d.getDate()-1)}return n}
+const missCount=wid=>Object.entries(S.miss).filter(([k])=>k.split(':')[0]===wid).reduce((a,[,n])=>a+n,0);
+function record(q,ok){const cz=q.kind==='cloze',n=cz?q.a.length:1,c=cz?q.r:(ok?1:0);const d=dayRec();d.q+=n;d.c+=c;if(!q.src)return;const a=S.st[q.src]||(S.st[q.src]=[0,0]);a[0]+=n;a[1]+=c;
+  if(!ok)S.miss[q.src]=(S.miss[q.src]||0)+1;else if(G.mode!=='level'&&S.miss[q.src]){if(--S.miss[q.src]<=0)delete S.miss[q.src]}}
+/* sound: made with the Web Audio API, no files */
+let AC=null;
+function tone(f,t,d,type='sine',g=.12){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),v=AC.createGain(),s=AC.currentTime+t;o.type=type;o.frequency.value=f;v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(g,s+.01);v.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(v).connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
+const sfx={ok(){if(!ST.mute){tone(660,0,.14);tone(990,.09,.22)}},no(){if(!ST.mute)tone(196,0,.28,'triangle',.09)},
+  stars(n){if(ST.mute)return;[523,659,784].slice(0,n).forEach((f,i)=>tone(f,.3+i*.18,.32,'triangle',.13));if(n===3)tone(1047,.9,.5,'triangle',.13)}};
+const muteIcon=m=>`<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>${m?'<path d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>':'<path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'}</svg>`;
+function drawMute(){const b=$('#mute');if(!b)return;b.innerHTML=muteIcon(ST.mute);b.setAttribute('aria-label',ST.mute?'Sound off. Turn sound on':'Sound on. Turn sound off');b.setAttribute('aria-pressed',ST.mute?'true':'false')}
+/* starting rounds */
+let TICK=null;
+function fill(n,one){const qs=[],seen=new Set();let g=0;while(qs.length<n&&g++<n*40){const q=one();if(q&&!seen.has(q.key)){seen.add(q.key);qs.push(q)}}return qs}
+function begin(qs,meta){clearInterval(TICK);G=Object.assign({qs,i:0,score:0,streak:0,best:0,correct:0,br:0,bt:0,cf:[],csel:0,wrong:[],r0:rankOf(S.pts),t0:Date.now(),mode:'level'},meta);show('game');showQ();
+  if(G.mode==='paper')TICK=setInterval(()=>{if(!$('#game').hidden&&$('#gstat'))$('#gstat').innerHTML=stat();else clearInterval(TICK)},1000)}
+function startReview(wid){const ks=Object.entries(S.miss).filter(([k])=>k.split(':')[0]===wid);if(!ks.length)return;const w=W[wid],bag=[];ks.forEach(([k,n])=>{for(let i=0;i<Math.min(n,5);i++)bag.push(k.split(':')[1])});
+  const n=Math.min(10,Math.max(5,bag.length*2));
+  let nl=0;begin(fill(n,()=>{const L=w.levels.find(l=>l.id===pick(bag));if(!L||(L.n&&nl>=2))return null;if(L.n)nl++;const q=w.gen(L);q.src=wid+':'+L.id;return q}),{w:wid,L:{id:'review',name:'Review my mistakes'},title:w.name+' · Review my mistakes',mode:'review'})}
+function startPractice(){const from=G,qs=from.wrong.map(q=>{const c=Object.assign({},q);delete c.ok;delete c.r;if(c.opts)c.opts=shuffle(c.opts.slice());return c});
+  begin(qs,{w:from.w,subj:from.subj,L:{id:'practice',name:'Practise my mistakes'},title:from.title.split(' · ')[0]+' · Practise my mistakes',mode:'practice'})}
+function startPaper(k){const ws=SUBJ[k].worlds;curSubj=k;
+  begin(fill(20,()=>{const wid=pick(ws),w=W[wid],L=pick(w.levels.filter(l=>!l.mix&&!l.n));const q=w.gen(L);q.src=wid+':'+L.id;q.wname=w.name;return q}),{w:'paper',subj:k,L:{id:'paper',name:'Practice paper'},title:SUBJ[k].name+' · Practice paper',mode:'paper'})}
+/* daily goal */
+const flame=`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="#ff7a1a"/><path d="M12 12c.5 2 2.5 3 2.5 5a2.5 2.5 0 0 1-5 0c0-1.5 1-2.5 2.5-5z" fill="#ffd23f"/></svg>`;
+function goalH(){const d=S.days[today()]||{r:0},s=streakDays(),done=Math.min(d.r,GOAL);
+  return`<div class="goal"><div class="gtext"><b>Today's goal: ${GOAL} rounds</b><span>${done>=GOAL?'Goal done! Come back tomorrow to keep your streak going.':`${GOAL-done} more round${GOAL-done>1?'s':''} to go.`}</span></div><div class="pips" aria-label="${done} of ${GOAL} rounds done">${[0,1,2].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</div><div class="streak">${flame}<b>${s}</b><span>day${s===1?'':'s'} in a row</span></div></div>`}
+/* world side panel */
+function wsideH(wid){const w=W[wid],tot=w.levels.length*3,got=w.levels.reduce((a,l)=>a+(S.best[wid+':'+l.id]||0),0);let n=0,c=0;w.levels.forEach(l=>{const a=S.st[wid+':'+l.id];if(a){n+=a[0];c+=a[1]}});const m=missCount(wid);
+  return`<h3>Your progress here</h3>${progH(got,tot)}<p class="small">${n?`${n} questions answered, ${Math.round(c/n*100)}% correct.`:'No questions answered yet.'}</p>
+<div class="rev${m?'':' off'}"><b>Review my mistakes</b><span>${m?`${m} question${m>1?'s':''} to fix from earlier rounds.`:'Questions you get wrong will collect here, so you can practise them later.'}</span>${m?`<button class="go" id="review">Start review</button>`:''}</div>`}
+/* practice paper card */
+function paperH(k){const pb=S.pbest[k];return`<button class="paper" data-paper="${k}">${examClock}<span class="wbody"><span class="wname">Practice paper</span><span class="wtop">20 mixed questions from every world in ${SUBJ[k].name}, with a timer. Like a school test.</span><span class="wtop">${pb?`Your best: <b>${pb.c} / ${pb.n}</b> in ${fmtT(pb.t)}`:'Not tried yet.'}</span></span></button>`}
+const examClock=`<svg viewBox="0 0 120 120" width="88" height="88" aria-hidden="true"><rect x="14" y="10" width="64" height="88" rx="8" fill="#fff" stroke="#1c2541" stroke-width="4"/>${[0,1,2,3].map(i=>`<path d="M26,${30+i*16} h40" stroke="#b9c3d3" stroke-width="5" stroke-linecap="round"/>`).join('')}<circle cx="84" cy="80" r="26" fill="#fff" stroke="#1c2541" stroke-width="4"/><path d="M84,80 V64 M84,80 L95,86" stroke="#1c2541" stroke-width="4" stroke-linecap="round"/></svg>`;
+/* progress page */
+function weekChart(){const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dayKey(d),r=S.days[k]||{q:0,c:0,r:0};days.push({k,d,q:r.q,c:r.c,r:r.r})}
+  const W0=320,H0=150,B=24,T=22,mx=Math.max(10,...days.map(x=>x.q)),bw=28,gap=(W0-7*bw)/7;let s=`<line x1="0" y1="${H0-B}" x2="${W0}" y2="${H0-B}" class="wkax"/>`;
+  days.forEach((x,i)=>{const h=Math.round((H0-B-T)*x.q/mx),X=gap/2+i*(bw+gap),Y=H0-B-h,lab=x.d.toLocaleDateString('en-SG',{weekday:'short'});
+    s+=`<g><title>${lab}: ${x.q} questions, ${x.r} rounds</title>${x.q?`<path d="M${X},${H0-B} V${Y+4} q0,-4 4,-4 h${bw-8} q4,0 4,4 V${H0-B}Z" class="wkbar${i===6?' now':''}"/>`:''}<rect x="${X-gap/2}" y="0" width="${bw+gap}" height="${H0}" fill="transparent"/><text x="${X+bw/2}" y="${H0-6}" class="wkx">${i===6?'Today':lab}</text>${x.q&&(i===6||x.q===Math.max(...days.map(z=>z.q)))?`<text x="${X+bw/2}" y="${Y-6}" class="wkv">${x.q}</text>`:''}</g>`});
+  return{svg:`<svg viewBox="0 0 ${W0} ${H0}" class="wk" role="img" aria-label="Questions answered each day this week">${s}</svg>`,days}}
+function progress(){if(!S)return profiles();show('progress');
+  const wc=weekChart(),wq=wc.days.reduce((a,x)=>a+x.q,0),wcorr=wc.days.reduce((a,x)=>a+x.c,0),wr=wc.days.reduce((a,x)=>a+x.r,0),played=wc.days.filter(x=>x.r).length;
+  const weak=Object.entries(S.st).filter(([k,a])=>a[0]>=5&&a[1]/a[0]<.75&&W[k.split(':')[0]]).map(([k,a])=>{const[wid,lid]=k.split(':'),w=W[wid],L=w.levels.find(l=>l.id===lid);return L?{k,wid,lid,w,L,acc:a[1]/a[0],n:a[0]}:null}).filter(Boolean).sort((x,y)=>x.acc-y.acc).slice(0,6);
+  const subjRows=SORDER.map(k=>{const sj=SUBJ[k];if(!sj.worlds)return'';let N=0,C=0;const rows=sj.worlds.map(wid=>{const w=W[wid];let n=0,c=0;w.levels.forEach(l=>{const a=S.st[wid+':'+l.id];if(a){n+=a[0];c+=a[1]}});N+=n;C+=c;const got=w.levels.reduce((a,l)=>a+(S.best[wid+':'+l.id]||0),0),m=missCount(wid);
+      return[esc(w.name),n?String(n):'–',n?Math.round(c/n*100)+'%':'–',got+' / '+w.levels.length*3,m?String(m):'–']});
+    return`<details class="psub" data-s="${k}"><summary><span class="dot"></span><b>${sj.name}</b><span>${N?`${N} answered, ${Math.round(C/N*100)}% correct`:'Not started'}</span></summary>${tableHTML(['World','Answered','Correct','Stars','To review'],rows,null,true)}</details>`}).join('');
+  const pbs=SORDER.filter(k=>S.pbest[k]).map(k=>`<li><span>${SUBJ[k].name}</span><b>${S.pbest[k].c} / ${S.pbest[k].n} in ${fmtT(S.pbest[k].t)}</b></li>`).join('');
+  $('#progress').innerHTML=`<div class="wnav"><button class="link" data-go="subjects">← All subjects</button><h1>${esc(S.name)}'s progress</h1></div>
+<div class="pgrid"><div class="card"><h2>This week</h2>${wc.svg}<div class="stats"><div><b>${wr}</b><span>rounds</span></div><div><b>${wq?Math.round(wcorr/wq*100)+'%':'–'}</b><span>correct</span></div><div><b>${played}/7</b><span>days played</span></div></div><p class="small center" style="margin-top:10px">Streak: ${streakDays()} day${streakDays()===1?'':'s'} in a row. Daily goal: ${GOAL} rounds.</p></div>
+<div class="card"><h2>Needs more practice</h2>${weak.length?`<ul class="weak">${weak.map(x=>`<li data-s="${subjOf(x.wid)}"><span class="dot"></span><span class="wl"><b>${esc(x.L.name)}</b><small>${esc(x.w.name)}, ${x.n} answered</small></span><span class="acc">${Math.round(x.acc*100)}%</span><button class="ghost" data-practise="${x.k}">Practise</button></li>`).join('')}</ul><p class="small">Levels where fewer than 3 in 4 answers are correct (after at least 5 questions).</p>`:'<p class="lead">No weak spots yet. After a few rounds, levels where fewer than 3 in 4 answers are correct will show up here.</p>'}</div></div>
+<div class="card" style="margin-top:18px"><h2>By subject</h2><p class="small">Tap a subject to see each world.</p>${subjRows}${pbs?`<h3 style="margin-top:16px">Practice paper bests</h3><ul class="review">${pbs}</ul>`:''}</div>
+<div class="card" style="margin-top:18px"><h2>Move progress to another device</h2><p class="lead">Progress is saved in this browser only. To carry on from another device, copy this player's save code here, then paste it on the other device.</p>
+<div class="row" style="justify-content:flex-start"><button class="go" id="mkcode">Show my save code</button><button class="ghost" id="ldopen">Load a save code</button></div>
+<div id="codebox" hidden><label class="lab" for="codeout">Save code for ${esc(S.name)}</label><textarea id="codeout" readonly rows="4"></textarea><div class="row" style="justify-content:flex-start"><button class="ghost" id="cpcode">Copy code</button></div></div>
+<div id="loadbox" hidden><label class="lab" for="codein">Paste a save code</label><textarea id="codein" rows="4" placeholder="P4Q1:…"></textarea><div class="row" style="justify-content:flex-start"><button class="go" id="ldcode">Load player</button></div></div><p class="small" id="codemsg" aria-live="polite"></p></div>`}
+const enc=o=>'P4Q1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+function dec(t){t=String(t).trim();if(!t.startsWith('P4Q1:'))throw 0;const p=JSON.parse(decodeURIComponent(escape(atob(t.slice(5)))));if(!p||typeof p.name!=='string'||typeof p.pts!=='number')throw 0;return ensureR(ensure(p))}
+function loadCode(){let p;try{p=dec($('#codein').value)}catch(e){$('#codemsg').textContent='That code did not work. Copy the whole code, starting with P4Q1:, and try again.';return}
+  const i=ST.profiles.findIndex(x=>x.id===p.id);if(i>=0)ST.profiles[i]=p;else{p.id=p.id||'p'+Date.now();ST.profiles.push(p)}ST.cur=p.id;S=p;save();head();$('#codemsg').textContent=`Loaded ${p.name}: ${p.pts} points.`;setTimeout(subjects,900)}
+
+/* ================= REWARDS: coins, shop, trophies, daily chest ================= */
+const ensureR=p=>{if(typeof p.coins!=='number')p.coins=p.pts||0;p.inv=p.inv||{av:['letter'],th:['squared'],fx:['none']};p.eq=p.eq||{av:'letter',th:'squared',fx:'none'};p.pu=p.pu||{hint:1,shield:1,retry:1};p.tro=p.tro||{};p.cnt=p.cnt||{};return p};
+ST.profiles.forEach(ensureR);
+const coinSvg=(s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffb800" stroke="#c98f00" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#c98f00" stroke-width="1.6"/><path d="M12 8.5v7" stroke="#c98f00" stroke-width="2" stroke-linecap="round"/></svg>`;
+/* --- avatars --- */
+const AVS={letter:{n:'Letter',p:0},cat:{n:'Cat',p:150},dog:{n:'Dog',p:150},panda:{n:'Panda',p:250},tiger:{n:'Tiger',p:250},owl:{n:'Owl',p:300},robot:{n:'Robot',p:400},astro:{n:'Astronaut',p:600},dragon:{n:'Dragon',p:1000}};
+function faceSVG(id){const E=(x,y,r=3.2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1c2541"/><circle cx="${x+1}" cy="${y-1}" r="${r*.35}" fill="#fff"/>`,M='<path d="M27 41 q5 4 10 0" stroke="#1c2541" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+ return{cat:`<path d="M14 26 L18 8 L28 20Z M50 26 L46 8 L36 20Z" fill="#f4a261"/><path d="M17 22 L19 13 L24 19Z M47 22 L45 13 L40 19Z" fill="#ffd6b8"/><circle cx="32" cy="35" r="19" fill="#f4a261"/>${E(25,32)}${E(39,32)}<path d="M30 38 h4 l-2 2.5Z" fill="#e8445a"/>${M}<path d="M12 36 h9 M12 41 h9 M43 36 h9 M43 41 h9" stroke="#1c2541" stroke-width="1.2" opacity=".6"/>`,
+ dog:`<circle cx="32" cy="34" r="19" fill="#d8a06a"/><ellipse cx="14" cy="32" rx="6" ry="13" fill="#8a5a36"/><ellipse cx="50" cy="32" rx="6" ry="13" fill="#8a5a36"/><ellipse cx="32" cy="41" rx="9" ry="7" fill="#f5dcc2"/>${E(25,31)}${E(39,31)}<ellipse cx="32" cy="38" rx="3.6" ry="2.6" fill="#1c2541"/><path d="M28 43 q4 3 8 0" stroke="#1c2541" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+ panda:`<circle cx="16" cy="17" r="7" fill="#1c2541"/><circle cx="48" cy="17" r="7" fill="#1c2541"/><circle cx="32" cy="34" r="20" fill="#fff"/><ellipse cx="24" cy="32" rx="5.5" ry="6.5" fill="#1c2541" transform="rotate(-20 24 32)"/><ellipse cx="40" cy="32" rx="5.5" ry="6.5" fill="#1c2541" transform="rotate(20 40 32)"/><circle cx="25" cy="31" r="1.8" fill="#fff"/><circle cx="39" cy="31" r="1.8" fill="#fff"/><ellipse cx="32" cy="40" rx="3" ry="2.2" fill="#1c2541"/>${M}`,
+ tiger:`<circle cx="16" cy="18" r="6" fill="#ff8a1f"/><circle cx="48" cy="18" r="6" fill="#ff8a1f"/><circle cx="32" cy="34" r="20" fill="#ff8a1f"/><ellipse cx="32" cy="41" rx="10" ry="7" fill="#fff3e0"/><path d="M32 15 v7 M24 17 l2 6 M40 17 l-2 6 M13 31 h7 M13 37 h6 M51 31 h-7 M51 37 h-6" stroke="#1c2541" stroke-width="2.4" stroke-linecap="round"/>${E(25,31)}${E(39,31)}<path d="M30 38 h4 l-2 2.5Z" fill="#1c2541"/>${M}`,
+ owl:`<path d="M14 18 L22 24 M50 18 L42 24" stroke="#7a5230" stroke-width="5" stroke-linecap="round"/><ellipse cx="32" cy="35" rx="19" ry="20" fill="#a0703f"/><ellipse cx="32" cy="42" rx="11" ry="10" fill="#e8d2b0"/><circle cx="24" cy="30" r="8" fill="#fff"/><circle cx="40" cy="30" r="8" fill="#fff"/>${E(24,30,4)}${E(40,30,4)}<path d="M29 36 L35 36 L32 41Z" fill="#ffb800"/>`,
+ robot:`<path d="M32 10 v6" stroke="#8f99a6" stroke-width="3"/><circle cx="32" cy="9" r="3" fill="#e8445a"/><rect x="14" y="16" width="36" height="34" rx="9" fill="#c9d3df" stroke="#8f99a6" stroke-width="2"/><rect x="20" y="25" width="10" height="8" rx="2" fill="#1c2541"/><rect x="34" y="25" width="10" height="8" rx="2" fill="#1c2541"/><rect x="22" y="27" width="3" height="3" fill="#7fe6c6"/><rect x="36" y="27" width="3" height="3" fill="#7fe6c6"/><rect x="24" y="39" width="16" height="4" rx="2" fill="#8f99a6"/><rect x="9" y="28" width="5" height="10" rx="2" fill="#8f99a6"/><rect x="50" y="28" width="5" height="10" rx="2" fill="#8f99a6"/>`,
+ astro:`<circle cx="32" cy="33" r="21" fill="#f4f6fa" stroke="#b9c3d3" stroke-width="2"/><rect x="17" y="22" width="30" height="21" rx="10" fill="#1c2541"/><path d="M22 28 q4 -4 10 -3" stroke="#7ea2ff" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="40" cy="36" r="1.6" fill="#fff"/><rect x="27" y="50" width="10" height="5" rx="2" fill="#e8445a"/>`,
+ dragon:`<path d="M18 20 L14 6 L24 16Z M46 20 L50 6 L40 16Z" fill="#ffd23f"/><circle cx="32" cy="34" r="19" fill="#46ad4b"/><ellipse cx="32" cy="43" rx="11" ry="7" fill="#9fdc8a"/><path d="M20 24 q3 -3 7 0 M37 24 q4 -3 7 0" stroke="#1d6b2a" stroke-width="2" fill="none"/>${E(25,31)}${E(39,31)}<circle cx="28.5" cy="42" r="1.4" fill="#1d6b2a"/><circle cx="35.5" cy="42" r="1.4" fill="#1d6b2a"/><path d="M14 40 q-5 2 -6 6 M50 40 q5 2 6 6" stroke="#46ad4b" stroke-width="3" fill="none" stroke-linecap="round"/>`}[id]||''}
+const avSVG=(id,col,sz)=>`<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="${col}"/><g transform="translate(32 33) scale(.86) translate(-32 -33)">${faceSVG(id)}</g></svg>`;
+/* --- backgrounds --- */
+const THS={squared:{n:'Squared paper',p:0},lined:{n:'Lined paper',p:200},dotted:{n:'Dotted paper',p:200},ocean:{n:'Ocean',p:400},jungle:{n:'Jungle',p:400},stars:{n:'Starry night',p:600}};
+function applyTheme(){const t=S&&S.eq?S.eq.th:'squared';if(t&&t!=='squared')document.documentElement.dataset.bg=t;else delete document.documentElement.dataset.bg}
+/* --- celebrations --- */
+const FXS={none:{n:'Star pop',p:0,d:'Your stars pop in.'},confetti:{n:'Confetti',p:300,d:'Confetti rains down on 2 and 3 star rounds.'},balloons:{n:'Balloons',p:400,d:'Balloons float up on 2 and 3 star rounds.'},fireworks:{n:'Fireworks',p:500,d:'Fireworks burst on 2 and 3 star rounds.'}};
+function celebrate(kind){if(RM||!kind||kind==='none')return;const c=document.createElement('canvas');c.className='fxc';document.body.appendChild(c);const W0=c.width=innerWidth,H0=c.height=innerHeight,x=c.getContext('2d'),cols=['#e8650f','#0b8f6f','#2f62e8','#d4302b','#ffb800','#8a5cd6'],P=[];
+ if(kind==='confetti')for(let i=0;i<140;i++)P.push({x:Math.random()*W0,y:-20-Math.random()*H0*.5,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:pick(cols),w:6+Math.random()*6});
+ if(kind==='balloons')for(let i=0;i<18;i++)P.push({x:Math.random()*W0,y:H0+40+Math.random()*H0*.6,vy:-(2+Math.random()*2),s:Math.random()*6.28,c:pick(cols),r:18+Math.random()*12});
+ const bursts=[];if(kind==='fireworks')for(let b=0;b<5;b++)bursts.push({t:b*22,x:W0*(.2+Math.random()*.6),y:H0*(.15+Math.random()*.35),c:pick(cols)});
+ let f=0;const step=()=>{x.clearRect(0,0,W0,H0);f++;
+  if(kind==='confetti')P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-3,p.w,6);x.restore()});
+  if(kind==='balloons')P.forEach(p=>{p.y+=p.vy;p.s+=.05;const bx=p.x+Math.sin(p.s)*8;x.strokeStyle='rgba(28,37,65,.5)';x.beginPath();x.moveTo(bx,p.y+p.r*1.2);x.quadraticCurveTo(bx+6,p.y+p.r*2,bx,p.y+p.r*2.8);x.stroke();x.fillStyle=p.c;x.beginPath();x.ellipse(bx,p.y,p.r*.85,p.r,0,0,6.28);x.fill();x.fillStyle='rgba(255,255,255,.45)';x.beginPath();x.ellipse(bx-p.r*.3,p.y-p.r*.35,p.r*.18,p.r*.28,0,0,6.28);x.fill()});
+  if(kind==='fireworks')bursts.forEach(b=>{if(f===b.t)for(let i=0;i<48;i++){const a=i/48*6.28,v=2+Math.random()*2.5;P.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:60,c:b.c})}});
+  if(kind==='fireworks')P.forEach(p=>{if(p.l<=0)return;p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.98;p.l--;x.globalAlpha=Math.max(0,p.l/60);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.6,0,6.28);x.fill();x.globalAlpha=1});
+  if(f<170)requestAnimationFrame(step);else c.remove()};requestAnimationFrame(step)}
+/* --- power-ups --- */
+const PUS={hint:{n:'Free hint',p:40,d:'Use a hint without losing half your points.'},shield:{n:'Streak shield',p:60,d:'If you get one wrong while on a streak of 2 or more, your streak is saved.'},retry:{n:'Second chance',p:80,d:'Get a multiple-choice question wrong? Try once more for half points.'}};
+const puIcon={hint:'<svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z" fill="#ffd23f" stroke="#c98f00" stroke-width="1.4"/><rect x="9" y="17" width="6" height="2.5" rx="1" fill="#8f99a6"/></svg>',
+ shield:'<svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.4 9-8 11-4.6-2-8-6-8-11V5z" fill="#2f62e8"/><path d="M12 6c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1.5 1 2 1.5 2-.5-2 0-4 .5-6z" fill="#ffb800"/></svg>',
+ retry:'<svg width="40" height="40" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 1-7.7 10" stroke="#0b8f6f" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M2 8l2.5 6.5L10 11" fill="#0b8f6f"/></svg>'};
+/* --- trophies --- */
+const TIER={b:{n:'Bronze',c:'#cd7f32',v:15,coin:20},s:{n:'Silver',c:'#a8b4c0',v:30,coin:50},g:{n:'Gold',c:'#ffb800',v:90,coin:150},p:{n:'Platinum',c:'#7fc8f8',v:180,coin:500}};
+const totQ=()=>Object.values(S.days).reduce((a,d)=>a+(d.q||0),0),totR=()=>Object.values(S.days).reduce((a,d)=>a+(d.r||0),0);
+const allStars=ws=>ws.every(w=>W[w].levels.every(l=>(S.best[w+':'+l.id]||0)>=3));
+const playedWorld=w=>Object.keys(S.st).some(k=>k.split(':')[0]===w);
+const ALLW=()=>SORDER.flatMap(k=>SUBJ[k].worlds||[]);
+const nInv=()=>(S.inv.av.length-1)+(S.inv.th.length-1)+(S.inv.fx.length-1);
+const TRO=[
+ ['first_round','First steps','Finish your first round.','b',()=>[totR(),1]],
+ ['first_3star','Superstar','Get 3 stars on any level.','b',()=>[Object.values(S.best).some(v=>v>=3)?1:0,1]],
+ ['q100','Century','Answer 100 questions.','b',()=>[totQ(),100]],
+ ['streak5','On fire','Get 5 right in a row.','b',()=>[S.cnt.bestStreak||0,5]],
+ ['day3','Habit forming','Play 3 days in a row.','b',()=>[S.cnt.dayBest||0,3]],
+ ['fix10','Bounce back','Fix 10 mistakes in review or practice rounds.','b',()=>[S.cnt.fixed||0,10]],
+ ['paper1','Test ready','Finish a practice paper.','b',()=>[Object.keys(S.pbest).length?1:0,1]],
+ ['rank_adv','Adventurer','Reach the Adventurer rank (300 points).','b',()=>[S.pts,300]],
+ ['shop1','Shopper','Buy something from the shop.','b',()=>[S.cnt.bought||0,1]],
+ ['all_subjects','All-rounder','Play a round in all four subjects.','s',()=>[SORDER.filter(k=>(SUBJ[k].worlds||[]).some(playedWorld)).length,4]],
+ ['q500','Question crusher','Answer 500 questions.','s',()=>[totQ(),500]],
+ ['streak10','Blazing','Get 10 right in a row.','s',()=>[S.cnt.bestStreak||0,10]],
+ ['perfect','Flawless','Finish a 10-question round with no mistakes.','s',()=>[S.cnt.perfect||0,1]],
+ ['day7','Week warrior','Play 7 days in a row.','s',()=>[S.cnt.dayBest||0,7]],
+ ['goal10','Goal getter','Reach the daily goal on 10 different days.','s',()=>[Object.values(S.days).filter(d=>d.r>=GOAL).length,10]],
+ ['paper80','Top of the class','Score 16 or more out of 20 on a practice paper.','s',()=>[Object.values(S.pbest).some(b=>b.c/b.n>=.8)?1:0,1]],
+ ['master_world','World master','Get 3 stars on every level in one world.','s',()=>[ALLW().some(w=>allStars([w]))?1:0,1]],
+ ['rank_champ','Champion','Reach the Champion rank (1,600 points).','s',()=>[S.pts,1600]],
+ ['cloze_full','Cloze cracker','Get every blank right in a full grammar cloze passage.','s',()=>[S.cnt.clozeFull||0,1]],
+ ['exam_hero','Exam hall hero','Get 3 stars on any Exam Hall level.','s',()=>[Object.entries(S.best).some(([k,v])=>/^(eexam|cexam):/.test(k)&&v>=3)?1:0,1]],
+ ['chest7','Treasure hunter','Open the daily chest 7 times.','s',()=>[S.cnt.chests||0,7]],
+ ['explorer','World traveller','Play a round in every world.','g',()=>[ALLW().filter(playedWorld).length,ALLW().length]],
+ ['q2000','Unstoppable','Answer 2,000 questions.','g',()=>[totQ(),2000]],
+ ['perfect10','Perfectionist','Finish 10 rounds with no mistakes.','g',()=>[S.cnt.perfect||0,10]],
+ ['day30','Unbreakable','Play 30 days in a row.','g',()=>[S.cnt.dayBest||0,30]],
+ ['fix100','Mistake master','Fix 100 mistakes in review or practice rounds.','g',()=>[S.cnt.fixed||0,100]],
+ ['paper4','Exam pro','Finish a practice paper in every subject.','g',()=>[SORDER.filter(k=>S.pbest[k]).length,4]],
+ ['rank_legend','Legend','Reach the Legend rank (2,500 points).','g',()=>[S.pts,2500]],
+ ['collector','Collector','Own 10 items from the shop.','g',()=>[nInv(),10]],
+ ['plat_math','Maths champion','Get 3 stars on every Mathematics level.','p',()=>[(SUBJ.math.worlds).filter(w=>allStars([w])).length,SUBJ.math.worlds.length]],
+ ['plat_sci','Science champion','Get 3 stars on every Science level.','p',()=>[(SUBJ.sci.worlds).filter(w=>allStars([w])).length,SUBJ.sci.worlds.length]],
+ ['plat_eng','English champion','Get 3 stars on every English level.','p',()=>[(SUBJ.eng.worlds).filter(w=>allStars([w])).length,SUBJ.eng.worlds.length]],
+ ['plat_chi','华文冠军 Chinese champion','Get 3 stars on every Higher Chinese level.','p',()=>[(SUBJ.chi.worlds).filter(w=>allStars([w])).length,SUBJ.chi.worlds.length]]];
+const troSvg=(t,on,s=44)=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 8h20v10a10 10 0 0 1-20 0z" fill="${on?TIER[t].c:'none'}" stroke="${on?'rgba(0,0,0,.25)':'var(--line)'}" stroke-width="2"/><path d="M14 11H8a6 6 0 0 0 7 8M34 11h6a6 6 0 0 1-7 8" fill="none" stroke="${on?TIER[t].c:'var(--line)'}" stroke-width="3"/><rect x="21" y="28" width="6" height="7" fill="${on?TIER[t].c:'var(--line)'}"/><rect x="15" y="35" width="18" height="5" rx="2" fill="${on?TIER[t].c:'var(--line)'}"/>${on?'<path d="M19 12v6" stroke="rgba(255,255,255,.6)" stroke-width="2.5" stroke-linecap="round"/>':''}</svg>`;
+const troScore=()=>TRO.filter(t=>S.tro[t[0]]).reduce((a,t)=>a+TIER[t[3]].v,0),troLevel=()=>{const sc=troScore();return{lv:Math.floor(sc/60)+1,pct:Math.round(sc%60/60*100)}};
+const TQ=[];let TQbusy=false;
+function checkTro(){if(!S)return;let any=false;TRO.forEach(([id,n,d,t,f])=>{if(S.tro[id])return;let r;try{r=f()}catch(e){return}if(r[0]>=r[1]){S.tro[id]=today();S.coins+=TIER[t].coin;any=true;TQ.push([id,n,t])}});if(any){save();head();runToasts()}}
+function runToasts(){if(TQbusy||!TQ.length)return;TQbusy=true;const[id,n,t]=TQ.shift(),el=document.createElement('div');el.className='toast';el.setAttribute('role','status');
+ el.innerHTML=`${troSvg(t,true,40)}<div><small>${TIER[t].n} trophy unlocked</small><b>${esc(n)}</b><span>${coinSvg(14)} +${TIER[t].coin} coins</span></div>`;$('#toasts').appendChild(el);
+ if(!ST.mute){[784,988,1175,1568].forEach((f,i)=>tone(f,i*.09,.35,'triangle',.11))}
+ setTimeout(()=>el.classList.add('out'),3200);setTimeout(()=>{el.remove();TQbusy=false;runToasts()},3600)}
+/* --- daily chest --- */
+function chestH(){const d=S.days[today()]||{r:0},open=S.cnt.chestDay===today();if(d.r<GOAL)return'';return open?`<p class="chestdone">${chestIcon(true)}<span>Today's chest is open. Come back tomorrow for another.</span></p>`:`<button class="chest" id="chest">${chestIcon(false)}<span><b>Open today's treasure chest</b><small>You reached today's goal!</small></span></button>`}
+const chestIcon=o=>`<svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="22" width="36" height="20" rx="3" fill="#a0703f" stroke="#6b4426" stroke-width="2"/>${o?'<path d="M6 22 L10 8 H38 L42 22Z" fill="#c68b59" stroke="#6b4426" stroke-width="2"/><circle cx="18" cy="20" r="3" fill="#ffb800"/><circle cx="26" cy="18" r="3" fill="#ffb800"/><circle cx="32" cy="21" r="3" fill="#ffb800"/>':'<path d="M6 22 Q24 6 42 22Z" fill="#c68b59" stroke="#6b4426" stroke-width="2"/>'}<rect x="21" y="24" width="6" height="8" rx="1" fill="#ffb800" stroke="#c98f00"/></svg>`;
+function openChest(){if(S.cnt.chestDay===today())return;S.cnt.chestDay=today();S.cnt.chests=(S.cnt.chests||0)+1;const c=rnd(3,8)*10;S.coins+=c;let extra='';if(Math.random()<.4){const k=pick(Object.keys(PUS));S.pu[k]++;extra=` and a <b>${PUS[k].n}</b>`}save();head();
+ if(!ST.mute){[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.3,'triangle',.12))}
+ $('#chestbox').innerHTML=`<p class="chestdone">${chestIcon(true)}<span>You found <b>${c} coins</b>${extra}!</span></p>`;celebrate('confetti');checkTro()}
+/* --- shop page --- */
+let SHOPTAB='av';
+function shop(){if(!S)return profiles();show('shop');const tabs=[['av','Avatars'],['th','Backgrounds'],['fx','Celebrations'],['pu','Power-ups']];
+ const col=PCOL[S.col%PCOL.length];let items='';
+ const card=(prev,name,desc,btn)=>`<div class="sitem">${prev}<b>${name}</b>${desc?`<span>${desc}</span>`:''}${btn}</div>`;
+ const buyBtn=(cat,id,price)=>{const own=cat!=='pu'&&S.inv[cat].includes(id),on=cat!=='pu'&&S.eq[cat]===id;if(on)return'<button class="ghost" disabled>In use</button>';if(own)return`<button class="ghost" data-equip="${cat}:${id}">Use</button>`;const can=S.coins>=price;return`<button class="go" data-buy="${cat}:${id}" ${can?'':'disabled'}>${coinSvg(16)} ${price}</button>${can?'':`<small>${price-S.coins} more coins needed</small>`}`};
+ if(SHOPTAB==='av')items=Object.entries(AVS).map(([id,a])=>card(id==='letter'?avatar(Object.assign({},S,{eq:{av:'letter'}}),72):avSVG(id,col,72),a.n,'',buyBtn('av',id,a.p))).join('');
+ if(SHOPTAB==='th')items=Object.entries(THS).map(([id,a])=>card(`<span class="thprev" data-bgprev="${id}"></span>`,a.n,'',buyBtn('th',id,a.p))).join('');
+ if(SHOPTAB==='fx')items=Object.entries(FXS).map(([id,a])=>card(`<button class="ghost fxtry" data-fxtry="${id}">${id==='none'?'Stars':'Preview'}</button>`,a.n,a.d,buyBtn('fx',id,a.p))).join('');
+ if(SHOPTAB==='pu')items=Object.entries(PUS).map(([id,a])=>card(puIcon[id],a.n,a.d+` <b>You have ${S.pu[id]}.</b>`,buyBtn('pu',id,a.p))).join('');
+ $('#shop').innerHTML=`<div class="wnav"><button class="link" data-go="subjects">← All subjects</button><h1>Shop</h1><span class="wallet">${coinSvg(24)} <b>${S.coins}</b> coins</span></div>
+<p class="lead">You earn coins every time you earn points, plus extra for trophies and the daily chest. Spending coins never lowers your points or rank.</p>
+<div class="stabs" role="tablist">${tabs.map(([k,t])=>`<button role="tab" aria-selected="${k===SHOPTAB}" class="${k===SHOPTAB?'on':''}" data-stab="${k}">${t}</button>`).join('')}</div><div class="sgrid">${items}</div><p class="small" id="shopmsg" aria-live="polite"></p>`}
+function buy(cat,id){const price=(cat==='av'?AVS:cat==='th'?THS:cat==='fx'?FXS:PUS)[id].p;if(S.coins<price)return;S.coins-=price;S.cnt.bought=(S.cnt.bought||0)+1;
+ if(cat==='pu')S.pu[id]++;else{S.inv[cat].push(id);S.eq[cat]=id}save();head();applyTheme();if(!ST.mute)tone(880,0,.12);shop();
+ $('#shopmsg').textContent=cat==='pu'?`Bought a ${PUS[id].n}.`:`Bought and now using: ${(cat==='av'?AVS:cat==='th'?THS:FXS)[id].n}.`;checkTro()}
+/* --- trophy cabinet --- */
+function trophies(){if(!S)return profiles();show('trophies');const got=TRO.filter(t=>S.tro[t[0]]).length,L=troLevel(),cnt=k=>TRO.filter(t=>t[3]===k&&S.tro[t[0]]).length,tot=k=>TRO.filter(t=>t[3]===k).length;
+ $('#trophies').innerHTML=`<div class="wnav"><button class="link" data-go="subjects">← All subjects</button><h1>Trophy cabinet</h1></div>
+<div class="card tsum"><div class="tlv"><b>${L.lv}</b><span>Trophy level</span></div><div class="tlvbar"><div class="prog"><span class="pb"><i style="width:${L.pct}%"></i></span><span>${got} / ${TRO.length} trophies</span></div><div class="tcount">${['p','g','s','b'].map(k=>`<span>${troSvg(k,true,24)} ${cnt(k)} / ${tot(k)}</span>`).join('')}</div></div></div>
+${['b','s','g','p'].map(k=>`<h2 class="ttier">${TIER[k].n}</h2><div class="tgrid">${TRO.filter(t=>t[3]===k).map(([id,n,d,t,f])=>{const on=S.tro[id];let r=[0,1];try{r=f()}catch(e){}const pct=Math.min(100,Math.round(r[0]/r[1]*100));
+  return`<div class="tro${on?' on':''}">${troSvg(t,on,48)}<div><b>${esc(n)}</b><span>${d}</span>${on?`<small>Unlocked ${on}</small>`:r[1]>1?`<span class="prog"><span class="pb"><i style="width:${pct}%"></i></span><span>${Math.min(r[0],r[1])} / ${r[1]}</span></span>`:''}</div></div>`}).join('')}</div>`).join('')}`}
+function hubH(){const got=TRO.filter(t=>S.tro[t[0]]).length;return`<div class="hub"><button class="hubb" data-go="trophies">${troSvg('g',true,36)}<span><b>Trophies</b><small>${got} of ${TRO.length}, level ${troLevel().lv}</small></span></button><button class="hubb" data-go="shop">${coinSvg(34)}<span><b>Shop</b><small>${S.coins} coins to spend</small></span></button><button class="hubb" data-go="progress"><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1" fill="#2f62e8"/><rect x="10" y="7" width="4" height="14" rx="1" fill="#0b8f6f"/><rect x="17" y="3" width="4" height="18" rx="1" fill="#e8650f"/></svg><span><b>Progress</b><small>For parents</small></span></button></div>`}
+
 /* ================= GAME ENGINE ================= */
 let G=null;
 const val=x=>typeof x==='function'?x:()=>x;
 function start(lid){
-  const w=W[curW],L=w.levels.find(l=>l.id===lid),qs=[],seen=new Set();let guard=0;
-  while(qs.length<10&&guard++<400){const q=w.gen(L);if(!seen.has(q.key)){seen.add(q.key);qs.push(q)}}
-  G={w:curW,L,qs,i:0,score:0,streak:0,best:0,correct:0,wrong:[],r0:rankOf(S.pts)};
-  show('game');showQ()
+  const wid=curW,w=W[wid],L=w.levels.find(l=>l.id===lid);
+  begin(fill(L.n||10,()=>{const q=w.gen(L);q.src=wid+':'+L.id;return q}),{w:wid,L,title:w.name+' · '+L.name,mode:'level'})
 }
 const dots=()=>G.qs.map((q,i)=>`<i class="${i<G.i||(i===G.i&&G.done)?(q.ok?'ok':'no'):i===G.i?'now':''}"></i>`).join('');
-const stat=()=>`<span>${G.score} pts</span><span class="${G.streak>1?'hot':''}">Streak ${G.streak}</span>`;
+const stat=()=>`${G.mode==='paper'?`<span class="tmr" aria-label="Time">${fmtT(Date.now()-G.t0)}</span>`:''}<span>${G.score} pts</span><span class="${G.streak>1?'hot':''}">Streak ${G.streak}</span>`;
 function ansUI(q){
   const U=q.unit?`<span class="unit">${q.unit}</span>`:'';
   if(q.kind==='mcq')return`<div class="opts${q.optClass?' '+q.optClass:''}">${q.opts.map((s,i)=>`<button class="opt${q.optClass?' '+q.optClass:''}" data-v="${esc(s)}"><kbd>${i+1}</kbd>${q.show?q.show(s):esc(s)}</button>`).join('')}</div>`;
   if(q.kind==='num')return`<form class="tf" id="tf"><input id="ti" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer">${U}<button class="go">Check</button></form>`;
   if(q.kind==='frac')return`<form class="tf" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" aria-label="Your answer as a fraction" placeholder="e.g. 2 3/4">${U}<button class="go">Check</button></form><p class="tnote">Type a fraction like 3/4, or a mixed number like 2 3/4 (with a space).</p>`;
-  if(q.kind==='text')return`<form class="tf" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="Type the word"><button class="go">Check</button></form>`;
+  if(q.kind==='text')return`<form class="tf${q.long?' long':''}" id="tf"><input id="ti" autocomplete="off" autocapitalize="${q.long?'sentences':'off'}" autocorrect="off" spellcheck="false" aria-label="Your answer" placeholder="${q.long?'Type the whole sentence':'Type the word'}"><button class="go">Check</button></form>`;
+  if(q.kind==='cloze')return clozeUI(q,false);
+  if(q.kind==='self')return`<label class="lab" for="sa">Your answer</label><textarea id="sa" rows="3" placeholder="Write your answer in a full sentence"></textarea><div class="row"><button class="go" id="reveal">Check with the model answer</button></div>`;
   if(q.kind==='nums')return`<form class="tf3" id="tf" style="grid-template-columns:repeat(${q.answer.length},minmax(0,1fr))">${q.answer.map((_,i)=>`<input class="tin" inputmode="numeric" autocomplete="off" aria-label="${q.labels?q.labels[i]:'Answer '+(i+1)}" placeholder="${q.labels?q.labels[i]:'?'}">`).join('')}<button class="go">Check</button></form>`;
   return`<div class="tiles${q.tileClass?' '+q.tileClass:''}">${q.tiles.map(n=>`<button class="tile" data-n="${esc(n)}" aria-pressed="false">${esc(n)}</button>`).join('')}</div><p class="tnote">Tap every correct ${q.tileClass?'answer':'number'}, then press Check.</p><div class="row"><button class="go" id="pickgo">Check</button></div>`
 }
 function showQ(){
-  const q=G.qs[G.i];G.hint=false;G.done=false;G.sel=new Set();
+  const q=G.qs[G.i];G.hint=false;G.freeHint=false;G.retried=false;G.done=false;G.sel=new Set();if(q.kind==='cloze'){G.cf=q.a.map(()=>'');G.csel=0}
   const big=q.big?val(q.big)('pre'):'';
   $('#game').innerHTML=`<div class="card">
 <div class="gbar"><button class="link" id="quit">← Levels</button><div class="dots" id="dots">${dots()}</div><div class="gstat" id="gstat">${stat()}</div></div>
+<p class="where">${esc(G.mode==='paper'&&q.wname?SUBJ[G.subj].name+' paper · '+q.wname:G.title)}</p>
 <p class="ask${q.big?'':' lg'}">${q.ask}</p>
 ${q.big?`<div class="bignum${String(big).replace(/<[^>]+>/g,'').length>9?' sm':''}" id="gnum">${big}</div>`:''}
 ${q.vis?`<div class="hill" id="gvis">${q.vis('pre')}</div>`:''}
 ${q.fig?`<div class="qfig" id="gfig">${val(q.fig)('pre')}</div>`:''}
 <div id="ans">${ansUI(q)}</div>
-<div class="row"><button class="ghost" id="hint">${q.hintLabel||'Hint'} (half points)</button></div>
+<div class="row"><button class="ghost" id="hint">${S.pu.hint>0?`${q.hintLabel||'Hint'} (free hint: ${S.pu.hint} left)`:`${q.hintLabel||'Hint'} (half points)`}</button></div>
 <div class="fb" id="fb" aria-live="polite"></div></div>`;
   q.place&&q.place('pre');
   const fi=$('#tf input');if(fi)fi.focus({preventScroll:true})
 }
 function hint(){
-  if(G.done||G.hint)return;G.hint=true;const q=G.qs[G.i];
+  if(G.done||G.hint)return;G.hint=true;if(S.pu.hint>0){S.pu.hint--;G.freeHint=true;save()}const q=G.qs[G.i];
   if(q.big)$('#gnum').innerHTML=val(q.big)('hint');
   if(q.vis){$('#gvis').innerHTML=q.vis('hint');q.place&&q.place('hint')}
   if(q.fig)$('#gfig').innerHTML=val(q.fig)('hint');
@@ -2669,14 +3188,21 @@ function submit(v){
   if(G.done)return;const q=G.qs[G.i];let ok,extra='';
   if(q.kind==='mcq'){
     ok=v===q.answer;
+    if(!ok&&S.pu.retry>0&&!G.retried){G.retried=true;S.pu.retry--;save();const b=$$('.opt').find(b=>b.dataset.v===v);if(b){b.disabled=true;b.classList.add('wrong')}$('#fb').className='fb hint';$('#fb').innerHTML=`<p class="pu">${puIcon.retry}<span><b>Second chance!</b> Not that one. Try once more for half points. (${S.pu.retry} left)</span></p>`;if(!ST.mute)tone(440,0,.15,'triangle',.08);return}
     $$('.opt').forEach(b=>{b.disabled=true;if(b.dataset.v===q.answer)b.classList.add('right');else if(b.dataset.v===v)b.classList.add('wrong')});
   }else if(q.kind==='num'){
     const x=num($('#ti').value);if(x===null)return;ok=Math.abs(x-q.answer)<1e-6;
     const i=$('#ti');i.disabled=true;i.classList.add(ok?'right':'wrong');$('#tf button').disabled=true;
   }else if(q.kind==='text'){
-    const N=t=>String(t).toLowerCase().replace(/[‘’`]/g,"'").replace(/\s+/g,' ').trim().replace(/[.!?,;:"]+$/,'');
+    const N=t=>String(t).toLowerCase().replace(/[‘’`]/g,"'").replace(/[“”]/g,'"').replace(/can't/g,'cannot').replace(/can not/g,'cannot').replace(/n't/g,' not').replace(/,/g,' ').replace(/\s+/g,' ').trim().replace(/[.!?;:"]+$/,'').trim();
     const x=N($('#ti').value);if(!x)return;ok=q.answer.some(a=>N(a)===x);
     const i=$('#ti');i.disabled=true;i.classList.add(ok?'right':'wrong');$('#tf button').disabled=true;
+  }else if(q.kind==='cloze'){
+    if(!G.cf.some(Boolean))return;const t=q.a.length,isR=i=>G.cf[i]&&G.cf[i].toLowerCase()===q.a[i][0].toLowerCase();q.r=q.a.filter((x,i)=>isR(i)).length;ok=q.r===t;
+    extra=`You got ${q.r} of ${t} blanks. `;q.ansText=q.a.map((x,i)=>isR(i)?'':`(${i+1}) ${x[0]}`).filter(Boolean).join(', ')||'all correct';
+    q.explain=`<ol class="cexp">${q.a.map((x,i)=>`<li class="${isR(i)?'ok':'no'}"><b>${esc(x[0])}</b>${isR(i)?'':` (you put: ${G.cf[i]?esc(G.cf[i]):'nothing'})`}. ${x[1]}</li>`).join('')}</ol>`;
+  }else if(q.kind==='self'){
+    if(v!=='y'&&v!=='n')return;ok=v==='y';$('#sa').readOnly=true;
   }else if(q.kind==='frac'){
     const p=parseFrac($('#ti').value);if(!p)return;const[an,ad]=q.answer,eq=p.n*ad===an*p.d,sm=gcd(p.r,p.d)===1||p.r===0;
     ok=eq&&sm;if(eq&&!sm)extra='That is equal, but it is not in its simplest form. ';
@@ -2690,36 +3216,60 @@ function submit(v){
     ok=found===A.size&&G.sel.size===A.size;$('#pickgo').disabled=true;
     if(!ok)extra=`You found ${found} of ${A.size}${G.sel.size>found?`, with ${G.sel.size-found} extra`:''}. `;
   }
-  G.done=true;q.ok=ok;let p=0;
-  if(ok){G.streak++;G.best=Math.max(G.best,G.streak);G.correct++;p=q.pts||10;if(G.hint)p=Math.ceil(p/2);p+=Math.min(G.streak-1,5)*2;G.score+=p;S.pts+=p;save();head()}
-  else{G.streak=0;G.wrong.push(q)}
+  G.done=true;q.ok=ok;let p=0;record(q,ok);ok?sfx.ok():sfx.no();if(q.kind==='cloze'){G.br+=q.r;G.bt+=q.a.length;q.pts=q.a.length*5;drawCloze();if(!ok&&q.r){let pp=q.r*5;if(G.hint&&!G.freeHint)pp=Math.ceil(pp/2);G.score+=pp;S.pts+=pp;S.coins+=pp;p=pp;save();head()}}else{G.bt++;if(ok)G.br++}
+  if(ok){G.streak++;G.best=Math.max(G.best,G.streak);G.correct++;p=q.pts||10;if((G.hint&&!G.freeHint)||G.retried)p=Math.ceil(p/2);p+=Math.min(G.streak-1,5)*2;G.score+=p;S.pts+=p;S.coins+=p;save();head()}
+  else{if(G.streak>=2&&S.pu.shield>0){S.pu.shield--;G.shieldMsg=true;save()}else G.streak=0;G.wrong.push(q)}
   $('#hint').disabled=true;$('#dots').innerHTML=dots();$('#gstat').innerHTML=stat();
   if(q.big)$('#gnum').innerHTML=val(q.big)('done');
   if(q.vis){$('#gvis').innerHTML=q.vis('done');q.place&&q.place('done')}
   if(q.fig)$('#gfig').innerHTML=val(q.fig)('done');
   q.after&&q.after();
   const fb=$('#fb');fb.className='fb '+(ok?'good':'bad');
-  fb.innerHTML=`<p class="verdict">${ok?pick(['Spot on!','Nice work!','You got it!','Brilliant!','Super!'])+` +${p} points${G.streak>2?` · ${G.streak} in a row`:''}`:`Not quite.</p><p class="ansline">${extra}The answer is <b>${q.ansText}</b>.`}</p><p>${q.explain}</p><button class="go" id="next">${G.i<G.qs.length-1?'Next question':'See my results'}</button>`;
+  fb.innerHTML=`<p class="verdict">${ok?pick(['Spot on!','Nice work!','You got it!','Brilliant!','Super!'])+` +${p} points${G.streak>2?` · ${G.streak} in a row`:''}`:`Not quite.</p><p class="ansline">${extra}${q.kind==='cloze'?'Corrections: ':'The answer is '}<b>${q.ansText}</b>${/[.!?。！？]$/.test(String(q.ansText).replace(/<[^>]+>/g,"").trim())?"":"."}`}</p><p>${q.explain}</p><button class="go" id="next">${G.i<G.qs.length-1?'Next question':'See my results'}</button>`;
+  if(G.shieldMsg){fb.insertAdjacentHTML('afterbegin',`<p class="pu">${puIcon.shield}<span><b>Streak shield used.</b> Your streak of ${G.streak} is safe. (${S.pu.shield} left)</span></p>`);G.shieldMsg=false}
+  S.cnt.bestStreak=Math.max(S.cnt.bestStreak||0,G.best);if(q.kind==='cloze'&&q.r===q.a.length)S.cnt.clozeFull=(S.cnt.clozeFull||0)+1;if(ok&&G.mode!=='level')S.cnt.fixed=(S.cnt.fixed||0)+(q.kind==='cloze'?1:1);save();checkTro();
   $('#next').focus({preventScroll:true});fb.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'})
 }
 function end(){
-  show('end');const n=G.qs.length,c=G.correct,st=c/n>=.9?3:c/n>=.7?2:c/n>=.5?1:0,k=G.w+':'+G.L.id;
-  if(st>(S.best[k]||0)){S.best[k]=st;save()}
-  const r1=rankOf(S.pts),T=['Keep going!','Good effort!','Great work!','Superstar round!'];
-  $('#end').innerHTML=`<div class="card end"><p class="small">${W[G.w].name} · ${G.L.name}</p><h1>${T[st]}</h1>
-<div class="bigstars">${[0,1,2].map(i=>star(i<st,56)).join('')}</div>
-<div class="stats"><div><b>${c}/${n}</b><span>correct</span></div><div><b>+${G.score}</b><span>points</span></div><div><b>${G.best}</b><span>best streak</span></div></div>
-${r1>G.r0?`<p class="newrank">New rank: ${RANKS[r1][1]}!</p>`:''}
-${G.wrong.length?`<h2 style="margin-top:1.2em">The tricky ones</h2><ul class="review">${G.wrong.map(q=>`<li><span>${q.review}</span><b>${q.ansText}</b></li>`).join('')}</ul>`:'<p class="newrank">Perfect round, no mistakes! Try a harder level.</p>'}
-<div class="row"><button class="go" id="again">Play again</button><button class="ghost" id="tolevels">Pick another level</button></div></div>`
+  show('end');clearInterval(TICK);const cz=G.qs.some(q=>q.kind==='cloze'),n=cz?G.bt:G.qs.length,c=cz?G.br:G.correct,need=[.5,.7,.9].map(f=>Math.ceil(f*n)),st=c>=need[2]?3:c>=need[1]?2:c>=need[0]?1:0;
+  const d=dayRec(),hadGoal=d.r>=GOAL;d.r++;const goalNow=!hadGoal&&d.r>=GOAL;let ttl,mid='',stars='';
+  if(G.mode==='level'){const k=G.w+':'+G.L.id,prev=S.best[k]||0;if(st>prev)S.best[k]=st;
+    ttl=['Good try!','Nice work!','Great work!','Superstar round!'][st];stars=`<div class="bigstars">${[0,1,2].map(i=>star(i<st,56)).join('')}</div>`;
+    if(st<3){const m=need[st]-c;mid+=`<p class="next">${m===1?'Just 1 more':m+' more'}${cz?' blank'+(m===1?'':'s'):''} right next time for ${['your first star','two stars','three stars'][st]}.</p>`}
+    if(st>prev&&prev>0)mid+='<p class="pbest">New best on this level!</p>';else if(prev>st)mid+=`<p class="small">Your best on this level: ${[0,1,2].map(i=>star(i<prev,16)).join('')}</p>`;
+  }else if(G.mode==='paper'){const t=Date.now()-G.t0,pb=S.pbest[G.subj],better=!pb||c/n>pb.c/pb.n||(c/n===pb.c/pb.n&&t<pb.t);if(better)S.pbest[G.subj]={c,n,t,d:today()};
+    ttl=c/n>=.85?'Excellent paper!':c/n>=.6?'Good paper!':'Paper finished!';const by={};G.qs.forEach(q=>{const b=by[q.wname]||(by[q.wname]=[0,0]);b[1]++;if(q.ok)b[0]++});
+    mid=`<p class="next">Time: ${fmtT(t)}. ${better?(pb?'New personal best!':'Your first paper result.'):`Your best: ${pb.c} / ${pb.n} in ${fmtT(pb.t)}.`}</p><div class="qfig">${tableHTML(['World','Correct'],Object.entries(by).map(([w,[x,y]])=>[esc(w),x+' / '+y]),null,true)}</div>`;
+  }else if(G.mode==='practice'){ttl=c===n?'All fixed!':`You fixed ${c} of ${n}`;mid='<p class="small">Practice rounds do not change your stars.</p>'}
+  else{const left=missCount(G.w);ttl=c>=need[1]?'Great review!':'Review done';mid=`<p class="next">${left?`${left} question${left>1?'s':''} left to review in this world.`:'Nothing left to review in this world.'}</p>`}
+  if(!G.wrong.length&&G.qs.length>=10&&(G.mode==='level'||G.mode==='review'))S.cnt.perfect=(S.cnt.perfect||0)+1;S.cnt.dayBest=Math.max(S.cnt.dayBest||0,streakDays());
+  save();sfx.stars(st);if(st>=2)setTimeout(()=>celebrate(S.eq.fx),500);setTimeout(checkTro,900);
+  const r1=rankOf(S.pts),lbl=G.mode==='paper'?'Back to worlds':G.mode==='level'?'Pick another level':'Back to levels';
+  $('#end').innerHTML=`<div class="card end"><p class="small">${esc(G.title)}</p><h1>${ttl}</h1>${stars}${mid}
+<div class="stats"><div><b>${c}/${n}</b><span>${cz?'blanks right':'correct'}</span></div><div><b>+${G.score}</b><span>points and coins</span></div><div><b>${G.best}</b><span>best streak</span></div></div>
+${r1>G.r0?`<p class="newrank">New rank: ${RANKS[r1][1]}!</p>`:''}${goalNow?`<p class="newrank">${flame} Daily goal done! ${streakDays()} day${streakDays()===1?'':'s'} in a row.</p>`:''}
+${G.wrong.length?`<h2 style="margin-top:1.2em">The tricky ones</h2><ul class="review">${G.wrong.map(q=>`<li><span>${q.review}</span><b>${q.ansText}</b></li>`).join('')}</ul>`:'<p class="newrank">No mistakes this round!</p>'}
+<div class="row">${G.wrong.length?`<button class="go" id="practise">Practise my mistakes (${G.wrong.length})</button>`:''}${G.mode!=='practice'?`<button class="${G.wrong.length?'ghost':'go'}" id="again">Play again</button>`:''}<button class="ghost" id="tolevels">${lbl}</button></div></div>`
 }
 function reset(el){
-  if(el.dataset.c){S.pts=0;S.best={};save();head();subjects();el.textContent='Reset this player’s points';delete el.dataset.c}
+  if(el.dataset.c){S.pts=0;S.best={};S.st={};S.miss={};S.days={};S.pbest={};S.coins=0;S.inv=null;S.eq=null;S.pu=null;S.tro={};S.cnt={};ensureR(S);S.coins=0;save();head();subjects();el.textContent='Reset this player’s points';delete el.dataset.c}
   else{el.dataset.c='1';el.textContent='Tap again to reset all points and stars'}
 }
 document.addEventListener('click',e=>{
   const el=e.target.closest('button');if(!el)return;const d=el.dataset;
-  if(d.go)return d.go==='subjects'?subjects():d.go==='profiles'?profiles():home();
+  if(d.go)return d.go==='subjects'?subjects():d.go==='profiles'?profiles():d.go==='progress'?progress():d.go==='shop'?shop():d.go==='trophies'?trophies():home();
+  if(d.paper)return startPaper(d.paper);
+  if(d.buy){const[c,i]=d.buy.split(':');return buy(c,i)}
+  if(d.equip){const[c,i]=d.equip.split(':');S.eq[c]=i;save();head();applyTheme();return shop()}
+  if(d.stab){SHOPTAB=d.stab;return shop()}
+  if(d.fxtry){if(d.fxtry==='none'){if(!ST.mute)sfx.stars(3);return}return celebrate(d.fxtry)}
+  if(d.practise){const[wid,lid]=d.practise.split(':');curSubj=subjOf(wid);curW=wid;return start(lid)}
+  if(d.self)return submit(d.self);
+  if(d.cb!==undefined){if(!G||G.done)return;const i=+d.cb;if(G.cf[i]){G.cf[i]=''}G.csel=i;return drawCloze()}
+  if(d.cw!==undefined){if(!G||G.done)return;if(G.csel==null||G.csel<0||G.cf[G.csel])G.csel=G.cf.findIndex(x=>!x);if(G.csel<0)return;G.cf[G.csel]=d.cw;let nx=G.cf.findIndex((x,j)=>!x&&j>G.csel);if(nx<0)nx=G.cf.findIndex(x=>!x);G.csel=nx;return drawCloze()}
+  if(d.sw){SRT.sel=d.sw;$('#sortsay').innerHTML=`Now tap the box for <b>${esc(d.sw)}</b>.`;return drawSort()}
+  if(d.sb){if(!SRT.sel){$('#sortsay').textContent='Tap a word first.';return}const w=SRT.sel,ty=SORTW.find(x=>x[0]===w)[1],an=t=>/^[aeiou]/.test(CTS[t])?'an':'a';
+    if(ty===d.sb){SRT.done[w]=1;SRT.sel=null;$('#sortsay').innerHTML=`Yes! <b>${w}</b> is ${an(ty)} ${CTS[ty]}.`}else $('#sortsay').innerHTML=`Not quite. <b>${w}</b> is not ${an(d.sb)} ${CTS[d.sb]}. Try another box.`;return drawSort()}
   if(d.pid)return choose(d.pid);
   if(d.pdel){if(el.dataset.c){ST.profiles=ST.profiles.filter(p=>p.id!==d.pdel);if(ST.cur===d.pdel){ST.cur=null;S=null}save();head();return profiles()}el.dataset.c='1';el.textContent='Tap again to remove';return}
   if(d.pci){PCI=+d.pci;return drawPcol()}
@@ -2774,13 +3324,24 @@ document.addEventListener('click',e=>{
     case'hint':hint();break;
     case'pickgo':submit();break;
     case'next':G.i++;G.i<G.qs.length?showQ():end();break;
-    case'quit':case'tolevels':openWorld(G.w,'play');break;
-    case'again':curW=G.w;start(G.L.id);break;
+    case'quit':case'tolevels':clearInterval(TICK);G.w==='paper'?home():openWorld(G.w,'play');break;
+    case'again':G.mode==='paper'?startPaper(G.subj):G.mode==='review'?startReview(G.w):(curW=G.w,start(G.L.id));break;
+    case'practise':startPractice();break;
+    case'chest':openChest();break;
+    case'clzgo':submit();break;
+    case'sortreset':SRT={sel:null,done:{}};$('#sortsay').textContent='Start with any word.';drawSort();break;
+    case'review':startReview(curW);break;
+    case'reveal':{if(G.done)break;const q=G.qs[G.i];el.disabled=true;$('#hint').disabled=true;$('#fb').className='fb hint';$('#fb').innerHTML=`<p><b>Model answer:</b> ${q.model}</p><p class="small">Your answer is right if it has the same key idea, even in different words.</p><div class="row" style="justify-content:flex-start"><button class="go" data-self="y">I got it</button><button class="ghost" data-self="n">Not yet</button></div>`;break}
+    case'mute':ST.mute=!ST.mute;save();drawMute();if(!ST.mute)sfx.ok();break;
+    case'mkcode':$('#codebox').hidden=false;$('#loadbox').hidden=true;$('#codeout').value=enc(S);$('#codeout').select();break;
+    case'cpcode':try{navigator.clipboard.writeText($('#codeout').value).then(()=>$('#codemsg').textContent='Copied. Paste it on the other device under Load a save code.',()=>{$('#codeout').select();$('#codemsg').textContent='Select the code and copy it.'})}catch(e){$('#codeout').select()}break;
+    case'ldopen':$('#loadbox').hidden=false;$('#codebox').hidden=true;$('#codein').focus();break;
+    case'ldcode':loadCode();break;
     case'reset':reset(el);break
   }
 });
 document.addEventListener('change',e=>{if(e.target.id==='typ')TYPE=e.target.checked});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='padd'){const n=$('#pname').value.trim();if(!n){$('#pname').focus();return}const p={id:'p'+Date.now(),name:n.slice(0,16),col:PCI,pts:0,best:{}};ST.profiles.push(p);choose(p.id);return}if(e.target.id==='tf')submit()});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='padd'){const n=$('#pname').value.trim();if(!n){$('#pname').focus();return}const p=ensureR(ensure({id:'p'+Date.now(),name:n.slice(0,16),col:PCI,pts:0,best:{}}));ST.profiles.push(p);choose(p.id);return}if(e.target.id==='tf')submit()});
 document.addEventListener('keydown',e=>{if(G&&!$('#game').hidden&&!G.done&&G.qs[G.i].kind==='mcq'&&/^[1-4]$/.test(e.key)){const b=$$('.opt')[e.key-1];b&&b.click()}});
 head();if(S)subjects();else profiles()
 }
