@@ -700,6 +700,23 @@ main>section>p.small:empty,main>section>.lead:empty{display:none!important}
 .dfold ul{margin:0 0 12px;padding-left:22px}.dfold li{margin:4px 0;line-height:1.45}.dfold p{margin:0 0 12px}
 .saybtn{min-height:36px;padding:4px 14px;margin-left:6px;font-size:15px;vertical-align:middle}
 .zh{display:block;margin-top:4px;color:#6b4e30;font-family:'Noto Sans SC',sans-serif}
+.bmbox{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px;margin:8px 0 12px;overflow-x:auto}
+.bmsvg{display:block;width:100%;max-width:560px;height:auto;margin:auto}.bmr{stroke:var(--ink);stroke-width:2}
+.bmt{font:700 15px Nunito,sans-serif;fill:var(--ink)}.bms{font:800 15px Nunito,sans-serif;fill:var(--accInk)}.bmv{font:700 12px Nunito,sans-serif;fill:var(--ink)}
+.bmq{font:700 24px Fredoka,sans-serif;fill:var(--acc)}.bmb{fill:none;stroke:var(--accInk);stroke-width:2.5}
+.bmctl{display:grid;gap:10px}.bmrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:8px 10px;border:2px solid var(--line);border-radius:12px}
+.bmrow>b{min-width:80px}.bmstep{display:flex;align-items:center;gap:10px}.bmstep output{font:700 24px Fredoka,sans-serif;min-width:28px;text-align:center}
+.rbtn.sm{width:44px;height:44px;font-size:24px}.bmx{gap:6px}.bmx .chip{min-height:40px;padding:6px 12px;font-size:14px}
+.bmmsg{padding:10px 14px;border-radius:12px;margin:6px 0}.bmin{display:grid;gap:4px;font-weight:800;font-size:14px;color:var(--mute)}
+.bml{margin:0 0 14px;padding-left:22px;line-height:1.7}
+#playBox .lv.chal .lvtext{color:#fff;background:repeating-linear-gradient(180deg,rgba(255,255,255,.06) 0 3px,transparent 3px 12px),linear-gradient(#e2502c,#9a2412);box-shadow:inset 0 0 0 2px #4a0d05,inset 0 3px 0 2px rgba(255,210,180,.3),0 0 0 4px #ffcf4a,0 0 0 6px #7a3a00,0 6px 0 6px rgba(40,20,5,.3)}
+#playBox .lv.chal .lvnode{color:#7a2a00;text-shadow:none;background:radial-gradient(circle at 38% 32%,#fff3a8,#ffb12b 45%,#d4560f);box-shadow:0 0 0 3px #7a2a00,inset 0 -5px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.45),0 0 18px 4px rgba(255,170,40,.7);animation:chglow 1.8s ease-in-out infinite alternate}
+@keyframes chglow{to{box-shadow:0 0 0 3px #7a2a00,inset 0 -5px 0 rgba(0,0,0,.18),inset 0 4px 0 rgba(255,255,255,.45),0 0 28px 10px rgba(255,190,60,.9)}}
+@media(prefers-reduced-motion:reduce){#playBox .lv.chal .lvnode{animation:none}}
+.lvch{display:block;width:fit-content;margin-top:6px;background:#ffd23f;color:#5a2400;text-shadow:none;font:800 13px/1.3 Nunito,sans-serif;border-radius:99px;padding:3px 10px}
+.wcard{position:relative}.wch{position:absolute;top:10px;right:10px;z-index:3;background:linear-gradient(#ff6a3d,#c8321a);color:#fff;font:800 13px/1.2 Nunito,sans-serif;padding:5px 10px;border-radius:99px;box-shadow:0 0 0 2px #ffd23f,0 3px 8px rgba(0,0,0,.3);text-shadow:0 1px 0 rgba(0,0,0,.3)}
+.chbonus{font:800 19px Nunito,sans-serif;color:#8a3a00;background:#fff3c4;border:3px solid #f2c24a;border-radius:14px;padding:10px 14px;margin:10px auto;width:fit-content}.chnext{font-weight:700;color:#8a3a00}
+.chq{display:inline-block;margin-left:6px;background:linear-gradient(#ff6a3d,#c8321a);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;box-shadow:0 0 0 2px #ffd23f}
 </style>
 </head>
 <body>
@@ -925,7 +942,7 @@ function drawPV(){
 }
 
 function roundQ(L){
-  if(L.mix)L=pick(RLV.filter(l=>!l.mix));
+  if(L.mix)L=pick(RLV.filter(l=>!l.mix&&!l.ch));
   if(L.gens)return pick(L.gens)();
   const r=genR(L),t=(r.v-r.low)/r.u,z=r.ans===r.high?1:0;
   return{key:'r'+r.v+'|'+r.u+'|'+r.dp,kind:TYPE?'num':'mcq',ask:`Round to the nearest <b>${r.lab}</b>`,
@@ -1408,7 +1425,7 @@ function drawDiv(){
   $$('#cops .chip').forEach(b=>b.classList.toggle('on',b.dataset.co===CO))
 }
 
-function opsQ(L){const g=L.mix?pick(pick(OLV.filter(l=>!l.mix)).gens):pick(L.gens);return g()}
+function opsQ(L){const g=L.mix?pick(pick(OLV.filter(l=>!l.mix&&!l.ch)).gens):pick(L.gens);return g()}
 /* learn: step-through column method + box model */
 let CO='add',CA=55288,CB=24863,CK=0,BA=953,BB=67;
 const opsLearn=()=>`<div class="card">
@@ -1556,7 +1573,7 @@ const FRLV=[
  {id:'fwords',name:'Fraction stories',ex:'Juice, cakes and tanks',gens:[fWord,fWord,fSet]},
  {id:'mix',name:'Bakery mix',ex:'Everything shuffled. The boss round!',mix:true}];
 FRLV.forEach(l=>{if(l.ex)l.exH=txtH(l.ex)});
-function fracGen(L){const g=L.mix?pick(pick(FRLV.filter(l=>!l.mix)).gens):pick(L.gens);return g()}
+function fracGen(L){const g=L.mix?pick(pick(FRLV.filter(l=>!l.mix&&!l.ch)).gens):pick(L.gens);return g()}
 let FD=4,FNN=7,FBX=[1,3,1,6],FSX=[3,4,12];
 const fracLearn=()=>`<div class="card">
   <h1>Mixed numbers and improper fractions</h1>
@@ -1892,7 +1909,7 @@ const SHLV=[
  {id:'sym',name:'Symmetry',ex:'Fold along the line',gens:[gSym]},
  {id:'nets',name:'Nets and solids',ex:'Which net makes a cube?',gens:[gNets]},
  {id:'mix',name:'Studio mix',ex:'Everything shuffled. The boss round!',mix:true}];
-function shapeGen(L){const g=L.mix?pick(pick(SHLV.filter(l=>!l.mix)).gens):pick(L.gens);return g()}
+function shapeGen(L){const g=L.mix?pick(pick(SHLV.filter(l=>!l.mix&&!l.ch)).gens):pick(L.gens);return g()}
 let ANG=50,AL=7,AW=4,NETC=null;
 const shapeLearn=()=>`<div class="card">
   <h1>Measuring angles with a protractor</h1>
@@ -2005,7 +2022,7 @@ const GTLV=[
  {id:'line',name:'Line graphs',ex:'Read the points, find the change',gens:[gLine]},
  {id:'pie',name:'Pie charts',ex:'Fractions of the whole',gens:[gPie]},
  {id:'mix',name:'Town mix',ex:'Everything shuffled. The boss round!',mix:true}];
-function dataGen(L){const g=L.mix?pick(pick(GTLV.filter(l=>!l.mix)).gens):pick(L.gens);return g()}
+function dataGen(L){const g=L.mix?pick(pick(GTLV.filter(l=>!l.mix&&!l.ch)).gens):pick(L.gens);return g()}
 let LGD=null,LGI=2,PIEN=24;
 const dataLearn=()=>`<div class="card">
   <h1>Reading a line graph</h1>
@@ -3784,6 +3801,414 @@ const eClozeLearn=()=>`<div class="card"><h1>How to crack grammar cloze</h1><p c
 <div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
 const clozePic=SP(`<rect y="108" width="300" height="22" class="s-hill"/><rect x="34" y="16" width="232" height="58" rx="10" fill="#fff" stroke="#14263a" stroke-width="3"/><path d="M50,36 h40 M150,36 h50 M50,56 h22 M128,56 h66" stroke="#9aa5b1" stroke-width="5" stroke-linecap="round"/><rect x="96" y="27" width="48" height="18" rx="4" fill="#ffd23f"/><path d="M78,62 h44" stroke="#2f62e8" stroke-width="3" stroke-dasharray="5 4"/><path d="M206,36 h44" stroke="#2f62e8" stroke-width="3" stroke-dasharray="5 4"/>${['was','who','because'].map((w,i)=>`<g transform="translate(${44+i*76},84)"><rect width="${[50,50,70][i]}" height="22" rx="6" fill="#2f62e8"/><text x="${[25,25,35][i]}" y="16" font-family="Fredoka,sans-serif" font-weight="600" font-size="14" fill="#fff" text-anchor="middle">${w}</text></g>`).join('')}`);
 
+/* ===== Problem Peak: heuristic word problems (modelled on P4 practice papers, numbers changed) ===== */
+const two=()=>{const a=pick(PEOPLE);return[a,pick(PEOPLE.filter(p=>p[0]!==a[0]))]};
+const P20=o=>Object.assign(numQ(o),{pts:20});
+const N2=(o)=>Object.assign({kind:'nums',pts:20,ansText:o.answer.map((a,i)=>o.labels[i]+': '+NM(a)).join(', ')},o);
+const ord=n=>{const t=['th','st','nd','rd'],v=n%100;return n+(t[(v-20)%10]||t[v]||t[0])};
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+function pAssume(){
+  const C=pick([
+    {a:'chickens',b:'goats',va:2,vb:4,unit:'legs',set:'animals',st:'A farm has'},
+    {a:'triangle cookies',b:'square cookies',va:3,vb:4,unit:'sides',set:'cookies',st:'A baker made'},
+    {a:'stools with 3 legs',b:'chairs with 4 legs',va:3,vb:4,unit:'legs',set:'stools and chairs',st:'A hall has'},
+    {a:'bicycles',b:'tricycles',va:2,vb:3,unit:'wheels',set:'bicycles and tricycles',st:'A shop has'},
+    {a:'$2 notes',b:'$5 notes',va:2,vb:5,unit:'dollars',set:'notes',st:'A purse has'},
+    {a:'$5 notes',b:'$10 notes',va:5,vb:10,unit:'dollars',set:'notes',st:'A box has'}]);
+  const N=rnd(18,48),nb=rnd(4,N-4),na=N-nb,V=na*C.va+nb*C.vb,askB=Math.random()<.6,ans=askB?nb:na,X=N*C.va;
+  const tot=C.unit==='dollars'?`$${NM(V)}`:`${NM(V)} ${C.unit}`;
+  const ask=`${C.st} ${N} ${C.set} altogether: some ${C.a} and some ${C.b}. There are ${tot} in all. How many <b>${askB?C.b:C.a}</b> are there?`;
+  return P20({key:'pa'+N+V+C.b,ask,answer:ans,
+    explain:`<b>Assume</b> all ${N} are ${C.a}: ${N} × ${C.va} = ${NM(X)}.<br>The real total is ${NM(V)}, which is ${NM(V)} − ${NM(X)} = ${NM(V-X)} more.<br>Each time we swap one of the ${C.a} for one of the ${C.b}, the total goes up by ${C.vb} − ${C.va} = ${C.vb-C.va}.<br>${C.b[0].toUpperCase()+C.b.slice(1)}: ${NM(V-X)} ÷ ${C.vb-C.va} = ${nb}.${askB?'':` ${C.a[0].toUpperCase()+C.a.slice(1)}: ${N} − ${nb} = ${na}.`}<br>Answer: <b>${ans}</b>.`,
+    hint:`Pretend they are all ${C.a}. How far is that from the real total? How much does each swap change it?`,review:`${C.a} and ${C.b}`})
+}
+function pDeduct(){
+  const C=pick([
+    {ctx:'quiz',p:rnd(3,5),q:rnd(1,2),pre:(N,p,q)=>`In a quiz of ${N} questions, a pupil gets ${p} marks for each correct answer and loses ${q} mark${q>1?'s':''} for each wrong answer. Every question was answered.`,got:V=>`She scored ${V} marks.`,good:'correct answers',bad:'wrong answers',$:''},
+    {ctx:'parcels',p:4,q:1,pre:(N,p,q,A)=>`${A} delivers ${N} parcels. He earns $${p} for each parcel delivered on time and pays $${q} for each late one.`,got:V=>`He earned $${V} in the end.`,good:'parcels on time',bad:'late parcels',$:'$'},
+    {ctx:'eggs',p:rnd(3,4)*10,q:rnd(5,8)*10,pre:(N,p,q)=>`A farmer sends ${N} eggs to a shop. He is paid ${p}¢ for each egg that arrives safely and pays ${q}¢ for each egg that breaks.`,got:V=>`He received ${V}¢.`,good:'safe eggs',bad:'broken eggs',$:''}]);
+  const A=pick(PEOPLE.filter(p=>p[1]==='he'))[0],N=C.ctx==='eggs'?rnd(30,60):rnd(20,50),w=rnd(2,Math.floor(N/(C.ctx==='eggs'?5:3))),c=N-w,V=c*C.p-w*C.q;
+  const askGood=Math.random()<.6,ans=askGood?c:w;
+  return P20({key:'pd'+C.ctx+N+V,ask:`${C.pre(N,C.p,C.q,A)} ${C.got(V)} How many <b>${askGood?C.good:C.bad}</b> were there?`,answer:ans,
+    explain:`<b>Assume</b> all ${N} were ${C.good}: ${N} × ${C.p} = ${NM(N*C.p)}.<br>That is ${NM(N*C.p)} − ${NM(V)} = ${NM(N*C.p-V)} more than the real amount.<br>Each one that is bad instead of good loses ${C.p} <b>and</b> takes away ${C.q}, so the gap grows by ${C.p} + ${C.q} = ${C.p+C.q}.<br>${C.bad[0].toUpperCase()+C.bad.slice(1)}: ${NM(N*C.p-V)} ÷ ${C.p+C.q} = ${w}.${askGood?` ${C.good[0].toUpperCase()+C.good.slice(1)}: ${N} − ${w} = ${c}.`:''}<br>Answer: <b>${ans}</b>.`,
+    hint:`Pretend every one was good. Each bad one costs you twice: you lose the ${C.p} and you also pay ${C.q}.`,review:'Assume all were good'})
+}
+function pExcess(){
+  const[A,pr]=pick(PEOPLE),th=pick(['sweets','stickers','biscuits','pencils','marbles']),n=rnd(6,28),a=rnd(4,15),d=rnd(1,3),b=a+d,tot=a*n+rnd(1,Math.min(a,d*n-1));
+  const e=tot-a*n,s=b*n-tot;if(s<=0)return pExcess();
+  return N2({key:'px'+n+a+b+e,ask:`${A} wants to give ${th} to some children. If ${pr} gives each child ${a} ${th}, ${pr} will have ${e} left over. If ${pr} gives each child ${b} ${th}, ${pr} will be short of ${s}. How many children are there, and how many ${th} does ${A} have?`,
+    answer:[n,tot],labels:['Children',th[0].toUpperCase()+th.slice(1)],
+    explain:`Going from ${a} each to ${b} each, every child gets ${d} more.<br>The extra needed is the ${e} left over <b>plus</b> the ${s} short: ${e} + ${s} = ${e+s}.<br>Children: ${e+s} ÷ ${d} = <b>${n}</b>.<br>${th[0].toUpperCase()+th.slice(1)}: ${n} × ${a} + ${e} = <b>${NM(tot)}</b>. Check: ${n} × ${b} − ${s} = ${NM(tot)}.`,
+    hint:`The difference between the two ways is (left over) + (short). Each child takes ${d} of that difference.`,review:'Excess and shortage'})
+}
+function pTransfer(){
+  const[[A],[B]]=two(),B0=rnd(150,900),x=rnd(40,300),eq=Math.random()<.35,d=eq?0:rnd(20,250),A0=B0+2*x+d,T=A0+B0,th=pick(['stamps','beads','stickers','cards']);
+  const Ba=(T-d)/2,Aa=Ba+d;
+  return P20({key:'pt'+T+x+d,ask:`${A} and ${B} have ${NM(T)} ${th} altogether. After ${A} gives ${x} ${th} to ${B}, ${eq?'they have the same number':`${A} has ${d} more ${th} than ${B}`}. How many ${th} did ${A} have <b>at first</b>?`,answer:A0,
+    explain:`Giving does not change the total: still ${NM(T)}.<br>After: ${eq?`2 equal parts, so ${B} has ${NM(T)} ÷ 2 = ${NM(Ba)}`:`${B} has (${NM(T)} − ${d}) ÷ 2 = ${NM(Ba)}`}, and ${A} has ${NM(Aa)}.<br>Before giving, ${A} had ${x} more: ${NM(Aa)} + ${x} = <b>${NM(A0)}</b>.`,
+    hint:'The total stays the same when they swap. Work out the "after" first, then go backwards.',review:'Before and after giving'})
+}
+function pNot(){
+  const C=pick([['beads','blue','red','yellow'],['marbles','green','red','white'],['flowers','pink','white','yellow'],['balloons','red','blue','green']]),[o,a,b,c]=C,A=rnd(8,40),B=rnd(8,40),Cc=rnd(8,40),askC=Math.random()<.6;
+  const nA=B+Cc,nB=A+Cc,ab=A+B,T=A+B+Cc,ans=askC?Cc:T;
+  return P20({key:'pn'+nA+nB+ab,ask:`A box has ${a}, ${b} and ${c} ${o}. ${nA} of them are <b>not</b> ${a}. ${nB} of them are <b>not</b> ${b}. There are ${ab} ${a} and ${b} ${o} altogether. How many ${askC?c+' '+o:o+' are there altogether'}?`,answer:ans,
+    explain:`"Not ${a}" means ${b} + ${c} = ${nA}. "Not ${b}" means ${a} + ${c} = ${nB}. And ${a} + ${b} = ${ab}.<br>Add all three: each colour is counted <b>twice</b>. ${nA} + ${nB} + ${ab} = ${nA+nB+ab} = 2 × total.<br>Total: ${nA+nB+ab} ÷ 2 = ${T}.${askC?`<br>${c[0].toUpperCase()+c.slice(1)}: ${T} − ${ab} = <b>${Cc}</b>.`:` Answer: <b>${T}</b>.`}`,
+    hint:'Write each sentence as "colour + colour = number". Adding all three counts every colour twice.',review:'"Not" counting'})
+}
+function pTwoBuys(){
+  if(Math.random()<.45){
+    const car=rnd(80,140)*10,a=rnd(55,85),c=rnd(25,45),P=a+c,m1=car+2*P,m2=car+P;
+    return P20({key:'pc'+m1+m2,ask:`A car carrying 2 adults and 2 children has a mass of ${NM(m1)} kg. The same car carrying 1 adult and 1 child has a mass of ${NM(m2)} kg. What is the difference between the mass of the car and the total mass of 1 adult and 1 child?`,answer:car-P,unit:'kg',
+      explain:`Compare the two trips: the extra 1 adult + 1 child weigh ${NM(m1)} − ${NM(m2)} = ${P} kg.<br>Car: ${NM(m2)} − ${P} = ${NM(car)} kg.<br>Difference: ${NM(car)} − ${P} = <b>${NM(car-P)} kg</b>.`,
+      hint:'Line up the two sentences. What is different between them?',review:'Car and passengers'})}
+  const[it,sm]=pick([['school bag','books'],['water bottle','pens'],['football','badges'],['lamp','bulbs']]),big=rnd(12,45),one=rnd(2,9),k1=rnd(1,3),k2=k1+rnd(2,4),c1=big+k1*one,c2=big+k2*one;
+  return P20({key:'pb'+c1+c2,ask:`A ${it} and ${k1} ${sm} cost $${c1}. The same ${it} and ${k2} ${sm} cost $${c2}. How much does the ${it} cost?`,answer:big,ansText:'$'+NM(big),
+    explain:`The difference is ${k2-k1} more ${sm}: $${c2} − $${c1} = $${c2-c1}.<br>1 of the ${sm}: $${c2-c1} ÷ ${k2-k1} = $${one}.<br>${it[0].toUpperCase()+it.slice(1)}: $${c1} − ${k1} × $${one} = <b>$${big}</b>.`,
+    hint:'Compare the two lists. The only thing that changed is the number of small items.',review:'Compare two shopping lists'})
+}
+function pDeal(){
+  const v=rnd(0,2);
+  if(v===0){const p=rnd(1,3),k=rnd(3,6),q=k*p-rnd(1,Math.max(1,p)),M=rnd(60,320),g=Math.floor(M/q),l=M-g*q,ex=Math.floor(l/p),ans=g*k+ex,it=pick(['mangoes','apples','pears','oranges']);
+    return P20({key:'dl'+p+k+q+M,ask:`One of the ${it} costs $${p}. ${k} ${it} cost $${q}. Ali has $${M}. What is the <b>greatest</b> number of ${it} he can buy?`,answer:ans,
+      explain:`The deal is cheaper, so buy as many sets of ${k} as possible: $${M} ÷ $${q} = ${g} sets, with $${l} left.<br>${g} × ${k} = ${g*k} ${it}. With $${l} he can buy ${ex} more at $${p} each.<br>Total: <b>${ans}</b>.`,hint:`Use the deal (${k} for $${q}) first, then spend what is left on single ones.`,review:'Best deal'})}
+  if(v===1){const p=rnd(2,6),k=rnd(2,4),N=rnd(14,40),full=Math.floor(N/(k+1)),r=N%(k+1),cost=(full*k+r)*p,it=pick(['bags of sugar','packets of rice','cans of soup']);
+    return P20({key:'df'+p+k+N,ask:`A shop sells ${it} at $${p} each. For every ${k} you buy, you get 1 free. Mrs Tan took home ${N} ${it}. How much did she pay?`,answer:cost,ansText:'$'+NM(cost),
+      explain:`Each group is ${k} paid + 1 free = ${k+1}.<br>${N} ÷ ${k+1} = ${full} groups, ${r} left over.<br>She paid for ${full} × ${k} + ${r} = ${full*k+r} of them.<br>${full*k+r} × $${p} = <b>$${cost}</b>.`,hint:`Make groups of ${k+1} (${k} paid and 1 free).`,review:'Buy some, get 1 free'})}
+  const p=pick([4,6,8,10,12]),set=3*p+p/2,M=rnd(80,300),g=Math.floor(M/set),l=M-g*set,ex=Math.min(3,Math.floor(l/p)),ans=g*4+ex;
+  return P20({key:'dh'+p+M,ask:`A book usually costs $${p}. During a sale, when you buy 3 books, you can buy the 4th book at half price. What is the greatest number of books Mr Wang can buy with $${M}?`,answer:ans,
+    explain:`4 books cost 3 × $${p} + $${p/2} = $${set}.<br>$${M} ÷ $${set} = ${g} sets of 4, with $${l} left.<br>With $${l} he can buy ${ex} more at full price.<br>${g} × 4 + ${ex} = <b>${ans}</b>.`,hint:'Find the cost of one set of 4 books first.',review:'Fourth book half price'})
+}
+function pFrac(){
+  const v=rnd(0,3);
+  if(v===0){let a,b,L,pe,pc,fi;do{[a,b]=pick([[3,2],[4,2],[3,4],[4,3],[5,2],[6,2],[6,3],[3,6],[4,6]]);L=lcm(a,b);pe=L/a;pc=L/b;fi=L-pe-pc}while(fi<=0||pc===fi);
+    const u=rnd(3,12),D=Math.abs(pc-fi)*u,more=pc>fi;
+    return P20({key:'fu'+a+b+u,ask:`In a class, 1/${a} of the pupils were given pens and 1/${b} of the pupils were given pencils. The rest were given files. There were ${D} ${more?'more':'fewer'} pupils given pencils than files. How many pupils were given pencils?`,answer:pc*u,
+      explain:`Use ${L} units for the class (${L} is a multiple of ${a} and ${b}).<br>Pens: ${pe} units. Pencils: ${pc} units. Files: ${L} − ${pe} − ${pc} = ${fi} units.<br>Difference: ${Math.abs(pc-fi)} units = ${D}, so 1 unit = ${u}.<br>Pencils: ${pc} × ${u} = <b>${pc*u}</b>.`,hint:`Cut the class into ${L} equal units so that 1/${a} and 1/${b} are whole units.`,review:'Fractions as units'})}
+  if(v===1){const d1=rnd(2,5),d2=pick([2,3,4,5,6].filter(x=>x!==d1)),u=rnd(8,40),Ap=d1*u,Op=d2*u,T=Ap+Op;
+    return N2({key:'fe'+d1+d2+u,ask:`Irfan had ${T} apples and oranges. After selling ${d1-1}/${d1} of the apples and ${d2-1}/${d2} of the oranges, he had an equal number of apples and oranges left. How many apples did he sell, and how many oranges did he have at first?`,
+      answer:[(d1-1)*u,Op],labels:['Apples sold','Oranges at first'],
+      explain:`He kept 1/${d1} of the apples and 1/${d2} of the oranges, and these are equal. Call each 1 unit.<br>Apples: ${d1} units. Oranges: ${d2} units. Total: ${d1+d2} units = ${T}, so 1 unit = ${u}.<br>Apples sold: ${d1-1} × ${u} = <b>${(d1-1)*u}</b>. Oranges at first: ${d2} × ${u} = <b>${Op}</b>.`,hint:'What is left of each fruit is the same size. Make that 1 unit.',review:'Equal amounts left'})}
+  if(v===2){const L=pick([8,10,12,12,15,20]),parts=[];let rest=L;const nm=['Chinese','Malay','Indian'];for(let i=0;i<3;i++){const x=i<2?rnd(1,Math.max(1,Math.floor(rest/2))):rnd(1,Math.max(1,rest-1));parts.push(x);rest-=x}
+    if(rest<1||parts.some(x=>x<1))return pFrac();const u=rnd(12,140),fr=parts.map(x=>{const g=gcd(x,L);return(x/g)+'/'+(L/g)}),rg=gcd(rest,L);
+    return P20({key:'fs'+L+parts.join()+u,ask:`In an estate, ${fr[0]} of the residents are ${nm[0]}, ${fr[1]} are ${nm[1]} and ${fr[2]} are ${nm[2]}. The rest are Eurasians. There are ${NM(rest*u)} Eurasians. How many residents are there altogether?`,answer:L*u,
+      explain:`Give every fraction the same bottom number: use ${L} units for the estate.<br>${nm[0]} ${parts[0]}, ${nm[1]} ${parts[1]}, ${nm[2]} ${parts[2]} units. Eurasians: ${L} − ${parts[0]+parts[1]+parts[2]} = ${rest} unit${rest>1?'s':''} (${rest/rg}/${L/rg}).<br>${rest} unit${rest>1?'s':''} = ${NM(rest*u)}, so 1 unit = ${u}.<br>Total: ${L} × ${u} = <b>${NM(L*u)}</b>.`,hint:`Change every fraction to have the same bottom number, ${L}.`,review:'The rest of the fraction'})}
+  const k=rnd(2,5),g=rnd(12,60),cows=g,ducks=(k-1)*g,legs=cows*4+ducks*2;
+  return P20({key:'fl'+k+g,ask:`On a farm, 1/${k} of the animals are cows and the rest are ducks. There are ${NM(legs)} animal legs in total. How many ducks are there?`,answer:ducks,
+    explain:`In every group of ${k} animals there is 1 cow and ${k-1} duck${k>2?'s':''}: 4 + ${k-1} × 2 = ${4+2*(k-1)} legs per group.<br>${NM(legs)} ÷ ${4+2*(k-1)} = ${g} groups.<br>Ducks: ${g} × ${k-1} = <b>${NM(ducks)}</b>.`,hint:`Think in groups of ${k} animals: how many legs does one group have?`,review:'Legs in groups'})
+}
+const CLUES2=[
+ [n=>n%2===0,'I am an even number.'],[n=>n%2===1,'I am an odd number.'],
+ [n=>12%(n%10)===0&&n%10>0,'My ones digit is a factor of 12.'],[n=>n%10>0&&(n%10)%3===0,'My ones digit is a multiple of 3.'],
+ [n=>Math.floor(n/10)%2===0,'My tens digit is a multiple of 2.'],[n=>Math.floor(n/10)%3===0,'My tens digit is a multiple of 3.'],
+ [n=>Math.floor(n/10)>n%10,'My tens digit is greater than my ones digit.'],[n=>Math.floor(n/10)<n%10,'My tens digit is smaller than my ones digit.'],
+ [n=>n%3===0,'I am a multiple of 3.'],[n=>n%4===0,'I am a multiple of 4.'],[n=>n%7===0,'I am a multiple of 7.'],[n=>n%6===0,'I am a multiple of 6.'],[n=>n>50,'I am greater than 50.'],[n=>n<50,'I am less than 50.']];
+function pClue(){
+  for(let t=0;t<200;t++){const n=rnd(11,99);if(n%10===0)continue;const ds=Math.floor(n/10)+n%10;let C=Array.from({length:90},(_,i)=>i+10);const used=[];
+    C=C.filter(x=>Math.floor(x/10)+x%10===ds);
+    for(const[f,s]of shuffle(CLUES2.slice())){if(C.length<=1)break;if(!f(n))continue;const C2=C.filter(f);if(C2.length<C.length){C=C2;used.push(s)}}
+    if(C.length===1&&used.length>=2&&used.length<=4){const all=['I am a 2-digit number.',...used,`The sum of my digits is ${ds}.`];
+      return P20({key:'cl'+n+used.length,ask:all.join(' ')+' What number am I?',answer:n,
+        explain:`List the 2-digit numbers whose digits add up to ${ds}, then cross out the ones that break a clue. Only <b>${n}</b> is left.<br>Check: ${all.slice(1).join(' ')}`,hint:`Start with the digit-sum clue: list every 2-digit number whose digits add to ${ds}.`,review:'Number detective'})}}
+  return pRem()
+}
+function pRem(){
+  const v=rnd(0,2);
+  if(v===0){const a=rnd(4,9),q=rnd(120,900),r=rnd(1,a-1),b=pick([3,4,5,6,7,8,9].filter(x=>x!==a)),n=a*q+r;
+    return P20({key:'rq'+a+q+r+b,ask:`A number is divided by ${a}. The quotient is ${q} and the remainder is ${r}. What is the remainder when the same number is divided by ${b}?`,answer:n%b,
+      explain:`Find the number first: ${q} × ${a} + ${r} = ${NM(n)}.<br>${NM(n)} ÷ ${b} = ${Math.floor(n/b)} remainder <b>${n%b}</b>.`,hint:'Number = quotient × divisor + remainder.',review:'Rebuild the number'})}
+  if(v===1){let a,b,r,n;do{a=pick([2,3,4,5,6]);b=pick([5,7,8,9].filter(x=>x!==a&&gcd(x,a)===1));r=rnd(1,Math.min(3,b-1));n=a;while(n%b!==r)n+=a}while(n<12);
+    const th=pick(['stickers','sweets','marbles']);
+    return P20({key:'rl'+a+b+r,ask:`Kim has some ${th}. If she shares them equally among ${a} friends, none are left over. If she shares them equally among ${b} friends, ${r} ${r>1?'are':'is'} left over. What is the <b>smallest</b> number of ${th} she could have?`,answer:n,
+      explain:`The number is a multiple of ${a}: ${list(Array.from({length:n/a},(_,i)=>(i+1)*a))}.<br>Check each one ÷ ${b}. The first with remainder ${r} is <b>${n}</b> (${n} = ${b} × ${Math.floor(n/b)} + ${r}).`,hint:`List the multiples of ${a}. Divide each by ${b} until the remainder is ${r}.`,review:'Remainder puzzle'})}
+  let lo,m,k,r,ok;do{lo=rnd(4,9)*10;m=pick([3,4,6]);k=pick([5,7,9].filter(x=>x!==m));r=rnd(1,3);ok=[];for(let x=lo+1;x<lo+20;x++)if(x%m===0&&x%k===r)ok.push(x)}while(ok.length!==1);
+  return P20({key:'rb'+lo+m+k+r,ask:`A number is between ${lo} and ${lo+20}. It is a multiple of ${m}. It has a remainder of ${r} when divided by ${k}. What is the number?`,answer:ok[0],
+    explain:`Multiples of ${m} between ${lo} and ${lo+20}: ${list(Array.from({length:20},(_,i)=>lo+1+i).filter(x=>x%m===0))}.<br>Only <b>${ok[0]}</b> leaves remainder ${r} when divided by ${k} (${ok[0]} = ${k} × ${Math.floor(ok[0]/k)} + ${r}).`,hint:`List the multiples of ${m} in that range first.`,review:'Clues with remainders'})
+}
+function pLogic(){
+  const[[A],[B]]=two(),C=pick(PEOPLE.filter(p=>p[0]!==A&&p[0]!==B))[0],th=pick(['stamps','cards','marbles']),Q=rnd(90,200),P=Q+rnd(5,30);
+  const S=pick([[`${B} has more ${th} than ${C}.`,'True',`${A} + ${B} = ${P} and ${A} + ${C} = ${Q}. Both include ${A}, so ${B} must be ${P-Q} more than ${C}.`],
+    [`${C} has more ${th} than ${B}.`,'False',`${A} + ${B} = ${P} is bigger than ${A} + ${C} = ${Q}, and both include ${A}. So ${B} has ${P-Q} more than ${C}, not fewer.`],
+    [`${A} has more ${th} than ${C}.`,'Not possible to tell',`We only know totals that include ${A}. ${A} could have almost all of them or very few, so we cannot tell.`],
+    [`${A} has more ${th} than ${B}.`,'Not possible to tell',`${A} and ${B} are only given as a total. Without more facts we cannot split it.`]]);
+  return Object.assign(mcq({key:'lg'+S[0]+P,ask:`${A} and ${B} have a total of ${P} ${th}. ${A} and ${C} have a total of ${Q} ${th}.<br><b>"${S[0]}"</b> Is this statement true, false, or not possible to tell?`,answer:S[1],wrong:['True','False','Not possible to tell'],explain:S[2],hint:`Which person appears in both totals? Cross them out and compare what is left.`,review:'True, false or not possible'}),{pts:15})
+}
+function pPatt(){
+  const v=rnd(0,6);
+  if(v===0){const L=rnd(5,8),src='WXYZ'.split(''),blk=Array.from({length:L},()=>pick(src));blk[0]='W';const n=rnd(100,260),r=n%L||L,show=(blk.join(' ')+' ').repeat(2).trim();
+    return Object.assign(mcq({key:'lp'+blk.join('')+n,ask:`Study the pattern. What is the ${ord(n)} letter?<br><b style="letter-spacing:.2em">${show} …</b>`,answer:blk[r-1],wrong:src,
+      explain:`The pattern repeats every ${L} letters: ${blk.join(' ')}.<br>${n} ÷ ${L} = ${Math.floor(n/L)} remainder ${n%L}.${n%L?` So it is letter ${n%L} of the block`:` No remainder, so it is the <b>last</b> letter of the block`}: <b>${blk[r-1]}</b>.`,hint:'Find how long the repeating block is, then divide.',review:'Repeating letters'}),{pts:15})}
+  if(v===1){const s=rnd(10,50)*100+rnd(0,9)*10,c=pick([50,25,20,10]),d0=c*rnd(6,9),seq=[s];for(let i=1;i<7;i++)seq.push(seq[i-1]+d0-c*(i-1));const h=rnd(2,4);
+    return P20({key:'np'+s+d0+c,ask:`What is the missing number?<br><b>${seq.map((x,i)=>i===h?'____':NM(x)).join(', ')}</b>`,answer:seq[h],
+      explain:`Look at the gaps: ${seq.slice(1).map((x,i)=>'+'+(x-seq[i])).join(', ')}. Each gap is ${c} smaller than the one before.<br>Missing number: ${NM(seq[h-1])} + ${seq[h]-seq[h-1]} = <b>${NM(seq[h])}</b>.`,hint:'Write the difference between each pair of neighbours. Do the differences follow a pattern?',review:'Changing gaps'})}
+  if(v===2){const k=pick([2,3,4]),c=pick([2,4]),n=rnd(9,20);const f=i=>k*i+c;
+    return P20({key:'tc'+k+c+n,ask:`Tables are pushed together in a row with chairs around them. Figure 1 has ${f(1)} chairs, Figure 2 has ${f(2)} chairs and Figure 3 has ${f(3)} chairs. How many chairs are there in Figure ${n}?`,answer:f(n),
+      explain:`Each new figure adds ${k} chairs. Figure 1 has ${f(1)}, so Figure ${n} has ${f(1)} + ${n-1} × ${k} = <b>${f(n)}</b>.<br>Rule: chairs = ${k} × figure number + ${c}.`,hint:'How many chairs are added each time?',review:'Figure patterns'})}
+  if(v===3){const d0=rnd(0,6),M=pick([['February',31],['March',59],['April',90]]),day=rnd(2,28),off=M[1]+day-1,ans=DAYS[(d0+off)%7];
+    return Object.assign(mcq({key:'cd'+d0+M[0]+day,ask:`1 January was a ${DAYS[d0]}. It is not a leap year. What day of the week is ${day} ${M[0]}?`,answer:ans,wrong:DAYS,
+      explain:`Count the days after 1 January: ${M[1]-31>0?`31 (January) + ${M[1]-31} (to the end of ${M[0]==='March'?'February':'March'})`:'31 (January)'} + ${day-1} = ${off} days.<br>${off} ÷ 7 = ${Math.floor(off/7)} weeks remainder ${off%7}. Move ${off%7} day${off%7===1?'':'s'} on from ${DAYS[d0]}: <b>${ans}</b>.`,hint:'Count how many days after 1 January it is, then remove whole weeks.',review:'Calendar puzzle'}),{pts:15})}
+  if(v===4){const N=rnd(8,25),g=rnd(4,15),askGap=Math.random()<.5,D=(N-1)*g;
+    return P20({key:'tr'+N+g+askGap,ask:askGap?`${N} trees are planted in a straight row with equal gaps. The distance from the first tree to the last tree is ${D} m. How far apart are the trees?`:`${N} trees are planted in a straight row, ${g} m apart. What is the distance from the first tree to the last tree?`,answer:askGap?g:D,unit:'m',
+      explain:`${N} trees make only ${N-1} gaps (draw 3 trees: there are 2 gaps).<br>${askGap?`${D} ÷ ${N-1} = <b>${g} m</b>.`:`${N-1} × ${g} = <b>${D} m</b>.`}`,hint:'Draw 3 trees. How many gaps are there?',review:'Trees and gaps'})}
+  if(v===5){const n=rnd(14,48),P=n*(n+1);
+    return P20({key:'pg'+n,ask:`Siti opened her book. The product of the two page numbers she sees is ${NM(P)}. What is the sum of the two page numbers?`,answer:2*n+1,
+      explain:`The two pages are next to each other, so they are consecutive numbers. ${n} × ${n} = ${n*n} is close to ${NM(P)}.<br>Try ${n} × ${n+1} = ${NM(P)}. ✓<br>Sum: ${n} + ${n+1} = <b>${2*n+1}</b>.`,hint:'Facing pages are next-door numbers. Which number times itself is close?',review:'Page numbers'})}
+  const[[A],[B]]=two(),a=pick([2,3,4,5,6]),b=pick([3,4,5,6,8,9].filter(x=>x!==a&&lcm(a,x)<=30)),L=lcm(a,b),day=1+L,act=pick(['goes swimming','visits the library','plays badminton']);
+  return Object.assign(mcq({key:'lc'+a+b,ask:`${A} ${act} every ${a} days. ${B} ${act} every ${b} days. They both did it on 1 March. On which date will they next do it on the same day?`,answer:`${day} March`,wrong:[1+a*b,1+a+b,L,day+1,day-1,day+2].filter(x=>x<=31&&x!==day&&x>1).map(x=>x+' March'),
+    explain:`They meet again after a common multiple of ${a} and ${b} days. The lowest common multiple is ${L}.<br>1 March + ${L} days = <b>${day} March</b>.`,hint:`Find the smallest number that both ${a} and ${b} go into.`,review:'Meeting again'}),{pts:15})
+}
+const PPLV=[
+ L5('assume','Assume and check','Chickens and goats, quiz marks',[pAssume,pAssume,pDeduct]),
+ L5('excess','Too many, too few','Left over, short of, giving away',[pExcess,pExcess,pTransfer]),
+ L5('units','Fraction units','1/3 got pens, the rest got files',[pFrac]),
+ L5('clues','Number detective','Digit clues, remainders, "not blue"',[pClue,pRem,pNot,pLogic]),
+ L5('deals','Shop deals','4 for $3, the 4th half price',[pDeal,pDeal,pTwoBuys]),
+ L5('pattern','Patterns and calendars','193rd letter, missing number, dates',[pPatt]),
+ MIX('Summit mix')];
+const ppLearn=()=>`<div class="card"><h1>Climbing tricks</h1><p class="lead">Hard word problems usually need one trick. Spot the trick, then the sums are easy.</p>${tableHTML(['Trick','When you see','What to do'],[
+ ['Assume','Two kinds of things and one total (legs, sides, marks)','Pretend they are all the first kind. See how far off you are, then divide by how much each swap changes.'],
+ ['Excess and shortage','"…left over" and "…short of"','Left over + short = the change. Divide by how much more each person gets.'],
+ ['Same total','Someone gives some to someone else','The total stays the same. Work out the "after", then go backwards.'],
+ ['Units','Fractions of the same group','Cut the whole into equal units, using a common multiple of the bottom numbers.'],
+ ['Not counting','"… are not blue"','Write each fact as colour + colour. Add them all: each colour is counted twice.'],
+ ['Compare','Two shopping lists or two trips','Subtract one list from the other. Only the difference is left.'],
+ ['Patterns','Repeats, gaps, figures, calendars','Find the block, the change in the gaps, or the number of days, then divide by the block size.']])}<p class="lead">Always <b>check</b> your answer by putting it back into the story.</p></div>`;
+
+/* ===== Model Maker: build the bar model before you calculate ===== */
+const BMC=['var(--mb)','var(--ma)','var(--dc)'];
+function bmQ(o){return Object.assign({kind:'bar',pts:20,hintLabel:'Hint'},o)}
+const gOpts=(names)=>({total:'All the bars together (the total)',diff:`The gap between the bars (the difference)`,one:`Only ${names}'s bar`});
+function bTimes(){
+  const[[A],[B]]=two(),th=pick(['stickers','stamps','marbles','beads','dollars']),k=rnd(2,6),U=rnd(25,480),tot=Math.random()<.55,askA=Math.random()<.5;
+  const amt=v=>th==='dollars'?`$${NM(v)}`:`${NM(v)} ${th}`,given=tot?(k+1)*U:(k-1)*U,ans=askA?k*U:U;
+  return bmQ({key:'bt'+k+U+tot,ask:`${A} has ${k===2?'twice':k+' times'} as many ${th==='dollars'?'dollars':th} as ${B}. ${tot?`They have ${amt(given)} altogether.`:`${A} has ${amt(given)} more than ${B}.`} How many ${th==='dollars'?'dollars':th} does <b>${askA?A:B}</b> have?`,
+    rows:[{n:B,u:1,x:0},{n:A,u:k,x:0}],E:0,g:{t:tot?'total':'diff',v:given},askRow:askA?1:0,answer:ans,alab:askA?A:B,
+    opts:[gOpts(B).total,gOpts(B).diff,`Only ${B}'s bar`],gAns:tot?gOpts(B).total:gOpts(B).diff,
+    tail:U=>`${askA?A:B}: ${askA?`${k} × ${NM(U)} = `:''}<b>${NM(ans)}</b>.`,
+    hint:`${B} has the smaller amount, so ${B} gets 1 unit. ${A} gets ${k} units.`,review:`${k} times as many`,ansText:NM(ans)})
+}
+function bMore(){
+  const[[A],[B]]=two(),th=pick(['stickers','stamps','cards','marbles']),U=rnd(30,520),E=rnd(12,240),less=Math.random()<.4,askBig=Math.random()<.5;
+  /* big person is A (has E more). In "less" wording, B has E fewer than A (same maths, different sentence) */
+  const T=2*U+E,big=U+E,ans=askBig?big:U;
+  const sent=less?`${B} has ${E} fewer ${th} than ${A}.`:`${A} has ${E} more ${th} than ${B}.`;
+  return bmQ({key:'bm'+U+E+less,ask:`${A} and ${B} have ${NM(T)} ${th} altogether. ${sent} How many ${th} does <b>${askBig?A:B}</b> have?`,
+    rows:[{n:B,u:1,x:0},{n:A,u:1,x:1}],alt:[{n:B,u:1,x:-1},{n:A,u:1,x:0}],E,g:{t:'total',v:T},askRow:askBig?1:0,answer:ans,alab:askBig?A:B,
+    opts:[gOpts(B).total,gOpts(B).diff,`Only ${A}'s bar`],gAns:gOpts(B).total,
+    tail:(U2,alt)=>alt?`${askBig?A:B}: ${askBig?`1 unit = <b>${NM(ans)}</b>`:`${NM(U2)} − ${E} = <b>${NM(ans)}</b>`}.`:`${askBig?A:B}: ${askBig?`${NM(U2)} + ${E} = `:'1 unit = '}<b>${NM(ans)}</b>.`,
+    hint:`Both bars start the same length. ${A}'s bar needs an <b>extra</b> piece of ${E}.`,review:'More than, with a total',ansText:NM(ans)})
+}
+function bTimesMore(){
+  const[[A],[B]]=two(),th=pick(['beads','stamps','marbles']),k=rnd(2,4),U=rnd(20,300),E=rnd(10,90),T=(k+1)*U+E,ans=k*U+E;
+  return bmQ({key:'bk'+k+U+E,ask:`${A} has ${E} more than ${k===2?'twice':k+' times'} as many ${th} as ${B}. They have ${NM(T)} ${th} altogether. How many ${th} does <b>${A}</b> have?`,
+    rows:[{n:B,u:1,x:0},{n:A,u:k,x:1}],E,g:{t:'total',v:T},askRow:1,answer:ans,alab:A,
+    opts:[gOpts(B).total,gOpts(B).diff,`Only ${A}'s bar`],gAns:gOpts(B).total,
+    tail:U2=>`${A}: ${k} × ${NM(U2)} + ${E} = <b>${NM(ans)}</b>.`,
+    hint:`${B} is 1 unit. ${A} is ${k} units <b>plus</b> an extra piece of ${E}.`,review:'Times as many and more',ansText:NM(ans)})
+}
+function bThree(){
+  const ppl=shuffle(PEOPLE.slice()).slice(0,3).map(p=>p[0]),[A,B,C]=ppl,th=pick(['stickers','marbles','cards']),k1=rnd(2,4),k2=rnd(2,5),U=rnd(15,160),plus=Math.random()<.4,E=plus?rnd(10,60):0;
+  const rows=[{n:B,u:1,x:0},{n:A,u:k1,x:0},{n:C,u:plus?1:k2,x:plus?1:0}],T=rows.reduce((s,r)=>s+r.u*U+r.x*E,0),ans=plus?U+E:k2*U;
+  return bmQ({key:'b3'+k1+k2+U+E,ask:`${A} has ${k1===2?'twice':k1+' times'} as many ${th} as ${B}. ${C} has ${plus?`${E} more ${th} than ${B}`:`${k2===2?'twice':k2+' times'} as many ${th} as ${B}`}. The three children have ${NM(T)} ${th} altogether. How many ${th} does <b>${C}</b> have?`,
+    rows,E,g:{t:'total',v:T},askRow:2,answer:ans,alab:C,
+    opts:[gOpts(B).total,gOpts(B).diff,`Only ${C}'s bar`],gAns:gOpts(B).total,
+    tail:U2=>`${C}: ${plus?`${NM(U2)} + ${E}`:`${k2} × ${NM(U2)}`} = <b>${NM(ans)}</b>.`,
+    hint:`Everyone is compared with ${B}, so ${B} gets 1 unit.`,review:'Three bars',ansText:NM(ans)})
+}
+function bFrac(){
+  const[P,pr]=pick(PEOPLE),d=rnd(3,8),n=rnd(1,d-1),U=rnd(4,60),left=(d-n)*U,askAll=Math.random()<.55,ans=askAll?d*U:n*U,it=pick(['a bag','a watch','some books','a pair of shoes']);
+  return bmQ({key:'bf'+d+n+U,ask:`${P} spent ${n}/${d} of ${pr==='she'?'her':'his'} money on ${it} and had $${NM(left)} left. How much money did ${P} ${askAll?'have at first':'spend'}?`,
+    rows:[{n:'Money',u:d,x:0}],E:0,g:{t:'part',v:left,a:n,b:d},askRow:0,answer:ans,alab:askAll?'Money at first':'Money spent',
+    opts:['The whole bar',`The ${d-n} unit${d-n>1?'s':''} left`,`The ${n} unit${n>1?'s':''} spent`],gAns:`The ${d-n} unit${d-n>1?'s':''} left`,
+    tail:U2=>askAll?`At first: ${d} × $${NM(U2)} = <b>$${NM(ans)}</b>.`:`Spent: ${n} × $${NM(U2)} = <b>$${NM(ans)}</b>.`,
+    hint:`Cut the money bar into ${d} equal units (the bottom number of the fraction).`,review:'Fraction of a bar',ansText:'$'+NM(ans),money:1})
+}
+function bFracCmp(){
+  const[[A],[B]]=two(),th=pick(['stamps','marbles','beads']),[n,d]=pick([[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[3,7],[5,8]]),U=rnd(8,90),tot=Math.random()<.6,given=tot?(n+d)*U:(d-n)*U,ans=d*U;
+  return bmQ({key:'bc'+n+d+U+tot,ask:`${A} has ${n}/${d} as many ${th} as ${B}. ${tot?`They have ${NM(given)} ${th} altogether.`:`${B} has ${NM(given)} more ${th} than ${A}.`} How many ${th} does <b>${B}</b> have?`,
+    rows:[{n:A,u:n,x:0},{n:B,u:d,x:0}],E:0,g:{t:tot?'total':'diff',v:given},askRow:1,answer:ans,alab:B,
+    opts:[gOpts(A).total,gOpts(A).diff,`Only ${A}'s bar`],gAns:tot?gOpts(A).total:gOpts(A).diff,
+    tail:U2=>`${B}: ${d} × ${NM(U2)} = <b>${NM(ans)}</b>.`,
+    hint:`"${n}/${d} as many" means ${A} gets ${n} units when ${B} gets ${d} units.`,review:'Fraction as many',ansText:NM(ans)})
+}
+const BMLV=[
+ Object.assign(L5('times','Times as many','3 times as many, with a total',[bTimes]),{n:6}),
+ Object.assign(L5('more','More than, fewer than','The extra piece',[bMore]),{n:6}),
+ Object.assign(L5('mixed','Units plus extra','Twice as many and 20 more',[bTimesMore,bThree]),{n:6}),
+ Object.assign(L5('fbar','Fraction bars','Spent 3/5, had $36 left',[bFrac,bFracCmp]),{n:6}),
+ Object.assign(MIX('Model mix'),{n:6})];
+
+/* bar model drawing and play */
+function bmUnit(q,m){const g=q.g;if(g.t==='part')return g.v/(g.b-g.a);
+  if(g.t==='total'){const su=m.reduce((s,r)=>s+r.u,0),sx=m.reduce((s,r)=>s+r.x,0);return(g.v-sx*q.E)/su}
+  const lens=m.map(r=>r.u),i=lens.indexOf(Math.max(...lens)),j=lens.indexOf(Math.min(...lens));return(g.v-(m[i].x-m[j].x)*q.E)/(m[i].u-m[j].u)}
+function bmSVG(q,m,st,U){
+  const ex=.6,len=r=>r.u+(r.x>0?ex:0),mx=Math.max(...m.map(len),1),uw=Math.min(54,250/mx),L=86,H=32,gp=22,top=st>=2&&q.g.t==='diff'?30:12;
+  const Wd=L+mx*uw+(st>=2&&q.g.t==='total'?120:40),Ht=top+m.length*(H+gp)+(st>=2&&q.g.t==='part'?34:0);let s='';
+  m.forEach((r,i)=>{const y=top+i*(H+gp),fill=BMC[i%3];
+    s+=`<text x="${L-10}" y="${y+H/2+5}" text-anchor="end" class="bmt">${esc(r.n)}</text>`;
+    for(let k=0;k<r.u;k++){const x=L+k*uw;s+=`<rect x="${x}" y="${y}" width="${uw}" height="${H}" rx="3" fill="${fill}" class="bmr"/>`;if(st>=4)s+=`<text x="${x+uw/2}" y="${y+H/2+5}" text-anchor="middle" class="bmv">${uw>40?NM(U):''}</text>`}
+    if(r.x>0){const x=L+r.u*uw;s+=`<rect x="${x}" y="${y}" width="${uw*ex}" height="${H}" rx="3" fill="url(#bmh)" class="bmr"/>${st>=2?`<text x="${x+uw*ex/2}" y="${y-5}" text-anchor="middle" class="bms">${q.E}</text>`:''}`}
+    if(r.x<0){const x=L+r.u*uw-uw*ex;s+=`<rect x="${x}" y="${y}" width="${uw*ex}" height="${H}" fill="var(--card)" stroke="var(--ink)" stroke-dasharray="4 3" stroke-width="2"/>${st>=2?`<text x="${x+uw*ex/2}" y="${y-5}" text-anchor="middle" class="bms">−${q.E}</text>`:''}`}
+    if(st>=2&&i===q.askRow)s+=`<text x="${L+len(r)*uw+(r.x<0?-uw*ex:0)+8}" y="${y+H/2+6}" class="bmq">?</text>`});
+  if(st>=2){const g=q.g,lab=(q.money?'$':'')+NM(g.v);
+    if(g.t==='total'){const x=L+mx*uw+26,y1=top,y2=top+m.length*(H+gp)-gp;s+=`<path d="M${x},${y1} q8,0 8,8 v${(y2-y1)/2-12} l6,4 l-6,4 v${(y2-y1)/2-12} q0,8 -8,8" class="bmb"/><text x="${x+18}" y="${(y1+y2)/2+5}" class="bms">${lab}</text>`}
+    if(g.t==='diff'){const e=m.map(r=>L+r.u*uw+(r.x>0?ex*uw:r.x<0?-ex*uw:0)),i=e.indexOf(Math.max(...e)),x1=Math.min(...e),x2=e[i],y=top+i*(H+gp)-6;s+=`<path d="M${x1},${y} q0,-8 8,-8 h${(x2-x1)/2-14} l6,-6 l6,6 h${(x2-x1)/2-14} q8,0 8,8" class="bmb"/><text x="${(x1+x2)/2}" y="${y-18}" text-anchor="middle" class="bms">${lab}</text>`;}
+    if(g.t==='part'){const x1=L+g.a*uw,x2=L+g.b*uw,y=top+H+6;s+=`<path d="M${x1},${y} q0,8 8,8 h${(x2-x1)/2-14} l6,6 l6,-6 h${(x2-x1)/2-14} q8,0 8,-8" class="bmb"/><text x="${(x1+x2)/2}" y="${y+30}" text-anchor="middle" class="bms">${lab}</text>`}}
+  return`<svg class="bmsvg" viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="Bar model"><defs><pattern id="bmh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--dc)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--accInk)" stroke-width="3"/></pattern></defs>${s}</svg>`
+}
+function bmInit(q){G.bm={st:1,m:q.rows.map(r=>({n:r.n,u:1,x:0})),mw:false,gw:false,alt:false}}
+function bmUI(q){
+  const b=G.bm,showM=b.st===1?b.m:b.use;let h=`<div class="bmbox">${bmSVG(q,showM,b.st,b.U)}</div>`;
+  if(b.st===1){h+=`<p class="lab">Step 1 of 3: build the model. How many units does each bar need?</p><div class="bmctl">${b.m.map((r,i)=>`<div class="bmrow"><b>${esc(r.n)}</b><span class="bmstep"><button class="rbtn sm" data-bmr="${i}" data-d="-1" aria-label="Fewer units for ${esc(r.n)}">−</button><output>${r.u}</output><button class="rbtn sm" data-bmr="${i}" data-d="1" aria-label="More units for ${esc(r.n)}">+</button></span>${q.E?`<span class="chips bmx">${[[0,'No extra'],[1,'+ extra'],[-1,'− less']].map(([v,t])=>`<button class="chip${r.x===v?' on':''}" data-bmx="${i}" data-v="${v}">${t}</button>`).join('')}</span>`:''}</div>`).join('')}</div><div class="row"><button class="go" id="bmcheck">Check my model</button></div>`}
+  else{h+=`<div class="fb ${b.mw?'bad':'good'} bmmsg">${b.mw?`Not quite. This is the model to use: ${q.rows.map(r=>`${esc(r.n)} ${r.u} unit${r.u>1?'s':''}${r.x>0?' + the extra':''}`).join(', ')}.`:`${b.alt?'That model works too.':'Great model!'}`}</div>`;
+    if(b.st===2)h+=`<p class="lab">Step 2 of 3: where does <b>${q.money?'$':''}${NM(q.g.v)}</b> go in the model?</p><div class="opts">${b.o.map((s,i)=>`<button class="opt" data-bmg="${i}"><kbd>${i+1}</kbd>${esc(s)}</button>`).join('')}</div>`;
+    else{h+=b.gw?`<div class="fb bad bmmsg">${q.money?'$':''}${NM(q.g.v)} is <b>${esc((t=>t[0].toLowerCase()+t.slice(1))(q.gAns.replace(/^Only /,'')))}</b>. Look at the brace in the model.</div>`:'';
+      h+=`<p class="lab">Step 3 of 3: work it out</p><form class="tf3" id="tf" style="grid-template-columns:repeat(2,minmax(0,1fr))"><label class="bmin"><span>1 unit =</span><input class="tin" id="bu" inputmode="decimal" autocomplete="off"></label><label class="bmin"><span>${esc(q.alab)} =</span><input class="tin" id="ba" inputmode="decimal" autocomplete="off"></label><button class="go" style="grid-column:1/-1">Check</button></form>`}}
+  return h}
+function bmDraw(){const q=G.qs[G.i];$('#ans').innerHTML=bmUI(q);const f=$('#bu');if(f)f.focus({preventScroll:true})}
+const bmSame=(a,b)=>a.every((r,i)=>r.u===b[i].u&&r.x===b[i].x);
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-bmr],[data-bmx],#bmcheck,[data-bmg]');if(!t||!G||!G.bm||G.done)return;const q=G.qs[G.i],b=G.bm;if(q.kind!=='bar')return;
+  if(t.dataset.bmr!==undefined&&b.st===1){const r=b.m[+t.dataset.bmr];r.u=Math.max(1,Math.min(10,r.u+ +t.dataset.d));sfx.tap&&sfx.tap();bmDraw();return}
+  if(t.dataset.bmx!==undefined&&b.st===1){b.m[+t.dataset.bmx].x=+t.dataset.v;bmDraw();return}
+  if(t.id==='bmcheck'&&b.st===1){const okC=bmSame(b.m,q.rows),okA=q.alt&&bmSame(b.m,q.alt);b.mw=!(okC||okA);b.alt=!!okA&&!okC;b.use=b.alt?q.alt:q.rows;b.U=bmUnit(q,b.use);b.st=2;b.o=shuffle(q.opts.slice());b.mw?sfx.no():sfx.ok();bmDraw();return}
+  if(t.dataset.bmg!==undefined&&b.st===2){b.gw=b.o[+t.dataset.bmg]!==q.gAns;b.gw?sfx.no():sfx.ok();b.st=3;bmDraw()}});
+function bmSubmit(q){const b=G.bm,u=num($('#bu').value),a=num($('#ba').value);if(u===null||a===null)return null;
+  const okU=Math.abs(u-b.U)<1e-6,ok=Math.abs(a-q.answer)<1e-6;$('#bu').classList.add(okU?'right':'wrong');$('#ba').classList.add(ok?'right':'wrong');$$('#tf input,#tf button').forEach(x=>x.disabled=true);
+  q.pts=20-(b.mw?6:0)-(b.gw?4:0);b.st=4;$('.bmbox').innerHTML=bmSVG(q,b.use,4,b.U);
+  const g=q.g,M=q.money?'$':'',su=b.use.reduce((s,r)=>s+r.u,0),sx=b.use.reduce((s,r)=>s+r.x,0);
+  let st;if(g.t==='part')st=`${g.b-g.a} unit${g.b-g.a>1?'s':''} = ${M}${NM(g.v)}, so 1 unit = ${M}${NM(g.v)} ÷ ${g.b-g.a} = ${M}${NM(b.U)}.`;
+  else if(g.t==='total')st=sx?`Take ${sx>0?'away':'back'} the extra first: ${NM(g.v)} ${sx>0?'−':'+'} ${NM(Math.abs(sx)*q.E)} = ${NM(g.v-sx*q.E)}. That is ${su} equal units, so 1 unit = ${NM(g.v-sx*q.E)} ÷ ${su} = ${NM(b.U)}.`:`${su} units = ${NM(g.v)}, so 1 unit = ${NM(g.v)} ÷ ${su} = ${NM(b.U)}.`;
+  else{const us=b.use.map(r=>r.u),d=Math.max(...us)-Math.min(...us);st=`The gap is ${d} unit${d>1?'s':''} = ${NM(g.v)}, so 1 unit = ${NM(g.v)} ÷ ${d} = ${NM(b.U)}.`}
+  q.explain=`${st}<br>${q.tail(b.U,b.alt)}${b.mw||b.gw?`<br><i>Fewer points this time: a right model and the right place for the number, first time, earn the full 20.</i>`:''}`;
+  if(!okU&&ok)q.explain=`Your answer is right, but 1 unit is ${M}${NM(b.U)}. `+q.explain;
+  return ok}
+const bmLearn=()=>`<div class="card"><h1>Draw it before you solve it</h1><p class="lead">A bar model turns a story into a picture. Once the picture is right, the sum almost writes itself.</p>
+<ol class="bml"><li><b>Find the smallest person.</b> Give them 1 unit.</li><li><b>Build the others from it.</b> "3 times as many" is 3 units. "20 more" is the same bar plus an extra piece.</li><li><b>Place the number.</b> Is it the total (all bars), the gap (the difference) or one part?</li><li><b>Find 1 unit</b>, then the answer.</li></ol>
+<div class="bmbox">${bmSVG({E:24,g:{t:'total',v:180},askRow:0},[{n:'Ben',u:1,x:0},{n:'Kim',u:1,x:1}],2,0)}</div><p class="lead">Kim has 24 more than Ben. Together they have 180. Take away the extra: 180 − 24 = 156. That is 2 equal units, so 1 unit = 78. Ben has <b>78</b>.</p>
+<div class="bmbox">${bmSVG({E:0,g:{t:'diff',v:1350},askRow:1},[{n:'Lucy',u:1,x:0},{n:'Steven',u:6,x:0}],2,0)}</div><p class="lead">Steven has 6 times as many stamps as Lucy, and 1,350 more. The gap is 5 units, so 1 unit = 270. Steven has 6 × 270 = <b>1,620</b>.</p>
+<p class="lead">In the game you must build the model first. A right model first time earns the full 20 points.</p></div>`;
+
+/* ===== Challenge levels: exam-style Section A/B questions, 3x points and star bonuses ===== */
+const CHB=[0,50,100,200];/* bonus coins for reaching 1, 2, 3 stars the first time */
+const CH=(name,ex,gens)=>({id:'chal',name,ex,ch:true,gens:gens.map(g=>()=>{const q=g();q.pts=30;return q})});
+const xperms=a=>a.length<2?[a]:a.flatMap((x,i)=>xperms([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
+const C30=o=>numQ(o);
+
+/* Number Mountain */
+function xRange(){const u=pick([10,100,1000]),X=rnd(u===1000?3:12,u===1000?95:950)*u+(u===10?rnd(1,9)*1000:0),big=Math.random()<.5,ans=big?X+u/2-1:X-u/2,nm=u===10?'ten':u===100?'hundred':'thousand';
+  return C30({key:'xr'+X+u+big,ask:`A whole number rounded to the nearest ${nm} is ${NM(X)}. What is the <b>${big?'greatest':'smallest'}</b> possible number?`,answer:ans,
+    explain:`Numbers from ${NM(X-u/2)} to ${NM(X+u/2-1)} round to ${NM(X)}. (${NM(X+u/2)} would round up to ${NM(X+u)}.)<br>The ${big?'greatest':'smallest'} is <b>${NM(ans)}</b>.`,hint:`Halfway is ${u/2}. Numbers ${u/2} below round up; numbers ${u/2} above round up to the next ${nm}.`,review:'Rounding range'})}
+function xBoth(){const X=rnd(12,98)*100,big=Math.random()<.5,ans=big?X+4:X-5;
+  return C30({key:'xb'+X+big,ask:`What is the <b>${big?'largest':'smallest'}</b> whole number that rounds to ${NM(X)} when rounded to the nearest 10 <b>and</b> to the nearest 100?`,answer:ans,
+    explain:`Nearest 10: the number must be from ${NM(X-5)} to ${NM(X+4)}.<br>Nearest 100: from ${NM(X-50)} to ${NM(X+49)}.<br>Both rules: ${NM(X-5)} to ${NM(X+4)}. The ${big?'largest':'smallest'} is <b>${NM(ans)}</b>.`,hint:'Work out the range for each rounding, then find where they overlap.',review:'Round two ways'})}
+function xDigits(){let ds,cands,ans,w;for(let t=0;t<50;t++){ds=shuffle([0,1,2,3,4,5,6,7,8,9]).slice(0,5);w=pick([['smallest','even'],['greatest','odd'],['greatest','even'],['smallest','odd']]);
+    cands=xperms(ds).filter(p=>p[0]!==0).map(p=>+p.join('')).filter(n=>n%2===(w[1]==='even'?0:1));if(cands.length)break}
+  ans=w[0]==='smallest'?Math.min(...cands):Math.max(...cands);
+  return C30({key:'xd'+ds.join('')+w,ask:`Use <b>all</b> the digits ${ds.join(', ')} once each. What is the ${w[0]} 5-digit ${w[1]} number you can make?`,answer:ans,
+    explain:`The ones digit must be ${w[1]}${ds.includes(0)&&w[0]==='smallest'?', and 0 cannot be the first digit':''}. Put the ${w[0]==='smallest'?'smallest':'biggest'} digits in the highest places and choose the best ${w[1]} digit for the ones place.<br>Answer: <b>${NM(ans)}</b>.`,hint:`Decide the ones digit first (it must be ${w[1]}), then arrange the rest.`,review:'Make a number from digits'})}
+function xDiff(){const k=rnd(3,4),m=k+1,gE=Math.random()<.5,sO=Math.random()<.5,G=Math.pow(10,k)-(gE?2:1),Sm=Math.pow(10,m-1)+(sO?1:0);
+  return C30({key:'xf'+k+gE+sO,ask:`Find the difference between the greatest ${k}-digit ${gE?'even':'odd'} number and the smallest ${m}-digit ${sO?'odd':'even'} number.`,answer:Sm-G,
+    explain:`Greatest ${k}-digit ${gE?'even':'odd'}: ${NM(G)}. Smallest ${m}-digit ${sO?'odd':'even'}: ${NM(Sm)}.<br>${NM(Sm)} − ${NM(G)} = <b>${Sm-G}</b>.`,hint:'Write both numbers out first. They are very close together!',review:'Greatest and smallest'})}
+function xTens(){const v=rnd(0,1);if(v===0){const n=rnd(10,99)*1000+rnd(0,9)*100,ans=n/10;
+    return C30({key:'xt'+n,ask:`How many tens are there in ${NM(n)}?`,answer:ans,explain:`${NM(n)} ÷ 10 = <b>${NM(ans)}</b>. (Not just the digit in the tens place!)`,hint:'How many groups of 10 make the whole number?',review:'Tens in a number'})}
+  const a=rnd(20,900),b=rnd(20,900),ans=a*10+b*100;
+  return C30({key:'xh'+a+b,ask:`What is ${a} tens + ${b} hundreds?`,answer:ans,explain:`${a} tens = ${NM(a*10)}. ${b} hundreds = ${NM(b*100)}.<br>${NM(a*10)} + ${NM(b*100)} = <b>${NM(ans)}</b>.`,hint:'Change each part to an ordinary number first.',review:'Tens and hundreds'})}
+
+/* Factor Garden */
+const nFac=n=>{let c=0;for(let i=1;i<=n;i++)if(n%i===0)c++;return c},sFac=n=>{let s=0;for(let i=1;i<=n;i++)if(n%i===0)s+=i;return s};
+function yFew(){const k=pick([3,4,5,6,8,9,10,12]);let n=1;while(nFac(n)!==k)n++;
+  return C30({key:'yk'+k,ask:`What is the <b>smallest</b> number that has exactly ${k} factors?`,answer:n,explain:`Check 1, 2, 3, … and count factors. The first with ${k} factors is <b>${n}</b>: ${list(FAC(n))}.`,hint:'Count the factors of small numbers one by one. Square numbers have an odd number of factors.',review:`Exactly ${k} factors`})}
+function yNthCM(){const[a,b]=pick([[6,9],[4,6],[3,4],[6,8],[4,10],[6,15],[8,12],[9,12]]),n=rnd(2,5),L=lcm(a,b),ord=['','1st','2nd','3rd','4th','5th'][n];
+  return C30({key:'yn'+a+b+n,ask:`What is the ${ord} common multiple of ${a} and ${b}?`,answer:n*L,explain:`The first common multiple is ${L}. Every common multiple is a multiple of ${L}: ${list(Array.from({length:n},(_,i)=>(i+1)*L))}.<br>The ${ord} is <b>${n*L}</b>.`,hint:`Find the first number in both times tables, then keep adding it.`,review:'Nth common multiple'})}
+function ySum(){if(Math.random()<.5){const n=pick([16,18,20,24,28,30,32,36,40,45,48,50]);
+    return C30({key:'ys'+n,ask:`What is the sum of all the factors of ${n}?`,answer:sFac(n),explain:`Factors of ${n}: ${list(FAC(n))}.<br>Sum: <b>${sFac(n)}</b>.`,hint:'List the factor pairs so you do not miss any.',review:'Sum of factors'})}
+  const[n,k]=pick([[45,3],[12,4],[20,6],[18,3],[16,31],[28,4],[30,9],[24,5]].filter(([n,k])=>sFac(n)%k===0)),ans=sFac(n)/k;
+  return C30({key:'yp'+n+k,ask:`The product of a number and ${k} is the sum of all the factors of ${n}. What is the number?`,answer:ans,explain:`Factors of ${n}: ${list(FAC(n))}, which add up to ${sFac(n)}.<br>? × ${k} = ${sFac(n)}, so ? = ${sFac(n)} ÷ ${k} = <b>${ans}</b>.`,hint:`First add up all the factors of ${n}.`,review:'Product and factor sum'})}
+function yAge(){let a,b,lo,c;do{a=pick([3,4,5,6]);b=pick([5,7,9].filter(x=>x!==a));lo=rnd(2,6)*10;c=[];for(let x=lo;x<lo+30;x++)if(x%a===0&&(x+1)%b===0)c.push(x)}while(c.length!==1);
+  return C30({key:'ya'+a+b+lo,ask:`Uncle Tan's age is a multiple of ${a}. Next year, his age will be a multiple of ${b}. He is between ${lo} and ${lo+30} years old. How old is he now?`,answer:c[0],
+    explain:`Multiples of ${a} between ${lo} and ${lo+30}: ${list(Array.from({length:30},(_,i)=>lo+i).filter(x=>x%a===0))}.<br>Add 1 to each and check for a multiple of ${b}: only ${c[0]} + 1 = ${c[0]+1} works. He is <b>${c[0]}</b>.`,hint:`List the multiples of ${a} in the range, then add 1 to each.`,review:'Age riddle'})}
+function yBoth(){const k=pick([6,8,9,12,15,18]),w=[2,3,k*2,k*3,Math.max(1,k/3)].filter(x=>x!==k&&Number.isInteger(x));
+  return Object.assign(mcq({key:'yb'+k,ask:`Which number is both a factor <b>and</b> a multiple of ${k}?`,answer:String(k),wrong:w.map(String),explain:`A factor of ${k} is at most ${k}. A multiple of ${k} is at least ${k}. Only <b>${k}</b> itself is both.`,hint:'Factors are small, multiples are big. Where do they meet?',review:'Factor and multiple'}),{pts:30})}
+
+/* Column Castle */
+function zPack(){const d=rnd(4,9),n=rnd(1200,9800),q=Math.floor(n/d),r=n%d;if(!r)return zPack();const up=Math.random()<.5,ans=up?q+1:q,it=pick([['eggs','trays'],['cupcakes','boxes'],['pupils','vans'],['oranges','bags']]);
+  return C30({key:'zp'+n+d+up,ask:up?`${NM(n)} ${it[0]} must all be packed. Each of the ${it[1]} holds ${d}. How many ${it[1]} are needed?`:`${NM(n)} ${it[0]} are packed into ${it[1]} of ${d}. How many ${it[1]} can be filled <b>completely</b>?`,answer:ans,
+    explain:`${NM(n)} ÷ ${d} = ${NM(q)} remainder ${r}.<br>${up?`The ${r} left over still need one more, so <b>${NM(ans)}</b>.`:`Only full ones count, so <b>${NM(ans)}</b>.`}`,hint:'Divide, then think: do the leftovers need one more, or are they ignored?',review:'Round up or down after dividing'})}
+function zSplit(){if(Math.random()<.5){const a=rnd(120,890),k=rnd(10,40)*1,m=rnd(1,4),big=a*(k+m);
+    return C30({key:'zs'+a+k+m,ask:`Fill in the box: ${NM(a)} × ${k} = ${NM(big)} − ▢`,answer:a*m,explain:`${NM(big)} = ${NM(a)} × ${k+m}. Taking away ${m} lot${m>1?'s':''} of ${NM(a)} leaves ${NM(a)} × ${k}.<br>▢ = ${NM(a)} × ${m} = <b>${NM(a*m)}</b>.`,hint:`${NM(big)} ÷ ${NM(a)} is how many lots of ${NM(a)}?`,review:'Missing number in a product'})}
+  const a=rnd(23,98),t=rnd(2,9)*10,o=rnd(1,9);
+  return C30({key:'zd'+a+t+o,ask:`${a} × ${t+o} = ${a} × ${o} + ${a} × ▢. What number goes in the box?`,answer:t,explain:`${t+o} = ${o} + ${t}, so ${a} × ${t+o} = ${a} × ${o} + ${a} × <b>${t}</b>.`,hint:`Split ${t+o} into tens and ones.`,review:'Split a multiplication'})}
+function zSame(){const c=pick([2,3,4]),b=rnd(2,4),q=rnd(300,3000),a=q*c;
+  return C30({key:'zm'+a+b+c,ask:`${NM(a)} × ${b} = ${b*c} × ▢. What number goes in the box?`,answer:q,explain:`${b*c} = ${b} × ${c}. To keep the product the same, the other number must be ${c} times smaller: ${NM(a)} ÷ ${c} = <b>${NM(q)}</b>.`,hint:`${b*c} is ${c} times as big as ${b}.`,review:'Same product'})}
+function zEst(){const a=rnd(11,99)*10+pick([1,2,3,4,6,7,8,9]),b=rnd(21,99),ra=Math.round(a/10)*10,rb=Math.round(b/10)*10,ex=a*b,es=ra*rb;if(b%10===5||a%10===5)return zEst();
+  return C30({key:'ze'+a+b,ask:`Ali estimated ${NM(a)} × ${b} by rounding each number to the nearest ten. What is the difference between his estimate and the exact answer?`,answer:Math.abs(es-ex),
+    explain:`Estimate: ${NM(ra)} × ${rb} = ${NM(es)}. Exact: ${NM(a)} × ${b} = ${NM(ex)}.<br>Difference: <b>${NM(Math.abs(es-ex))}</b>.`,hint:'Work out both the estimate and the exact answer, then subtract.',review:'Estimate vs exact'})}
+function zQuot(){const a=rnd(5,9),q=rnd(150,900),r=rnd(1,a-1),b=pick([4,5,6,7,8,9].filter(x=>x!==a)),n=a*q+r;
+  return C30({key:'zq'+a+q+r+b,ask:`When a number is divided by ${a}, the quotient is ${q} and the remainder is ${r}. What is the <b>quotient</b> when the same number is divided by ${b}?`,answer:Math.floor(n/b),
+    explain:`The number is ${q} × ${a} + ${r} = ${NM(n)}.<br>${NM(n)} ÷ ${b} = <b>${NM(Math.floor(n/b))}</b> remainder ${n%b}.`,hint:'Rebuild the number first: quotient × divisor + remainder.',review:'Quotient after dividing again'})}
+
+/* Fraction Bakery */
+function fParts(){const d=pick([2,3,4,5,6]),D=d*pick([2,3]),w=rnd(2,6),n=rnd(1,d-1),ans=(w*d+n)*(D/d),nm=({4:'quarters',6:'sixths',8:'eighths',9:'ninths',10:'tenths',12:'twelfths'})[D];
+  if(!nm)return fParts();
+  return C30({key:'fp'+w+n+d+D,ask:`How many ${nm} are there in ${txtH(`${w} ${n}/${d}`)}?`,answer:ans,explain:`${txtH(`${w} ${n}/${d}`)} = ${txtH(`${w*d+n}/${d}`)} = ${txtH(`${ans}/${D}`)} (multiply top and bottom by ${D/d}).<br>So there are <b>${ans}</b> ${nm}.`,hint:`Change it to an improper fraction, then to ${nm}.`,review:'Count the parts'})}
+function fBox(){const d=pick([5,6,8,9,10,12]),w=rnd(7,15),n=rnd(1,d-1),k=rnd(1,3),W2=w-k,ans=k*d+n;
+  return C30({key:'fb'+w+n+d+k,ask:`Find the missing number: ${txtH(`${w} ${n}/${d}`)} = ${W2} + ?/${d}`,answer:ans,explain:`Take ${k} whole${k>1?'s':''} out and turn ${k>1?'them':'it'} into ${d}ths: ${k} = ${txtH(`${k*d}/${d}`)}.<br>${txtH(`${k*d}/${d}`)} + ${txtH(`${n}/${d}`)} = ${txtH(`${ans}/${d}`)}, so the missing number is <b>${ans}</b>.`,hint:`${w} − ${W2} = ${k} whole${k>1?'s':''}. How many ${d}ths is that?`,review:'Wholes into parts'})}
+function fOrder(){const D=pick([6,8,12]),dd=[2,3,4,6,8,12].filter(x=>D%x===0&&x>1);let vals=[];const seen=new Set();
+  while(vals.length<4){const d=pick(dd),v=rnd(d+1,4*d-1);const k=v*(D/d);if(seen.has(k))continue;seen.add(k);vals.push({d,v,k})}
+  const fmt=o=>{const g=gcd(o.v,o.d),v=o.v/g,d=o.d/g;return Math.random()<.5||v%d===0?`${v}/${d}`:`${Math.floor(v/d)} ${v%d}/${d}`};vals.forEach(o=>o.s=fmt(o));const big=Math.random()<.5,t=vals.reduce((a,b)=>(big?b.k>a.k:b.k<a.k)?b:a);
+  return Object.assign(mcqF({key:'fo'+vals.map(o=>o.k).join()+big,ask:`Which is the <b>${big?'greatest':'smallest'}</b>?`,answer:t.s,wrong:vals.filter(o=>o!==t).map(o=>o.s),explain:`Change them all to ${D}ths: ${vals.map(o=>`${txtH(o.s)} = ${txtH(o.k+'/'+D)}`).join(', ')}.<br>The ${big?'greatest':'smallest'} is <b>${txtH(t.s)}</b>.`,hint:`Write every fraction as ${D}ths, then compare the top numbers.`,review:'Compare mixed and improper fractions'}),{pts:30})}
+function fMoney(){const D=pick([5,6,7,8,9,10]),a=rnd(1,D-3),b=rnd(1,D-a-1),r=D-a-b,u=rnd(2,12),[P,pr]=pick(PEOPLE),it=pick(['a book','a toy','a cap']),askA=Math.random()<.6;
+  const fa=(()=>{const g=gcd(a,D);return`${a/g}/${D/g}`})(),fb=(()=>{const g=gcd(b,D);return`${b/g}/${D/g}`})();
+  return C30({key:'fm'+D+a+b+u,ask:`${P} spent ${txtH(fa)} of ${pr==='she'?'her':'his'} money on ${it} and ${txtH(fb)} of it on lunch. ${pr==='she'?'She':'He'} saved the rest, which was $${r*u}. How much did ${P} spend on ${askA?it:'lunch'}?`,answer:(askA?a:b)*u,ansText:'$'+(askA?a:b)*u,
+    explain:`Use ${D} units for all the money. ${it[0].toUpperCase()+it.slice(1)}: ${a} units. Lunch: ${b} units. Saved: ${D} − ${a} − ${b} = ${r} units.<br>${r} units = $${r*u}, so 1 unit = $${u}.<br>${askA?it[0].toUpperCase()+it.slice(1):'Lunch'}: ${askA?a:b} × $${u} = <b>$${(askA?a:b)*u}</b>.`,hint:`Cut the money into ${D} equal units.`,review:'Fractions of money'})}
+function fRemain(){const n1=pick([2,3,4]),n2=pick([2,3,4]),u=rnd(2,8),T=n1*n2*u,a=T/n1,rest=T-a,b=rest/n2,left=rest-b,th=pick(['cookies','stickers','marbles']);
+  return C30({key:'fr'+n1+n2+u,ask:`Mei had ${T} ${th}. She gave 1/${n1} of them to her brother and 1/${n2} of the <b>remaining</b> ${th} to her sister. How many ${th} did she have left?`,answer:left,
+    explain:`Brother: ${T} ÷ ${n1} = ${a}. Remaining: ${T} − ${a} = ${rest}.<br>Sister: ${rest} ÷ ${n2} = ${b}. Left: ${rest} − ${b} = <b>${left}</b>.`,hint:'"Of the remaining" means work out what is left first.',review:'Fraction of the remainder'})}
+
+/* Shape Studio */
+const XSV=(w,h,b)=>`<svg viewBox="0 0 ${w} ${h}" class="geo" role="img" aria-label="Figure" style="max-width:${w}px;width:100%;height:auto;display:block;margin:auto"><g fill="none" stroke="currentColor" stroke-width="2.5">${b}</g></svg>`;
+const XT=(x,y,s,a='middle')=>`<text x="${x}" y="${y}" fill="currentColor" stroke="none" font-size="15" font-weight="700" text-anchor="${a}">${s}</text>`;
+function sComp(){const s=rnd(8,18),ex=rnd(8,16),h=rnd(6,14),L=s+ex,x0=40,y0=24;
+  const fig=()=>XSV(x0+L*7+110,y0+(s+h)*7+50,`<rect x="${x0}" y="${y0}" width="${s*7}" height="${s*7}"/><rect x="${x0}" y="${y0+s*7}" width="${L*7}" height="${h*7}"/>${XT(x0-8,y0+4,'A','end')}${XT(x0+s*7+8,y0+4,'B','start')}${XT(x0+s*7-6,y0+s*7+18,'C','end')}${XT(x0+L*7+8,y0+s*7+4,'D','start')}${XT(x0+L*7+8,y0+(s+h)*7+4,'E','start')}${XT(x0-8,y0+(s+h)*7+4,'F','end')}${XT(x0+s*7+ex*3.5,y0+s*7-8,ex+' cm')}${XT(x0+L*7+30,y0+s*7+h*3.5+5,h+' cm','start')}${XT(x0+L*3.5,y0+(s+h)*7+24,(L)+' cm')}`);
+  return C30({key:'sc'+s+ex+h,ask:`The figure is made up of a square and a rectangle. Find the length of AF.`,fig,answer:s+h,unit:'cm',ansText:(s+h)+' cm',
+    explain:`FE = ${L} cm, and CD = ${ex} cm, so the square's side is ${L} − ${ex} = ${s} cm.<br>AF = square side + rectangle height = ${s} + ${h} = <b>${s+h} cm</b>.`,hint:'The bottom length minus the part sticking out gives the side of the square.',review:'Square and rectangle'})}
+function sSix(){const n=rnd(3,6),w=rnd(3,8),L=n*w,H=w+L,k=Math.min(14,190/L),x0=20,y0=16;
+  let b=`<rect x="${x0}" y="${y0}" width="${L*k}" height="${w*k}"/>`;for(let i=0;i<n;i++)b+=`<rect x="${x0+i*w*k}" y="${y0+w*k}" width="${w*k}" height="${L*k}"/>`;
+  b+=`<path d="M${x0+L*k+14},${y0} v${H*k}" stroke-dasharray="4 3"/>${XT(x0+L*k+20,y0+H*k/2+5,H+' cm','start')}`;
+  return C30({key:'s6'+n+w,ask:`The figure is made up of ${n+1} identical rectangles. Find the <b>length</b> of each rectangle.`,fig:()=>XSV(x0+L*k+80,y0+H*k+20,b),answer:L,unit:'cm',ansText:L+' cm',
+    explain:`The top rectangle's length is as long as ${n} widths, so 1 length = ${n} widths.<br>The height is 1 width + 1 length = ${n+1} widths = ${H} cm, so 1 width = ${w} cm.<br>Length = ${n} × ${w} = <b>${L} cm</b>.`,hint:`How many widths fit along the top rectangle?`,review:'Identical rectangles'})}
+function sClock(){const h=rnd(1,11),m=pick([0,0,30]);if(m===30&&h>=11)return sClock();const ang=m?Math.abs(30*h+15-180):Math.min(30*h,360-30*h),a2=m?Math.min(ang,360-ang):ang;
+  return C30({key:'ck'+h+m,ask:`What is the <b>smaller</b> angle between the hour hand and the minute hand at ${h}:${m?'30':'00'}?`,answer:a2,unit:'°',ansText:a2+'°',
+    explain:m?`At ${h}:30 the minute hand points at 6 and the hour hand is halfway between ${h} and ${h+1}. Each hour mark is 30°, each half is 15°. The gap is <b>${a2}°</b>.`:`Each hour mark is 360° ÷ 12 = 30°. From 12 to ${h} is ${h} × 30° = ${30*h}°${30*h>180?`, so the smaller angle is 360° − ${30*h}° = ${a2}°`:''}. Answer: <b>${a2}°</b>.`,hint:'The 12 marks on a clock split 360° into equal parts of 30°.',review:'Clock angles'})}
+function sPeri(){const l=rnd(6,20),w=rnd(2,l-2);if((l+w)%2)return sPeri();const s=(l+w)/2;
+  return C30({key:'sp'+l+w,ask:`A rectangle measures ${l} cm by ${w} cm. A square has the same perimeter as the rectangle. What is the area of the square?`,answer:s*s,unit:'cm²',ansText:s*s+' cm²',
+    explain:`Rectangle perimeter: 2 × (${l} + ${w}) = ${2*(l+w)} cm.<br>Square side: ${2*(l+w)} ÷ 4 = ${s} cm. Area: ${s} × ${s} = <b>${s*s} cm²</b>.`,hint:'Find the perimeter first, then the side of the square.',review:'Same perimeter, find area'})}
+
+/* Graph Town */
+function gMost(){const D=lineData(),{labels,vals,long,step}=D;if(D.temp)return gMost();const fig=()=>lineSVG(labels,vals,step,D.title,D.yl),s=[...vals].sort((a,b)=>a-b);if(new Set(vals).size<vals.length)return gMost();const v=rnd(0,2);
+  if(v===0)return C30({key:'gm'+vals,ask:`Find the difference between the greatest number of ${D.what} and the <b>second least</b> number of ${D.what}.`,fig,answer:s[s.length-1]-s[1],explain:`Greatest: ${s[s.length-1]}. In order from least: ${s.join(', ')}, so the second least is ${s[1]}.<br>${s[s.length-1]} − ${s[1]} = <b>${s[s.length-1]-s[1]}</b>.`,hint:'Write all the values in order first.',review:'Greatest and second least'});
+  if(v===1){const t=vals.reduce((a,b)=>a+b,0);return C30({key:'gt'+vals,ask:`How many ${D.what} were there altogether over the whole graph?`,fig,answer:t,explain:`Read every point: ${vals.join(' + ')} = <b>${NM(t)}</b>.`,hint:`Each grid line is worth ${step}.`,review:'Total from a line graph'})}
+  return gMost2(D,fig)}
+function gMost2(D,fig){const{vals,long}=D,i=rnd(0,vals.length-1),j=pick(vals.map((_,k)=>k).filter(k=>k!==i)),d=Math.abs(vals[i]-vals[j]),mo=vals[i]>vals[j];
+  return C30({key:'gd'+vals+i+j,ask:`How many ${mo?'more':'fewer'} ${D.what} were there on ${long[i]} than on ${long[j]}? Then multiply your answer by 3.`,fig,answer:d*3,explain:`${long[i]}: ${vals[i]}. ${long[j]}: ${vals[j]}. Difference: ${d}.<br>${d} × 3 = <b>${d*3}</b>.`,hint:'Two steps: subtract, then multiply.',review:'Two-step graph question'})}
+function gLeft(){const st=rnd(8,10)*100,vals=[st];for(let i=1;i<8;i++)vals.push(Math.max(100,vals[i-1]-pick([0,50,100,100,150,200])));const labels=['2 pm','3 pm','4 pm','5 pm','6 pm','7 pm','8 pm','9 pm'],step=100;
+  const fig=()=>lineSVG(labels,vals,step,'Ice-cream cones left','Number of cones'),a=rnd(0,3),b=rnd(a+2,7);if(vals[a]===vals[b])return gLeft();
+  return C30({key:'gl'+vals+a+b,ask:`The graph shows the number of ice-cream cones <b>left</b> in a shop. How many cones were <b>sold</b> between ${labels[a]} and ${labels[b]}?`,fig,answer:vals[a]-vals[b],
+    explain:`This graph shows what is left, not what was sold. At ${labels[a]}: ${vals[a]} left. At ${labels[b]}: ${vals[b]} left.<br>Sold: ${vals[a]} − ${vals[b]} = <b>${vals[a]-vals[b]}</b>. A flat part of the line means none were sold.`,hint:'Cones left goes down when cones are sold. Subtract the later value from the earlier one.',review:'Reading a "left" graph'})}
+function gZoo(){const Z='ABCDE'.split(''),tot=Z.map(()=>rnd(20,130)),enc=tot.map(t=>rnd(Math.ceil(t*.4),t-1)),pickZ=shuffle(Z.slice()).slice(0,3).sort(),notE=pickZ.reduce((s,z)=>{const i=Z.indexOf(z);return s+tot[i]-enc[i]},0);
+  const fig=()=>tableHTML(['Zoo','Total animals','Enclosed animals'],Z.map((z,i)=>[z,tot[i],enc[i]]));
+  return C30({key:'gz'+tot+enc,ask:`How many animals are <b>not</b> enclosed in zoos ${pickZ.slice(0,2).join(', ')} and ${pickZ[2]} altogether?`,fig,answer:notE,
+    explain:`Not enclosed = total − enclosed.<br>${pickZ.map(z=>{const i=Z.indexOf(z);return`Zoo ${z}: ${tot[i]} − ${enc[i]} = ${tot[i]-enc[i]}`}).join('<br>')}<br>Altogether: <b>${notE}</b>.`,hint:'For each zoo, subtract the enclosed animals from the total.',review:'Two-step table question'})}
+
+const CHL={round:CH('Challenge','Rounding ranges, digit puzzles',[xRange,xBoth,xDigits,xDiff,xTens]),
+ fm:CH('Challenge','Exactly 6 factors, age riddles',[yFew,yNthCM,ySum,yAge,yBoth]),
+ ops:CH('Challenge','Round up or down, missing numbers',[zPack,zSplit,zSame,zEst,zQuot]),
+ frac:CH('Challenge','Sixths in 3⅔, fractions of money',[fParts,fBox,fOrder,fMoney,fRemain]),
+ shape:CH('Challenge','Composite shapes, clock angles',[sComp,sSix,sClock,sPeri]),
+ data:CH('Challenge','Two-step graph and table questions',[gMost,gLeft,gZoo])};
+[[RLV,'round'],[FLV,'fm'],[OLV,'ops'],[FRLV,'frac'],[SHLV,'shape'],[GTLV,'data']].forEach(([LV,k])=>{const L=CHL[k];L.exH=txtH(L.ex);LV.splice(LV.findIndex(l=>l.mix),0,L)});
+
 const W={
   round:{name:'Number Mountain',topics:'Numbers to 100,000: place value, comparing, patterns, rounding and estimating',pic:mtnPic,levels:RLV,learn:roundLearn,init:roundInit,gen:roundQ,typeToggle:true},
   fm:{name:'Factor Garden',topics:'Factors, multiples, common factors, common multiples and word problems',pic:gardenPic,levels:FLV,learn:fmLearn,init:fmInit,gen:fmQ},
@@ -3800,6 +4225,8 @@ const W={
   egram:{name:'Grammar Grove',topics:'Tenses, subject–verb agreement, pronouns, prepositions and connectors',pic:engPics.egram,levels:ELV.egram,learn:eGramLearn,init:()=>drawTense(),gen:sgen(ELV.egram)},
   evocab:{name:'Word Workshop',topics:'Words in context, synonyms and antonyms, collective nouns, phrasal verbs, spelling',pic:engPics.evocab,levels:ELV.evocab,learn:eVocabLearn,init:()=>{},gen:sgen(ELV.evocab)},
   estory:{name:'Story Studio',topics:'Vivid phrases, story parts, STAR, FARTS and TTFL, the moral dilemma, sounds and senses',pic:xPics.estory,levels:ELV.estory,learn:eStoryLearn,init:()=>{},gen:sgen(ELV.estory)},
+  mmodel:{name:'Model Maker',topics:'Build the bar model first: times as many, more than, three people and fraction bars',levels:BMLV,learn:bmLearn,init:()=>{},gen:sgen(BMLV)},
+  mpeak:{name:'Problem Peak',topics:'Exam-style word problems: assume, excess and shortage, units, number clues, shop deals and patterns',levels:PPLV,learn:ppLearn,init:()=>{},gen:sgen(PPLV)},
   eoral:{name:'Oral Arena',topics:'Question types, PEEL, precise words, topic vocabulary, saying tricky words',pic:xPics.eoral,levels:ELV.eoral,learn:eOralLearn,init:()=>{},gen:sgen(ELV.eoral)},
   eedit:{name:'Editing Station',topics:'Spot and correct spelling, grammar and punctuation errors',pic:engPics.eedit,levels:ELV.eedit,learn:eEditLearn,init:()=>{},gen:sgen(ELV.eedit)},
   esynth:{name:'Sentence Lab',topics:'Synthesis and transformation: joining and rewriting sentences',pic:engPics.esynth,levels:ELV.esynth,learn:eSynthLearn,init:()=>{},gen:sgen(ELV.esynth)},
@@ -3817,7 +4244,7 @@ const mathPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" h
 const engPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><path d="M60,30 L150,40 L240,30 L240,110 L150,120 L60,110Z" fill="#fff" stroke="#14263a" stroke-width="3"/><path d="M150,40 L150,120" stroke="#14263a" stroke-width="3"/><text x="105" y="90" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#2f7fe0" text-anchor="middle">Aa</text><path d="M170,62 h50 M170,78 h50 M170,94 h36" stroke="#9aa5b1" stroke-width="5" stroke-linecap="round"/></svg>`;
 const chiPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" height="130" class="s-sky"/><rect x="105" y="14" width="90" height="102" rx="10" fill="#d62828"/><rect x="113" y="22" width="74" height="86" rx="6" fill="none" stroke="#ffd23f" stroke-width="2"/><text x="150" y="88" font-size="52" font-weight="700" fill="#ffd23f" text-anchor="middle">华</text></svg>`;
 const SUBJ={
-  math:{name:'Mathematics',lead:'Seven worlds covering the Primary 4 maths syllabus. Learn each topic, then take on the challenges.',note:'Topics follow the MOE 2021 Primary Mathematics syllabus for Primary 4.',worlds:['round','fm','ops','frac','dec','shape','data'],pic:mathPic},
+  math:{name:'Mathematics',lead:'Nine worlds covering the Primary 4 maths syllabus. Learn each topic, take on the challenges, then build bar models and climb Problem Peak.',note:'Topics follow the MOE 2021 Primary Mathematics syllabus for Primary 4.',worlds:['round','fm','ops','frac','dec','shape','data','mmodel','mpeak'],pic:mathPic},
   sci:{name:'Science',lead:'Five worlds with 3D models to explore, covering the Primary 4 science syllabus.',note:'Topics follow the MOE 2023 Primary Science syllabus for Primary 4.',worlds:['splant','sbody','smatter','slight','sheat'],pic:sciPic},
   eng:{name:'English',lead:'Eight skill worlds for Primary 4 English, including Grammar Cloze, Story Studio for composition and Oral Arena for the oral exam, plus an Exam Hall with harder questions in the style of school papers.',note:'Skills follow the MOE 2020 English Language syllabus and the Primary 4 paper formats.',worlds:['egram','ecloze','evocab','eedit','esynth','eread','estory','eoral','eexam'],pic:engPic},
   chi:{name:'Higher Chinese',sub:'高级华文',lead:'五个练习世界，加上更难的考试大厅。Five skill worlds plus an exam-level hall.',note:'内容参照小学华文课程《欢乐伙伴》四年级。Topics follow the MOE Primary Chinese (欢乐伙伴) Primary 4 curriculum.',worlds:['czi','cci','ccy','cju','cyd','cexam'],pic:chiPic}};
@@ -3825,7 +4252,7 @@ const SORDER=['math','sci','eng','chi'];let curSubj='math';
 /* pictures are separate files in assets/ */
 const IMG=(p,alt,w=600,h=260,ext='svg')=>`<img src="assets/${p}.${ext}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
 const PAINTED=new Set(Object.keys(W));/* world ids that have painted assets/worlds/<id>.webp */
-const TINT={round:'#4fa85a',fm:'#46ad4b',ops:'#5aa64f',frac:'#ff8a1f',dec:'#2f9be0',shape:'#ee9a78',data:'#46ad4b',splant:'#4fa85a',sbody:'#d19a52',smatter:'#2fa88a',slight:'#6a6fe0',sheat:'#ff8a1f',egram:'#4fa85a',ecloze:'#d19a52',evocab:'#46ad4b',eedit:'#d19a52',esynth:'#2fa88a',eread:'#d19a52',eexam:'#4fa85a',czi:'#46ad4b',cci:'#e85c9c',ccy:'#d4302b',cju:'#d19a52',cyd:'#e85c9c',cexam:'#d4302b',estory:'#d19a52',eoral:'#2f62e8'};
+const TINT={mmodel:'#2f9be0',mpeak:'#6a6fe0',round:'#4fa85a',fm:'#46ad4b',ops:'#5aa64f',frac:'#ff8a1f',dec:'#2f9be0',shape:'#ee9a78',data:'#46ad4b',splant:'#4fa85a',sbody:'#d19a52',smatter:'#2fa88a',slight:'#6a6fe0',sheat:'#ff8a1f',egram:'#4fa85a',ecloze:'#d19a52',evocab:'#46ad4b',eedit:'#d19a52',esynth:'#2fa88a',eread:'#d19a52',eexam:'#4fa85a',czi:'#46ad4b',cci:'#e85c9c',ccy:'#d4302b',cju:'#d19a52',cyd:'#e85c9c',cexam:'#d4302b',estory:'#d19a52',eoral:'#2f62e8'};
 Object.keys(W).forEach(id=>{W[id].pic=PAINTED.has(id)?IMG('worlds/'+id,'',800,800,'webp'):IMG('worlds/'+id,'');W[id].tint=TINT[id]});SORDER.forEach(k=>{SUBJ[k].pic=IMG('subjects/'+k,'',1000,553,'webp')});
 let curW='round';
 const avatar=(p,sz=34)=>p.eq&&p.eq.av&&p.eq.av!=='letter'?`<span class="av pic" style="width:${sz}px;height:${sz}px">${avSVG(p.eq.av,PCOL[p.col%PCOL.length],sz)}</span>`:`<span class="av" style="width:${sz}px;height:${sz}px;background:${PCOL[p.col%PCOL.length]};font-size:${Math.round(sz*.48)}px">${esc((p.name||'?').trim()[0]||'?').toUpperCase()}</span>`;
@@ -3850,7 +4277,7 @@ function subjects(){if(!S)return profiles();show('subjects');$('#shello').textCo
 function home(){
   if(!S)return profiles();show('home');const sj=SUBJ[curSubj];$('#subname').textContent=sj.name;$('#sublead').textContent=sj.lead;$('#subnote').textContent=sj.note;$('#paperBox').innerHTML=paperH(curSubj);
   $('#worlds').innerHTML=sj.worlds.map(id=>{const w=W[id],tot=w.levels.length*3,got=w.levels.reduce((s,l)=>s+(S.best[id+':'+l.id]||0),0);
-    return`<button class="wcard pc" data-world="${id}"${w.tint?` style="--tint:${w.tint}"`:''}>${w.pic}<span class="wbody"><span class="wname">${w.name}${w.en?` <span class="zh">${w.en}</span>`:''}</span><span class="wtop">${w.topics}</span>${w.is3d?'<span class="wtop"><b class="tag3">3D</b> models to explore</span>':''}${progH(got,tot)}</span></button>`}).join('')
+    return`<button class="wcard pc" data-world="${id}"${w.tint?` style="--tint:${w.tint}"`:''}>${w.pic}<span class="wbody"><span class="wname">${w.name}${w.en?` <span class="zh">${w.en}</span>`:''}</span><span class="wtop">${w.topics}</span>${w.levels.some(l=>l.ch)&&(S.best[id+':chal']||0)<3?'<span class="wch">⚡ Challenge: 3× points + bonus coins</span>':''}${w.is3d?'<span class="wtop"><b class="tag3">3D</b> models to explore</span>':''}${progH(got,tot)}</span></button>`}).join('')
 }
 function openWorld(id,sub){curW=id;show('world');$('#wname').textContent=W[id].name;setSub(sub||'learn')}
 function setSub(sub){
@@ -3860,7 +4287,7 @@ function setSub(sub){
   else{
     $('#learnBox').innerHTML='';$('#wside').innerHTML=wsideH(curW);
     $('#typBox').innerHTML=w.typeToggle?`<label class="tog"><input type="checkbox" id="typ"${TYPE?' checked':''}> Type my answers instead of choosing (double points)</label>`:'';
-    $('#levels').innerHTML=w.levels.map((l,i)=>{const b=S.best[curW+':'+l.id]||0;return`<button class="lv${l.mix?' boss':''}${b?' done':''}" data-lv="${l.id}"><span class="lvnode" aria-hidden="true">${l.mix?'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M3 18 L5 7 L9.5 12 L12 5 L14.5 12 L19 7 L21 18Z" fill="currentColor"/></svg>':i+1}</span><span class="lvtext"><span class="lvn">${l.name}</span><span class="lve">${l.exH||l.ex}</span><span class="lvs">${[0,1,2].map(k=>star(k<b)).join('')}</span></span></button>`}).join('')
+    $('#levels').innerHTML=w.levels.map((l,i)=>{const b=S.best[curW+':'+l.id]||0;return`<button class="lv${l.mix?' boss':''}${l.ch?' chal':''}${b?' done':''}" data-lv="${l.id}"><span class="lvnode" aria-hidden="true">${l.ch?'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M13 2 L4 14 H11 L10 22 L20 9 H13Z" fill="currentColor"/></svg>':l.mix?'<svg width="30" height="30" viewBox="0 0 24 24"><path d="M3 18 L5 7 L9.5 12 L12 5 L14.5 12 L19 7 L21 18Z" fill="currentColor"/></svg>':i+1}</span><span class="lvtext"><span class="lvn">${l.name}</span><span class="lve">${l.exH||l.ex}</span>${l.ch?'<span class="lvch">3× points · bonus coins: +50, +100, +200 for each new star</span>':''}<span class="lvs">${[0,1,2].map(k=>star(k<b)).join('')}</span></span></button>`}).join('')
   }
   scrollTo(0,0)
 }
@@ -3895,7 +4322,7 @@ function startReview(wid){const ks=Object.entries(S.miss).filter(([k])=>k.split(
 function startPractice(){const from=G,qs=from.wrong.map(q=>{const c=Object.assign({},q);delete c.ok;delete c.r;if(c.opts)c.opts=shuffle(c.opts.slice());return c});
   begin(qs,{w:from.w,subj:from.subj,L:{id:'practice',name:'Practise my mistakes'},title:from.title.split(' · ')[0]+' · Practise my mistakes',mode:'practice'})}
 function startPaper(k){const ws=SUBJ[k].worlds;curSubj=k;
-  begin(fill(20,()=>{const wid=pick(ws),w=W[wid],L=pick(w.levels.filter(l=>!l.mix&&!l.n));const q=w.gen(L);q.src=wid+':'+L.id;q.wname=w.name;return q}),{w:'paper',subj:k,L:{id:'paper',name:'Practice paper'},title:SUBJ[k].name+' · Practice paper',mode:'paper'})}
+  begin(fill(20,()=>{const wid=pick(ws.filter(i=>W[i].levels.some(l=>!l.mix&&!l.n))),w=W[wid],L=pick(w.levels.filter(l=>!l.mix&&!l.n));const q=w.gen(L);q.src=wid+':'+L.id;q.wname=w.name;return q}),{w:'paper',subj:k,L:{id:'paper',name:'Practice paper'},title:SUBJ[k].name+' · Practice paper',mode:'paper'})}
 /* daily goal */
 const flame=`<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3-1-3 0-6 1-9.5z" fill="#ff7a1a"/><path d="M12 12c.5 2 2.5 3 2.5 5a2.5 2.5 0 0 1-5 0c0-1.5 1-2.5 2.5-5z" fill="#ffd23f"/></svg>`;
 function goalH(){const d=S.days[today()]||{r:0},s=streakDays(),done=Math.min(d.r,GOAL);
@@ -3988,6 +4415,8 @@ const TRO=[
  ['day3','Habit forming','Play 3 days in a row.','b',()=>[S.cnt.dayBest||0,3]],
  ['fix10','Bounce back','Fix 10 mistakes in review or practice rounds.','b',()=>[S.cnt.fixed||0,10]],
  ['paper1','Test ready','Finish a practice paper.','b',()=>[Object.keys(S.pbest).length?1:0,1]],
+ ['chal1','Challenger','Get a star on any Maths Challenge level.','s',()=>[Object.keys(CHL).some(k=>(S.best[k+':chal']||0)>=1)?1:0,1]],
+ ['chal_all','Challenge champion','Get 3 stars on all 6 Maths Challenge levels.','g',()=>[Object.keys(CHL).filter(k=>(S.best[k+':chal']||0)>=3).length,6]],
  ['rank_adv','Adventurer','Reach the Adventurer rank (300 points).','b',()=>[S.pts,300]],
  ['shop1','Shopper','Buy something from the shop.','b',()=>[S.cnt.bought||0,1]],
  ['all_subjects','All-rounder','Play a round in all four subjects.','s',()=>[SORDER.filter(k=>(SUBJ[k].worlds||[]).some(playedWorld)).length,4]],
@@ -4064,6 +4493,7 @@ const dots=()=>G.qs.map((q,i)=>`<i class="${i<G.i||(i===G.i&&G.done)?(q.ok?'ok':
 const stat=()=>`${G.mode==='paper'?`<span class="tmr" aria-label="Time">${fmtT(Date.now()-G.t0)}</span>`:''}<span>${G.score} pts</span><span class="${G.streak>1?'hot':''}">Streak ${G.streak}</span>`;
 function ansUI(q){
   const U=q.unit?`<span class="unit">${q.unit}</span>`:'';
+  if(q.kind==='bar'){bmInit(q);return bmUI(q)}
   if(q.kind==='mcq')return`<div class="opts${q.optClass?' '+q.optClass:''}">${q.opts.map((s,i)=>`<button class="opt${q.optClass?' '+q.optClass:''}" data-v="${esc(s)}"><kbd>${i+1}</kbd>${q.show?q.show(s):esc(s)}</button>`).join('')}</div>`;
   if(q.kind==='num')return`<form class="tf" id="tf"><input id="ti" inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer">${U}<button class="go">Check</button></form>`;
   if(q.kind==='frac')return`<form class="tf" id="tf"><input id="ti" autocomplete="off" autocapitalize="off" aria-label="Your answer as a fraction" placeholder="e.g. 2 3/4">${U}<button class="go">Check</button></form><p class="tnote">Type a fraction like 3/4, or a mixed number like 2 3/4 (with a space).</p>`;
@@ -4078,7 +4508,7 @@ function showQ(){
   const big=q.big?val(q.big)('pre'):'';
   $('#game').innerHTML=`<div class="card"><img class="qmas" src="assets/mascot/wave.webp" alt="" width="389" height="640" decoding="async">
 <div class="gbar"><button class="link" id="quit">← Levels</button><div class="dots" id="dots">${dots()}</div><div class="gstat" id="gstat">${stat()}</div></div>
-<p class="where">${esc(G.mode==='paper'&&q.wname?SUBJ[G.subj].name+' paper · '+q.wname:G.title)}</p>
+<p class="where">${esc(G.mode==='paper'&&q.wname?SUBJ[G.subj].name+' paper · '+q.wname:G.title)}${q.pts>=30?' <b class="chq">⚡ 30 points</b>':''}</p>
 <p class="ask${q.big?'':' lg'}">${q.ask}</p>
 ${q.big?`<div class="bignum${String(big).replace(/<[^>]+>/g,'').length>9?' sm':''}" id="gnum">${big}</div>`:''}
 ${q.vis?`<div class="hill" id="gvis">${q.vis('pre')}</div>`:''}
@@ -4090,7 +4520,7 @@ ${q.fig?`<div class="qfig" id="gfig">${val(q.fig)('pre')}</div>`:''}
   const fi=$('#tf input');if(fi)fi.focus({preventScroll:true})
 }
 function puRow(q){let h='';
- if(q.kind==='mcq'&&(q.opts||[]).length>=3&&S.pu.fifty>0)h+=`<button class="ghost pub" id="pu50">${PUI('fifty',30)}<span>50/50 (${S.pu.fifty})</span></button>`;
+ if(q.kind==='mcq'&&(q.opts||[]).length>=4&&S.pu.fifty>0)h+=`<button class="ghost pub" id="pu50">${PUI('fifty',30)}<span>50/50 (${S.pu.fifty})</span></button>`;
  if(G.dbl)h+=`<span class="pubadge on">${PUI('double',26)}Double coins on</span>`;else if(S.pu.double>0)h+=`<button class="ghost pub" id="pudbl">${PUI('double',30)}<span>Double coins (${S.pu.double})</span></button>`;
  if(S.pu.shield>0)h+=`<span class="pubadge" title="Saves your streak once">${PUI('shield',26)}${S.pu.shield}</span>`;
  if(S.pu.retry>0&&q.kind==='mcq')h+=`<span class="pubadge" title="Second chance on a wrong answer">${PUI('retry',26)}${S.pu.retry}</span>`;
@@ -4135,6 +4565,8 @@ function submit(v){
     const p=parseFrac($('#ti').value);if(!p)return;const[an,ad]=q.answer,eq=p.n*ad===an*p.d,sm=gcd(p.r,p.d)===1||p.r===0;
     ok=eq&&sm;if(eq&&!sm)extra='That is equal, but it is not in its simplest form. ';
     const i=$('#ti');i.disabled=true;i.classList.add(ok?'right':'wrong');$('#tf button').disabled=true;
+  }else if(q.kind==='bar'){
+    const r=bmSubmit(q);if(r===null)return;ok=r;
   }else if(q.kind==='nums'){
     const ins=$$('.tin'),xs=ins.map(i=>num(i.value));if(xs.some(x=>x===null))return;
     ok=true;ins.forEach((inp,j)=>{const g=xs[j]===q.answer[j];if(!g)ok=false;inp.disabled=true;inp.classList.add(g?'right':'wrong')});$('#tf button').disabled=true;
@@ -4162,7 +4594,7 @@ function submit(v){
 function end(){
   show('end');clearInterval(TICK);const cz=G.qs.some(q=>q.kind==='cloze'),n=cz?G.bt:G.qs.length,c=cz?G.br:G.correct,need=[.5,.7,.9].map(f=>Math.ceil(f*n)),st=c>=need[2]?3:c>=need[1]?2:c>=need[0]?1:0;
   const d=dayRec(),hadGoal=d.r>=GOAL;d.r++;const goalNow=!hadGoal&&d.r>=GOAL;let ttl,mid='',stars='';
-  if(G.mode==='level'){const k=G.w+':'+G.L.id,prev=S.best[k]||0;if(st>prev)S.best[k]=st;
+  if(G.mode==='level'){const k=G.w+':'+G.L.id,prev=S.best[k]||0;if(st>prev)S.best[k]=st;if(G.L.ch){if(st>prev){let bn=0;for(let i=prev+1;i<=st;i++)bn+=CHB[i];S.coins+=bn;head();S.cnt.chalBonus=(S.cnt.chalBonus||0)+bn;mid+=`<p class="chbonus">⚡ Challenge bonus: +${bn} coins!</p>`}const nb=Math.max(st,prev);if(nb<3)mid+=`<p class="chnext">Next Challenge bonus: <b>+${CHB[nb+1]} coins</b> for ${['your first star','2 stars','3 stars'][nb]}.</p>`}
     ttl=['Good try!','Nice work!','Great work!','Superstar round!'][st];stars=`<div class="bigstars">${[0,1,2].map(i=>star(i<st,56)).join('')}</div>`;
     if(st<3){const m=need[st]-c;mid+=`<p class="next">${m===1?'Just 1 more':m+' more'}${cz?' blank'+(m===1?'':'s'):''} right next time for ${['your first star','two stars','three stars'][st]}.</p>`}
     if(st>prev&&prev>0)mid+='<p class="pbest">New best on this level!</p>';else if(prev>st)mid+=`<p class="small">Your best on this level: ${[0,1,2].map(i=>star(i<prev,16)).join('')}</p>`;
