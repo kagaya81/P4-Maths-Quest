@@ -2,7 +2,7 @@
    The app page is fetched from the network first, so updates show up straight away;
    the saved copy is used when there is no connection. Fonts and the 3D library are
    kept after the first visit so they also work offline. */
-const CACHE='p4quest-v30';
+const CACHE='p4quest-v31';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png',
 'assets/avatars/astro.webp',
 'assets/avatars/cat.webp',
@@ -77,7 +77,9 @@ const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.p
 'assets/worlds/eedit.webp',
 'assets/worlds/eexam.webp',
 'assets/worlds/egram.webp',
+'assets/worlds/eoral.webp',
 'assets/worlds/eread.webp',
+'assets/worlds/estory.webp',
 'assets/worlds/esynth.webp',
 'assets/worlds/evocab.webp',
 'assets/worlds/fm.webp',

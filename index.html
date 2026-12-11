@@ -690,6 +690,16 @@ main>section>p.small:empty,main>section>.lead:empty{display:none!important}
 #game .pubadge.on{color:#fff;background:linear-gradient(#ffc23d,#f08a12);box-shadow:0 0 0 2px #7a3c00,0 0 12px rgba(255,170,40,.6)}
 #game .opt.gone{opacity:.25;filter:grayscale(1)}
 #game .fb .pu{display:flex;align-items:center;gap:10px}
+
+/* v31: Story Studio and Oral Arena */
+.dfold{border-radius:12px;background:#fffaf0;box-shadow:inset 0 0 0 2px #d4b483;margin:10px 0;padding:0 16px}
+.dfold summary{cursor:pointer;padding:12px 0;font:400 19px 'Lilita One',sans-serif;color:#1f2f5c;list-style:none}
+.dfold summary::-webkit-details-marker{display:none}
+.dfold summary::before{content:'+';display:inline-block;width:24px;color:#a87b4a}
+.dfold[open] summary::before{content:'−'}
+.dfold ul{margin:0 0 12px;padding-left:22px}.dfold li{margin:4px 0;line-height:1.45}.dfold p{margin:0 0 12px}
+.saybtn{min-height:36px;padding:4px 14px;margin-left:6px;font-size:15px;vertical-align:middle}
+.zh{display:block;margin-top:4px;color:#6b4e30;font-family:'Noto Sans SC',sans-serif}
 </style>
 </head>
 <body>
@@ -2667,9 +2677,594 @@ function posterQ(){const p=pick(POSTERS),it=pick(p.q),[q,a,w,e]=it;return mcq({k
 function passageQ(){const p=pick(PASSAGES),it=pick(p.q),[q,a,w,e]=it;return mcq({key:'pa'+PASSAGES.indexOf(p)+p.q.indexOf(it),ask:q,fig:()=>`<div class="passage"><h3>${p.t}</h3><p>${p.p}</p></div>`,answer:a,wrong:w,explain:e,hint:ENH.r,review:q,optClass:'txt'})}
 function cclozeQ(){const p=pick(CCLOZE),i=rnd(0,p.q.length-1),[n,a,w,e]=p.q[i];const txt=p.t.replace(/\((\d)\) ___/g,(m,k)=>+k===i+1?`<span class="blank on">(${k}) ______</span>`:`<span class="blank">(${k})</span>`);
   return mcq({key:'cc'+CCLOZE.indexOf(p)+i,ask:`Choose the best word for blank <b>${n}</b>.`,fig:()=>`<div class="passage"><p>${txt}</p></div>`,answer:a,wrong:w,explain:e,hint:ENH.r,review:`Cloze blank ${n}`})}
+/* ===== v31: harder English from the tuition notes (vocabulary, Story Studio, Oral Arena) ===== */
+/* --- Word Workshop: tested vocabulary --- */
+const TVOC=PB(`
+Which word means "to shake in a way you cannot control, because you are nervous or frightened"?|trembled|teased;screeched;scurried|Trembled: shook because of fear or nerves. "His hands trembled as he opened the letter."
+Which word means "to laugh at someone and make jokes about them to annoy them"?|teased|trembled;bundled;growled|Teased: made fun of someone, sometimes in a friendly way, sometimes to annoy them.
+Which word means "a small brown bird, the male of which has a beautiful song"?|nightingale|creature;exoskeleton;character|A nightingale is a small brown songbird.
+Which word means "a living thing, real or imaginary, that can move around, such as an animal"?|creature|character;nightingale;discipline|Creature: any living thing that moves, real or imaginary.
+Which word means "a person or an animal in a book, play or film"?|character|creature;illustrator;villain|Character: someone in a story, play or film.
+Which word means "to make a loud, high, unpleasant sound"?|screeched|whispered;growled;trickled|Screeched: a loud, high, harsh sound. "The brakes screeched."
+Which word means "a hard outer layer that protects the bodies of some animals, such as insects"?|exoskeleton|skeleton;shell;nightingale|Insects and crabs have an exoskeleton: a hard covering outside the body.
+Which word means "very pleased"?|delighted|exhausted;heartbroken;exasperated|Delighted means very pleased.
+Which word means "very tired"?|exhausted|delighted;elated;anxious|Exhausted means very tired.
+Which word means "extremely sad because of something that has happened"?|heartbroken|exhausted;delighted;gullible|Heartbroken means extremely sad.
+Which word means "to run with quick, short steps"?|scurry|trickle;bundle;rummage|Scurry: to run with quick, short steps, like a mouse.
+Which word means "to flow slowly in a thin stream"?|trickle|scurry;crumple;squawk|Trickle: to flow slowly in a thin stream. "Blood trickled down my knee."
+Which word means "not fit to be eaten because it is of poor quality or poisonous"?|inedible|invincible;incredible;invisible|Inedible: cannot be eaten.
+Which word means "(of a dog) to make a low, angry sound in the throat"?|growl|squawk;screech;whimper|Growl: a low, angry sound a dog makes.
+Which word means "(of a bird) to make a loud, sharp sound"?|squawk|growl;whisper;rummage|Squawk: a loud, sharp bird cry. Parrots squawk.
+Which word means "training people to obey rules, and punishing them if they do not"?|discipline|disease;dismissal;decision|Discipline: training to obey rules, or the self-control that comes from it.
+Which word means "pushed or sent somewhere quickly and not carefully"?|bundled|crumpled;trembled;rummaged|"The children were bundled into the car" means pushed in quickly.
+Which word means "suddenly fell down because of being hurt or very weak"?|crumpled|scurried;bundled;trickled|"He crumpled to the floor" means he suddenly collapsed.
+Which word means "very easily tricked into believing something"?|gullible|amiable;humorous;courteous|A gullible person believes things too easily.
+Which word means "friendly and pleasant"?|amiable|gullible;unkempt;menacing|Amiable means friendly and pleasant.
+Which word means "very annoyed, because you have no patience left"?|exasperated|elated;fascinated;conscientious|Exasperated: very annoyed, out of patience.
+Which word means "untidy and not looked after (of hair or clothes)"?|unkempt|antique;delicate;colossal|Unkempt hair is messy and uncombed.
+Which word means "extremely large"?|colossal|delicate;peculiar;abundant|Colossal means extremely large.
+Which word means "always careful to do your work well"?|conscientious|conscious;suspicious;mischievous|A conscientious pupil works carefully and does their best.
+Which word means "searched for something by moving things around carelessly"?|rummaged|abandoned;approached;whispered|"He rummaged through his bag" means he searched messily.
+Which word means "threatening, looking as if it wants to cause harm"?|menacing|amiable;genuine;obedient|A menacing growl sounds dangerous.
+Which word means "spending much more money than is sensible"?|extravagant|significant;sufficient;temporary|Extravagant: too expensive or too much.
+Which word means "too strong to be defeated"?|invincible|inedible;imaginary;innocent|Invincible means impossible to defeat.
+The frightened kitten ___ under the bed when the thunder boomed.|scurried|squawked;bundled;screeched|Scurried: ran quickly with short steps, which fits a frightened kitten.
+The old fruit had turned black and mouldy. It was ___.|inedible|invincible;exhausted;delicate|Mouldy fruit cannot be eaten: inedible.
+After the marathon, the runners were completely ___.|exhausted|delighted;gullible;amiable|After a long run you are very tired: exhausted.
+"Get off my land!" the farmer ___ in a low, angry voice.|growled|squawked;trickled;teased|A low, angry voice: growled.
+Tears ___ down her cheeks as she waved goodbye.|trickled|scurried;crumpled;screeched|Tears flow slowly in a thin stream: trickled.
+The parrot ___ loudly when the cat came near its cage.|squawked|growled;whispered;trembled|Birds make a loud, sharp sound: squawked.
+`);
+/* --- Word Workshop: tricky pairs --- */
+const TPAIR=PB(`
+I ___ your apology. Let's be friends again.|accept|except;expect;excess|Accept = to take or agree to something. Except = leaving out.
+Everyone went home ___ me.|except|accept;expect;access|Except = not including.
+Only staff have ___ to that room.|access|excess;assess;excess baggage|Access = a way in, or the right to enter.
+Eating in ___ is not healthy.|excess|access;excuse;accept|Excess = too much.
+The ___ is sunny today.|weather|whether;wether;whither|Weather = sun, rain, wind.
+I don't know ___ to stay or go.|whether|weather;wheather;wether|Whether = if (used for choices).
+She was still ___ after the fall, so she could answer the paramedics.|conscious|conscience;conscientious;cautious|Conscious = awake and aware.
+His ___ told him not to lie.|conscience|conscious;confidence;consequence|Conscience = the voice inside that tells right from wrong.
+I ___ the piano every day.|practise|practice;practis;practize|In British English, practise (with s) is the verb: I practise.
+Good ___ makes you better.|practice|practise;practis;practicse|Practice (with c) is the noun: good practice.
+My teacher gave me some good ___ about my composition.|advice|advise;advices;advize|Advice (with c) is the noun.
+I ___ you to bring an umbrella.|advise|advice;adviced;advize|Advise (with s) is the verb.
+Her ___ in herself helped her succeed.|belief|believe;beleif;belive|Belief is the noun. Believe is the verb.
+I ___ you can do it.|believe|belief;beleive;believes|Believe is the verb: I believe.
+Be careful not to ___ your wallet.|lose|loose;loss;loosen|Lose = to not have something any more. Loose = not tight.
+My tooth is ___ and wobbly.|loose|lose;lost;loss|Loose = not firmly fixed.
+Please be ___ in the library.|quiet|quite;quit;quietly|Quiet = with little noise. Quite = fairly.
+The test was ___ difficult, but I finished it.|quite|quiet;quit;quiete|Quite = fairly, rather.
+We had ice cream for ___.|dessert|desert;deserts;dessart|Dessert (two s's) is the sweet course. A desert is a dry, sandy place.
+Camels can walk across the ___ for days.|desert|dessert;deserted;dessart|Desert = a dry, sandy place.
+Take a deep ___ before you dive.|breath|breathe;breth;breaths|Breath (no e) is the noun.
+It was hard to ___ in the thick smoke.|breathe|breath;breth;breathing|Breathe (with e) is the verb.
+The dog wagged ___ tail happily.|its|it's;its';it is|Its = belonging to it. It's = it is.
+___ going to rain soon, so bring your umbrella.|It's|Its;Its';It|It's = it is.
+The medicine had a good ___ on my cough.|effect|affect;effort;affection|Effect is usually the noun (a result). Affect is usually the verb.
+Lack of sleep can ___ your concentration.|affect|effect;afect;effort|Affect is usually the verb: to change or influence.
+`);
+/* --- Word Workshop: spelling challenge from the spelling list --- */
+const SPW=`Beautiful|The flowers in the garden are very beautiful.|花园里的花非常美丽。
+Restaurant|We ate dinner at a nice restaurant.|我们在一家很好的餐厅吃了晚餐。
+Immediately|Please come here immediately.|请马上过来。
+Realise|I didn’t realise the bag was so heavy.|我没意识到这个包这么重。
+Customer|The shopkeeper smiled at the customer.|店主对顾客微笑。
+Relief|I felt relief when I found my lost toy.|找到丢失的玩具后我松了口气。
+Releasing|The zookeeper is releasing the bird back into the wild.|动物管理员正在把鸟放回野外。
+Satisfy|The big meal did not satisfy my hunger.|那顿大餐没有满足我的胃口。
+Jewellery|She wore shiny jewellery to the party.|她戴着闪亮的首饰去参加派对。
+Precious|This ring is very precious to me.|这枚戒指对我来说非常珍贵。
+Conscientious|She is a conscientious student who always tries her best.|她是一个认真负责的学生，总是尽力而为。
+Veterinarian|The veterinarian helped the sick rabbit.|兽医帮忙照顾了那只生病的兔子。
+Liquorice|I don’t like the taste of liquorice.|我不喜欢甘草的味道。
+Exhausted|He was exhausted after playing all day.|玩了一整天后他感到筋疲力尽。
+Mysterious|We found a mysterious box in the attic.|我们在阁楼里发现了一个神秘的盒子。
+Responsible|She is responsible for feeding the cat.|她负责喂猫。
+Illustrator|The illustrator drew the pictures in this book.|插画师画了这本书里的图片。
+Souvenir|I bought a keychain as a souvenir.|我买了一个钥匙扣作为纪念品。
+Sympathetic|He was very sympathetic when I was sad.|当我难过时，他非常同情我。
+Menacing|The dog gave a menacing growl.|那只狗发出了威胁的低吼声。
+Apologetic|He looked apologetic after breaking the toy.|他打坏玩具后显得很抱歉。
+Correspondence|I found old letters in Grandpa’s correspondence box.|我在爷爷的信件盒子里找到了一些旧信。
+Plaque|A plaque on the wall showed who built the school.|墙上的牌子显示了是谁建了这所学校。
+Fascinated|She was fascinated by the stars in the sky.|她被天上的星星迷住了。
+Rummaged|He rummaged through his bag to find the pencil.|他翻找书包找铅笔。
+Cautious|Be cautious when crossing the road.|过马路时要小心。
+Theatre|We watched a play at the theatre.|我们在剧院看了一场戏剧。
+Amiable|The new teacher is very amiable.|新老师非常友好。
+Gullible|The gullible boy believed the silly story.|那个容易上当的男孩相信了那个傻故事。
+Extravagant|That cake is too extravagant for a small party.|那个蛋糕对一个小派对来说太奢华了。
+Antique|Grandma gave me an antique clock.|奶奶给了我一个古老的钟。
+Invincible|The superhero felt invincible.|那个超级英雄感觉自己是无敌的。
+Colossal|A colossal elephant walked past the car.|一只巨大的大象从车旁走过。
+Colleague|Mum had lunch with her colleague.|妈妈和她的同事一起吃午饭。
+Received|I received a birthday gift from my cousin.|我收到表哥送的生日礼物。
+Exciting|We had an exciting day at the zoo.|我们在动物园度过了令人兴奋的一天。
+Unkempt|His hair was messy and unkempt.|他的头发很乱，看起来不整洁。
+Analyse|We analyse the story to understand it better.|我们分析这个故事来更好地理解它。
+Abruptly|He left the room abruptly without saying goodbye.|他突然离开房间，没有说再见。
+Exasperated|Mum looked exasperated when we made a mess.|我们弄得乱七八糟时，妈妈看起来很生气。
+Elated|I was elated when I won the prize.|我赢得奖品时感到非常高兴。
+Reprimand|The teacher gave me a reprimand for shouting.|老师因为我大喊而责备我。
+Snarling|The dog was snarling at the stranger.|那只狗对陌生人咆哮着。
+Delicate|Be careful with this delicate glass.|小心这只易碎的玻璃杯。
+Terrifying|The loud noise was terrifying.|那声音非常吓人。
+Disappointed|She was disappointed when the toy broke.|玩具坏了，她很失望。
+Receive|I will receive a prize for helping my friend.|我会因为帮助朋友而获得奖励。
+Exhibit|We saw a dinosaur exhibit at the museum.|我们在博物馆看到了恐龙展览。
+Dismissal|We waited in line for dismissal.|我们排队等着放学。
+Strength|It takes strength to carry the big bag.|拿起那个大袋子需要力气。
+Calculator|I used a calculator to do my sums.|我用计算器算数学题。
+Disappear|The rainbow started to disappear.|彩虹开始消失了。
+Environment|We should protect the environment.|我们应该保护环境。
+Occasion|My birthday is a special occasion.|我的生日是一个特别的日子。
+Government|The government built a new park.|政府建了一个新公园。
+Through|We walked through the tunnel.|我们走过了隧道。
+Anxious|I felt anxious before the test.|考试前我感到很紧张。
+Kindergarten|My little sister goes to kindergarten.|我的妹妹上幼儿园。
+Opportunity|I had a great opportunity to join the school play.|我有一个好机会参加学校的表演。
+Anxiety|I felt anxiety before the test.|考试前我感到焦虑。
+Challenges|We faced many challenges during the hike.|我们在远足中遇到了许多挑战。
+Advertisement|I saw a toy advertisement on TV.|我在电视上看到一个玩具广告。
+Safety|Wearing a helmet helps with safety.|戴头盔有助于安全。
+Relieved|I was relieved when I found my lost book.|找到丢失的书后我松了一口气。
+Commitment|His commitment to school work is strong.|他对学习的承诺很强。
+Belief|Her belief in herself helped her succeed.|她对自己的信心帮助了她成功。
+Occur|Accidents can occur if you are not careful.|如果你不小心，可能会发生意外。
+Interested|I am interested in drawing animals.|我对画动物很感兴趣。
+Believe|I believe you can do it.|我相信你可以做到。
+Occurred|A power cut occurred last night.|昨晚发生了停电。
+Symptom|A cough is a symptom of a cold.|咳嗽是感冒的症状之一。
+Thief|The thief stole a bag from the shop.|小偷从商店偷了一个包。
+Argue|The children began to argue over the toy.|孩子们为玩具争吵了起来。
+Separate|We had to separate the red and blue blocks.|我们必须把红色和蓝色积木分开。
+Mischief|The boy was full of mischief and played a trick.|那个男孩调皮捣蛋，还搞了一个恶作剧。
+Argument|I had an argument with my friend about the game.|我和朋友因为游戏争吵了。
+Desperate|She was desperate to find her lost toy.|她拼命地想找到丢失的玩具。
+Mischievous|The mischievous boy hid behind the door.|调皮的男孩藏在门后面。
+Curiosity|His curiosity made him open the mystery box.|他的好奇心让他打开了神秘的盒子。
+Convenience|Online shopping is a big convenience.|网上购物非常方便。
+Achieve|I worked hard to achieve my goal.|我努力工作来实现我的目标。
+Generosity|Her generosity helped the poor children.|她的慷慨帮助了贫穷的孩子们。
+Familiar|This song sounds familiar to me.|这首歌听起来对我很熟悉。
+Humorous|He told a humorous story that made us laugh.|他讲了一个有趣的故事让我们大笑。
+Brilliant|She gave a brilliant answer in class.|她在课堂上给出了精彩的回答。
+Business|My uncle runs a small business.|我的叔叔经营一家小生意。
+Interrupted|The bell interrupted our lesson.|铃声打断了我们的课程。
+Knowledge|Books give us a lot of knowledge.|书本给我们很多知识。
+Explain|Can you explain what this word means?|你能解释这个词是什么意思吗？
+Permanent|He got a permanent marker on his shirt.|他的衬衫上有了永久记号笔的印记。
+Recommend|I recommend this movie to you.|我推荐你看这部电影。
+Explanation|The teacher gave a clear explanation.|老师给出了清楚的解释。
+Calendar|We marked the test date on the calendar.|我们在日历上标出考试日期。
+Temporary|The pain was only temporary.|疼痛只是暂时的。
+Necessary|It is necessary to wear a seatbelt in the car.|坐车时系安全带是必要的。
+Hygiene|Good hygiene keeps us healthy.|良好的卫生让我们保持健康。
+Successful|She was successful in her spelling test.|她的拼写测验很成功。
+Receipt|Dad kept the receipt after buying the shoes.|爸爸买鞋后保留了收据。
+Definitely|I will definitely join the game later.|我一定会参加接下来的游戏。
+Athlete|The athlete ran very fast.|这位运动员跑得非常快。
+Excitement|The children shouted with excitement.|孩子们兴奋地大喊。
+Amazing|The magician did an amazing trick.|魔术师表演了一个神奇的魔术。
+Perspiration|His shirt was wet with perspiration.|他的衬衫被汗水弄湿了。
+Panicked|I panicked when I lost my wallet.|我丢了钱包时很慌张。
+Conscious|She was still conscious after the fall.|她摔倒后仍然有意识。
+Conscience|His conscience told him not to lie.|他的良心告诉他不要说谎。
+Abundant|The garden had abundant flowers.|花园里有很多花。
+Appearance|Her neat appearance made a good impression.|她整洁的外表留下了好印象。
+Announcement|The teacher made an announcement after class.|老师下课后做了一个通知。
+Abandoned|They found an abandoned kitten on the street.|他们在街上发现了一只被遗弃的小猫。
+Aisle|She walked down the aisle of the supermarket.|她走在超市的走道上。
+Arctic|The polar bear lives in the Arctic.|北极熊生活在北极。
+Experience|I had a fun experience at the water park.|我在水上乐园有一次有趣的经历。
+Stream|We played by the stream in the forest.|我们在森林的小溪边玩耍。
+Tournament|Our team joined the soccer tournament.|我们的队伍参加了足球比赛。
+Grammar|I am learning English grammar in school.|我在学校学习英语语法。
+Yacht|The rich man owns a big yacht.|那个富人拥有一艘大游艇。
+Whispered|She whispered a secret to me.|她悄悄地告诉了我一个秘密。
+Favourite|Ice cream is my favourite dessert.|冰淇淋是我最喜欢的甜点。
+Expressions|His facial expressions made us laugh.|他的表情让我们笑了出来。
+Professor|The professor teaches science at the university.|这位教授在大学教科学。
+Beaming|She was beaming with joy.|她喜笑颜开。
+Sufficient|We have sufficient water for the trip.|我们有足够的水用于这次旅行。
+Temperature|The temperature dropped at night.|晚上的气温下降了。
+Thorough|He did a thorough job cleaning the room.|他把房间打扫得非常彻底。
+Reservoir|The reservoir supplies water to the city.|水库为城市提供水源。
+Rhythm|The music had a fast rhythm.|这首音乐节奏很快。
+Accept|I accept your apology.|我接受你的道歉。
+Except|Everyone went home except me.|除了我，大家都回家了。
+Assessment|We had a math assessment today.|我们今天有数学测验。
+Access|Only staff have access to that room.|只有员工可以进入那个房间。
+Excess|Eating in excess is not healthy.|吃太多对身体不好。
+Museum|We saw dinosaur bones at the museum.|我们在博物馆里看到了恐龙骨头。
+Disease|The doctor helps people with disease.|医生帮助患病的人。
+Foreign|She speaks a foreign language.|她会说一种外语。
+Expedition|They went on an expedition to the mountains.|他们去山里探险了。
+Modern|We live in a modern city.|我们住在一个现代化的城市里。
+Vigorously|He brushed his teeth vigorously.|他用力地刷牙。
+Significant|Winning the prize was a significant moment.|获奖是一个重要的时刻。
+Suitable|This shirt is suitable for school.|这件衬衫适合上学穿。
+Extremely|I was extremely happy on my birthday.|我生日那天非常开心。
+Enough|We have enough chairs for everyone.|我们有足够的椅子给每个人。
+Thoughtfulness|Her thoughtfulness made everyone smile.|她的体贴让大家都笑了。
+Aquarium|We saw sharks at the aquarium.|我们在水族馆看到了鲨鱼。
+Absent|He was absent from school today.|他今天没有来上学。
+Accident|She fell down by accident.|她不小心摔倒了。
+Excellence|He won a prize for excellence in art.|他因艺术表现优异而获奖。
+Absence|His absence was noticed by the teacher.|老师注意到他缺席了。
+Accidentally|I accidentally dropped my toy.|我不小心把玩具掉了。
+Lightning|The lightning lit up the sky.|闪电照亮了天空。
+Sympathy|I felt sympathy for the sad puppy.|我对那只伤心的小狗感到同情。
+Performance|Her dance performance was amazing.|她的舞蹈表演很精彩。
+Possibility|There is a possibility of rain today.|今天有下雨的可能。
+Responsibility|Feeding the dog is my responsibility.|喂狗是我的责任。
+Prepare|I need to prepare my school bag.|我需要准备我的书包。
+Ceiling|A fan hangs from the ceiling.|天花板上挂着一个风扇。
+Exist|Dinosaurs no longer exist.|恐龙已经不再存在了。
+Existence|The existence of stars amazed me.|星星的存在让我感到惊奇。
+Guidance|I followed the teacher’s guidance.|我按照老师的指导去做。
+Imaginary|He has an imaginary friend.|他有一个想象中的朋友。
+Obedient|The obedient puppy sat quietly.|这只听话的小狗安静地坐着。
+Continue|Please continue reading the story.|请继续读这个故事。
+Neighbour|My neighbour gave me cookies.|我的邻居给了我饼干。
+Raise|Please raise your hand to answer.|请举手回答问题。
+Tripped|I tripped over my shoelace.|我被鞋带绊倒了。
+Peculiar|That hat looks very peculiar.|那顶帽子看起来很奇怪。
+Develop|I want to develop my drawing skills.|我想提升我的画画技巧。
+Opinion|In my opinion, cats are cute.|我觉得猫很可爱。
+Quarter|I ate a quarter of the cake.|我吃了四分之一的蛋糕。
+Envelope|I put the letter in an envelope.|我把信放进了信封里。
+Approached|The dog slowly approached me.|那只狗慢慢地走近我。
+Scissors|Use scissors to cut the paper.|用剪刀剪纸。
+Secretary|The secretary wrote down the meeting notes.|秘书记下了会议记录。
+Accompany|I will accompany you to the park.|我会陪你去公园。
+Celebrate|We celebrate birthdays with cake.|我们用蛋糕庆祝生日。
+Especially|I love ice cream, especially chocolate flavour.|我特别喜欢冰淇淋，尤其是巧克力口味。
+Heroes|Superheroes are brave heroes.|超级英雄是勇敢的英雄。
+Innocence|The baby’s smile showed innocence.|宝宝的笑容充满了纯真。
+Leisure|I read books during my leisure time.|我在闲暇时间读书。
+Different|We have different favourite colours.|我们喜欢的颜色不一样。
+Pleasantly|I was pleasantly surprised by the gift.|我被这个礼物惊喜到了。
+Apologise|I apologise for being late.|对不起我迟到了。
+Enormous|The elephant is an enormous animal.|大象是一个巨大的动物。
+Suspicious|The man’s actions seemed suspicious.|那个人的行为看起来很可疑。
+Villain|The villain tried to stop the hero.|坏人试图阻止英雄。
+Weather|The weather is sunny today.|今天天气晴朗。
+Whether|I don’t know whether to stay or go.|我不知道该留下还是离开。
+Yield|Cars must yield to pedestrians.|汽车必须让行人先行。
+Abdomen|The doctor checked my abdomen.|医生检查了我的腹部。
+Beginning|This is the beginning of a great story.|这是一个精彩故事的开始。
+Assistant|The teacher’s assistant helped us with our work.|老师的助教帮助我们完成作业。
+Courteous|He is always courteous to his friends.|他对朋友总是很有礼貌。
+Decision|I made a decision to study harder.|我决定要更努力学习。
+Competition|We had a running competition in school.|我们在学校举行了一场跑步比赛。
+Campaign|The school started a campaign to keep the place clean.|学校发起了一个保持环境清洁的活动。
+Delighted|I was delighted with my birthday gift.|我对生日礼物感到非常开心。
+Genuine|Her smile was warm and genuine.|她的微笑真诚而温暖。
+Recover|He took medicine to recover from the flu.|他吃药以从流感中恢复。
+Happiness|Family brings me a lot of happiness.|家人带给我很多快乐。
+Language|English is my favourite language.|英语是我最喜欢的语言。
+Maintain|We must maintain a clean classroom.|我们必须保持教室整洁。
+Organise|Let's organise the books on the shelf.|让我们整理书架上的书。
+Difference|Can you tell the difference between these two pictures?|你能看出这两张图的不同吗？
+Hurriedly|She ran hurriedly to catch the bus.|她匆忙地跑去赶公交车。
+Impress|He wanted to impress the teacher with his neat work.|他想用整洁的作业打动老师。
+Ordinary|It was just an ordinary day at school.|这只是学校里普通的一天。
+Digestion|Fruits help with good digestion.|水果有助于良好的消化。`.trim().split('\n').map(l=>l.split('|'));
+function missp(w){const lw=w.toLowerCase(),c=new Set(),add=s=>{if(s&&s!==lw&&s.length>2)c.add(s)};
+ lw.replace(/(ll|ss|cc|mm|rr|pp|tt|nn|ff|gg|dd|zz)/g,(m,p,i)=>{add(lw.slice(0,i)+m[0]+lw.slice(i+2));return m});
+ for(let i=1;i<lw.length-1;i++){if(/[bcdfglmnprst]/.test(lw[i])&&/[aeiou]/.test(lw[i-1])&&lw[i+1]!==lw[i]&&lw[i-1]!==lw[i]&&/[aeiouy]/.test(lw[i+1]||'')){add(lw.slice(0,i)+lw[i]+lw.slice(i));}}
+ [['ie','ei'],['ei','ie'],['ance','ence'],['ence','ance'],['ant','ent'],['ent','ant'],['able','ible'],['ible','able'],['ious','ous'],['ous','us'],['tion','sion'],['sion','tion'],['ary','ery'],['ery','ary'],['our','or'],['ph','f'],['ce','se'],['ci','si'],['ise','ize'],['y','ey'],['c','k'],['k','c'],['gh',''],['kn','n'],['wr','r'],['mb','m'],['rh','r'],['sc','s'],['ch','sh'],['que','k'],['ea','ee'],['ee','ea'],['ai','ay'],['ou','ow'],['er','ar'],['ar','er'],['or','er'],['al','el'],['le','el'],['dge','ge'],['tch','ch'],['ck','k'],['qu','kw'],['ture','cher']].forEach(([a,b])=>{let i=lw.indexOf(a);if(i>=0)add(lw.slice(0,i)+b+lw.slice(i+a.length));i=lw.lastIndexOf(a);if(i>=0)add(lw.slice(0,i)+b+lw.slice(i+a.length))});
+ for(let i=2;i<lw.length-3;i++){if(/[aeiou]/.test(lw[i])&&/[^aeiou]/.test(lw[i-1])&&/[^aeiou]/.test(lw[i+1]))add(lw.slice(0,i)+lw.slice(i+1))}
+ const v=new Set(),V='aeiou';for(let i=1;i<lw.length;i++){if(V.includes(lw[i]))for(const r of V)if(r!==lw[i]){const t=lw.slice(0,i)+r+lw.slice(i+1);if(t!==lw)v.add(t)}}
+ if(lw.endsWith('e'))v.add(lw.slice(0,-1));else v.add(lw+'e');
+ const ok=s=>!/(.)\1\1/.test(s)&&s!==lw,out=[...new Set([...shuffle([...c]).filter(ok),...shuffle([...v]).filter(ok)])];
+ return out.slice(0,3)}
+function spellQ(){const i=rnd(0,SPW.length-1),[w,s,zh]=SPW[i],re=new RegExp('\\b'+w+'\\b','i'),m=s.match(re);
+ if(!m)return spellQ();const shown=m[0],up=/^[A-Z]/.test(shown)&&m.index===0,fx=x=>up?x[0].toUpperCase()+x.slice(1):x;
+ const ans=fx(w.toLowerCase()),wr=missp(w).map(fx);
+ return mcq({key:'wsp'+i,ask:'Choose the correct spelling.',fig:()=>`<p class="say">${esc(s).replace(re,'<span class="blank on">______</span>')}</p>`,answer:ans,wrong:wr,explain:`<b>${esc(ans)}</b>: ${esc(s)} <span class="zh">${zh}</span>`,hint:`中文：${zh}`,review:`Spell: ${s.replace(re,'___')}`})}
+/* --- Story Studio banks --- */
+const SVIV=PB(`
+Which sentence best shows that the writer was <b>afraid</b>?|Fear gripped my heart.|Excitement bubbled within me.;Relief washed over me.;My eyes grew wide with amazement.|"Fear gripped my heart" shows fear. The others show excitement, relief and amazement.
+Which sentence best shows that the writer was <b>excited</b>?|Excitement bubbled within me.|Regret overwhelmed me.;A cold fear seized me.;Anxiety tied a knot in my stomach.|"Excitement bubbled within me" shows excitement.
+Which sentence best shows that the writer <b>suddenly understood</b> something?|Realisation hit me like a twenty-pound sledgehammer.|Temptation weaved its way into my heart.;My heart pounded wildly in my chest.;The look of disappointment cut through me like a knife.|A sudden realisation is like being hit by a sledgehammer.
+Which sentence best shows that the writer was <b>tempted</b> to do something wrong?|Temptation slithered into my heart like a serpent.|Relief washed over me like a wave.;Excitement bubbled within me.;Tears welled up in my eyes.|Temptation is compared to a serpent sliding into the heart.
+Which sentence best shows that the writer could <b>not decide</b> between right and wrong?|There was a fierce battle between my conscience and my desires.|Hours passed and soon it was evening.;The cool wind caressed my cheeks.;I heaved a huge sigh of relief.|A battle between conscience and desires is a moral dilemma.
+Which sentence best shows that the writer was <b>in pain</b>?|A sharp pain shot through me like electricity.|Excitement bubbled within me.;Temptation weaved its way into my heart.;Hope kept me moving forward.|Pain that "shot through me like electricity" is sudden and strong.
+Which sentence best shows that the writer was <b>scolded</b>?|My mother gave me a severe tongue-lashing.|My mother pulled me into a tight hug.;My mother's face lit up.;My mother praised me profusely.|A tongue-lashing is a harsh scolding.
+Which sentence best shows that the writer <b>panicked</b>?|Panic seized my heart and hundreds of thoughts raced through my mind.|A warm feeling spread through my heart.;I strolled leisurely to the park.;I smiled from ear to ear.|Racing thoughts and a seized heart show panic.
+Which sentence best shows that the writer felt <b>regret</b>?|I hung my head in shame as I felt a deep sense of regret.|I leapt into the air with joy.;Excitement bubbled within me.;I grinned from ear to ear.|Hanging your head in shame shows regret.
+Which sentence best shows that the writer felt <b>relieved</b>?|I heaved a huge sigh of relief.|A cold fear gripped my heart.;My heart pounded against my ribs.;Anxiety tied a knot in my stomach.|A sigh of relief shows the worry is over.
+Which sentence best shows that the writer was <b>amazed</b>?|My eyes grew wide with amazement.|I slumped my shoulders sadly.;I bowed my head, shamefaced.;I muttered in irritation.|Wide eyes show amazement.
+Which sentence best shows that the writer was <b>anxious</b> while waiting?|Anxiety tied a knot in my stomach.|Excitement bubbled within me.;I heaved a sigh of relief.;My eyes grew wide with amazement.|A knot in the stomach shows worry.
+Which sentence best shows that the writer was <b>very sad</b>?|A wave of sadness crashed over me.|A wave of excitement swept over me.;Hope kept me moving forward.;The crowd erupted into cheers.|A wave of sadness crashing over you shows deep sadness.
+Which sentence best shows that the writer felt <b>guilty</b>?|A wave of guilt came crashing down on me.|A wave of relief washed over me.;Excitement bubbled within me.;Pride swelled in my chest.|Guilt comes when you know you did something wrong.
+Which sentence best shows that the writer was <b>disappointed</b> with a gift?|Tearing off the paper, my smile soon turned into scorn.|Tearing off the paper, my eyes lit up with joy.;Tearing off the paper, I squealed with delight.;Tearing off the paper, I hugged my parents.|A smile turning into scorn shows disappointment.
+Which sentence best shows <b>disappointment</b> from someone else?|The look of disappointment in her eyes cut through me like a knife.|Her eyes twinkled with pride.;She beamed at me proudly.;She clapped her hands in delight.|"Cut through me like a knife" shows how much her disappointment hurt.
+Which sentence best shows that the writer was <b>shocked</b> by the news?|The news hit me like a bucket of ice-cold water.|The news filled me with warmth.;The news made me giggle.;The news bored me.|Ice-cold water is a sudden shock.
+Which sentence shows the writer felt <b>sad but heavy</b> inside, using a comparison?|My aching heart felt as heavy as an anchor sinking into the deep, dark sea.|My heart felt as light as a feather.;My heart danced with joy.;My heart swelled with pride.|An anchor sinking into the sea is a heavy, sad comparison.
+Which sentence best shows <b>determination</b>?|I gritted my teeth and pressed on.|I gave up and sat down.;I yawned and stretched lazily.;I shrugged and walked away.|Gritting your teeth and pressing on shows determination.
+Which sentence best describes <b>running in fear</b>?|We ran pell-mell, helter-skelter, with our arms outstretched.|We strolled leisurely along the path.;We tiptoed quietly into the room.;We sat still on the bench.|Pell-mell, helter-skelter means running wildly in a hurry.
+"Hundreds of thoughts raced through my mind." How was the writer most likely feeling?|panicked|bored;sleepy;proud|Many racing thoughts at once show panic or confusion.
+"My heart pounded against my ribs." How was the writer most likely feeling?|frightened|relaxed;bored;cheerful|A pounding heart shows fear or nervousness.
+"I could barely contain my anticipation." How was the writer feeling?|excited and eager|bored and tired;angry and upset;sad and lonely|Anticipation is excited waiting for something.
+"Sighing, I agreed, even though my heart was not in it." What does this show?|He agreed but did not really want to.|He was very keen to play.;He was very angry.;He had fallen asleep.|"My heart was not in it" means he was not interested.
+`);
+const SFIN=PB(`
+Realisation hit me like a twenty-pound ___.|sledgehammer|feather;pillow;balloon|"Realisation hit me like a twenty-pound sledgehammer" is a strong comparison for a sudden realisation.
+Temptation slithered into my heart like a ___.|serpent|butterfly;puppy;rainbow|A serpent (snake) slithers. Temptation sneaks in like a snake.
+Anxiety tied a ___ in my stomach.|knot|bow;ribbon;string|Worry feels like a knot in the stomach.
+My heart pounded against my ___.|ribs|toes;knees;elbows|Your heart is behind your ribs.
+The news hit me like a bucket of ___ water.|ice-cold|lukewarm;bath;sweet|Ice-cold water is a sudden shock.
+It was as if a ___ had torn through the place. Furniture lay on the floor.|twister|breeze;butterfly;whisper|A twister (tornado) leaves a terrible mess.
+Kaboom! Thunder rumbled as lightning flashed. The rain poured down in sheets of ___.|grey|gold;pink;green|"Sheets of grey" describes heavy rain.
+The raindrops fell like ___.|bullets|feathers;petals;snowflakes|Bullets: hard and fast.
+The sun shimmered brightly in the clear, ___ blue sky.|cerulean|muddy;stormy;gloomy|Cerulean is a deep sky blue.
+The ___ heat of the sun beat down upon me.|merciless|gentle;cool;tiny|Merciless heat is very strong and does not let up.
+The cool winds ___ my cheeks as I cycled to the park.|caressed|slapped;bit;scratched|Caressed means touched gently, like a soft wind.
+Ring! The shrill ringing of the school bell ___ the air.|pierced|hugged;tickled;soothed|A shrill sound "pierces" the air.
+We ran pell-mell, ___ with our arms outstretched.|helter-skelter|slowly-calmly;up-down;left-right|"Pell-mell, helter-skelter" means wildly and in a rush.
+I could feel the muscles in my legs ___ and my chest burning.|complaining|singing;sleeping;smiling|Muscles "complaining" means they ache.
+A sharp pain shot through me like ___.|electricity|cotton wool;honey;a lullaby|Electricity: sudden and sharp.
+My parents gave me a ___-lashing for being careless.|tongue|hair;shoe;hand|A tongue-lashing is a harsh scolding.
+Excitement ___ within me as we started playing.|bubbled|froze;sank;melted|Excitement bubbles up like a fizzy drink.
+There was a fierce battle between my conscience and my ___.|desires|shoes;homework;neighbours|Conscience (right) against desires (what you want).
+At that moment, my mother's wise words ___ through my mind.|echoed|crashed;tripped;slept|Words "echoing" in your mind means you remember them clearly.
+Tears ___ up in my eyes as I took the ball from him.|welled|jumped;dried;flew|Tears well up when you are about to cry.
+Minutes seemed like ___ as we waited for the ambulance.|hours|seconds;moments;blinks|Waiting feels longer when you are worried.
+Finally, we could hear the ___ of sirens.|wail|giggle;whisper;hum|Sirens wail: a long, loud sound.
+An old woman with ___-white hair hobbled along the path.|cloud|coal;grass;sky|Cloud-white hair is very white.
+Her wrinkled face was ___ with worry.|knitted|painted;filled;sewn|A face "knitted with worry" is frowning.
+I stopped in my ___. Something was definitely wrong.|tracks|shoes;house;dreams|"Stopped in my tracks" means stopped suddenly.
+My door was ___. A scant breeze caused it to swing back and forth.|ajar|locked;painted;missing|Ajar means slightly open.
+A sense of ___ crept into my heart. Was there a burglar?|foreboding|happiness;laughter;sunshine|Foreboding is a feeling that something bad will happen.
+The fire raged like a hungry ___.|beast|kitten;baby;flower|Fire that destroys everything is like a hungry beast.
+Thick, black smoke ___ into the sky.|billowed|trickled;tiptoed;dripped|Billowed means rose in large rolling clouds.
+Orange flames ___ wildly in the windows.|danced|slept;sat;whispered|Flames "dancing" means flickering and moving.
+Panic spread like ___ through the crowd.|wildfire|ice;honey;glue|Wildfire spreads very fast.
+Every breath felt like inhaling burning ___.|ash|flowers;candy;bubbles|Smoke from a fire is full of burning ash.
+Tears streamed down his ___-covered face.|soot|sugar;paint;flour|Soot is the black powder left by smoke.
+Relief washed over me like a ___.|wave|rock;fire;storm|Relief is like a cool wave washing over you.
+My heart pounded like a ___.|drum|feather;whisper;cloud|A pounding heart sounds like a drum.
+Wooden beams creaked and ___ in the heat.|groaned|giggled;sang;whistled|Old wood "groans" when it bends or burns.
+Temptation ___ its way into my heart.|weaved|sang;danced;laughed|"Temptation weaved its way into my heart" means it slowly crept in.
+`);
+const SPRT=[['Setting','Problem','Climax','Conclusion'],
+['The sun shone brightly in the azure blue sky as I hurried to the playground to meet Pang Pang.',0],
+['"Bye, see you tomorrow!" I hollered. It was the school holidays and we had just ended our soccer game.',0],
+['The cool wind blasted from the air-conditioner as we stepped into the supermarket with our mothers.',0],
+['Thunder rumbled as rain poured down in sheets of grey. Shivering in the examination hall, I tried to focus.',0],
+['"One red velvet cake, please!" I chirped. My family was celebrating my mother\'s birthday later.',0],
+['Thud! Suddenly, I kicked something. Looking down, I saw a brown wallet stuffed with notes.',1],
+['Just then, I heard a chattering sound from above. Looking up, I spotted something moving in the tree.',1],
+['Just then, I heard someone sobbing softly behind the slide. A large boy was towering over a smaller boy.',1],
+['Bored, I started to kick my soccer ball around the grass patch next to the carpark.',1],
+['Longingly, I stared at the cookie jar on the tall shelf. My mother had gone to shower. This was the perfect chance!',1],
+['Eeek! An angry screech pierced the air. The monkey leapt onto the ground and snarled at us. "Run!" Pang Pang hollered.',2],
+['Crash! The books and chair toppled as I crashed onto the ground. A sharp pain shot through me like electricity.',2],
+['"Watch out!" a sharp voice rang out. Desperately, we swerved our trolleys, and they crashed into the shelves.',2],
+['A swarm of bees flew towards me. A cold fear seized me and I ran as fast as my legs could carry me.',2],
+['Splat! The cake hit the floor. I buried my head in my hands and sobbed.',2],
+['"Stop it!" I hollered with all my might. Smirking, the bully stomped towards me.',2],
+['I regretted my mischievous act. From that day, I learnt to think before doing something.',3],
+['As I walked home, I felt happy that I had chosen to be honest instead of being selfish.',3],
+['It had indeed been a painful lesson. I regretted my actions. One such incident was more than enough.',3],
+['In the end, Pang Pang and I had to clean up the mess and apologise to the manager.',3],
+['That day, we learnt that we should not let our fears stop us from doing what was right.',3],
+['That day, I learnt that having integrity is always more important than money.',3]];
+function partQ(){const i=rnd(1,SPRT.length-1),[t,k]=SPRT[i];return mcq({key:'spar'+i,ask:'Which part of the story is this?',fig:()=>`<div class="passage"><p>${esc(t)}</p></div>`,answer:SPRT[0][k],wrong:SPRT[0].filter((_,j)=>j!==k),explain:['Setting: who, where, when and how the character feels at the start.','Problem: something unexpected happens (a sound, a discovery, a bad idea).','Climax: the most exciting moment, full of feelings, actions, reactions, speech and thoughts.','Conclusion: tie up loose ends, give feelings and the lesson learnt.'][k],hint:'Setting starts the story, the problem starts the trouble, the climax is the most exciting part, the conclusion ends it.',review:t,optClass:'txt'})}
+const SPLN=PB(`
+In a slow reveal (STAR), what does the <b>S</b> stand for?|Sound|Setting;Speech;Sadness|STAR: Sound, Thought, Action, Reveal. Start with a sound: "Thud!"
+In a slow reveal (STAR), what does the <b>T</b> stand for?|Thought|Time;Topic;Tears|STAR: Sound, Thought ("What was that?"), Action, Reveal.
+In a slow reveal (STAR), what comes <b>last</b>?|Reveal|Sound;Thought;Action|You save the reveal for the end: "To my surprise, it was a wallet!"
+In a climax (FARTS), what does the <b>R</b> stand for?|Reactions from other people|Reasons;Running;Regret|FARTS: Feelings, Actions, Reactions, Thoughts, Speech.
+In a climax (FARTS), "Hundreds of thoughts raced through my mind" is an example of…|Thoughts|Speech;Actions;Reactions|It describes what was going on in the writer's mind: Thoughts.
+In a climax (FARTS), "Frantically, I searched inside my bag" is an example of…|Actions|Feelings;Speech;Thoughts|It describes what the writer did: Actions.
+In a climax (FARTS), "'Did you complete your homework?' Mrs Tan asked." is an example of…|Speech|Thoughts;Feelings;Actions|Words in speech marks: Speech.
+In a conclusion (TTFL), what are the four parts?|Tie up loose ends, Topic, Feelings, Lesson learnt|Time, Title, Friends, Location;Thoughts, Tears, Fear, Laughter;Topic, Trouble, Fight, Lunch|TTFL: Tie up loose ends, Topic, Feelings, Lesson learnt.
+Which sentence <b>ties up loose ends</b> in a conclusion?|In the end, my mother banned me from riding my bicycle for three months.|Ring! The school bell pierced the air.;Thud! Suddenly, I kicked something.;What was that sound?|"In the end…" tells the consequences: tying up loose ends.
+Which sentence gives the <b>lesson learnt</b>?|It was indeed a careless act and I learnt to always look out for my surroundings.|Hours passed and soon it was evening.;Curiously, I walked towards the sound.;The cool wind caressed my cheeks.|A lesson learnt names the topic and what you learnt.
+In the opening, which <b>4Ws</b> should you mention?|Who, What, When, Where|Why, Which, Whose, Whom;Wind, Water, Weather, Wood;Win, Wish, Want, Wait|Mention who, what, when and where, plus a feeling.
+For a moral dilemma, what comes <b>first</b>?|Temptation (the bad thought)|Decision;Turning point;Conscience|Order: Temptation, Conscience, Struggle, Turning point, Decision.
+For a moral dilemma, what comes <b>after</b> Temptation?|Conscience (the good thought)|Decision;Conclusion;Setting|After the bad thought comes the good thought: "Deep down, I knew this was wrong."
+For a moral dilemma, what comes <b>just before</b> the Decision?|Turning point|Temptation;Setting;Problem|The turning point (remembering your parents' words) leads to the decision.
+"Just then, my parents' words rang in my mind." Which step of the moral dilemma is this?|Turning point|Temptation;Struggle;Setting|Remembering good advice is the turning point.
+"Looking around, I saw that no one was looking. It was now or never!" This turning point leads to…|a bad ending|a good ending;a happy surprise;a setting|Seeing no one is watching pushes the character to do the wrong thing.
+Which composition topic usually needs a <b>moral dilemma</b>?|An Act You Regret|A Day at the Beach;My Favourite Food;A Rainy Day|Topics like a kind act, a brave act or an act you regret involve choosing between right and wrong.
+Which is the best <b>opening</b> for a story set at school?|Ring! The shrill ringing of the school bell pierced the air.|In conclusion, I learnt my lesson.;Finally, the ambulance arrived.;I hung my head in shame.|A sound plus the setting makes a strong opening.
+`);
+const SSND=PB(`
+___! The shrill ringing of the school bell pierced the air.|Ring|Splat;Hiss;Eeek|A bell goes "Ring!"
+___! Thunder rumbled as lightning flashed in the sky.|Kaboom|Ring;Thud;Splat|Thunder: "Kaboom!"
+___! Suddenly, I kicked something hard on the path.|Thud|Ring;Whoosh;Hiss|Kicking something solid: "Thud!"
+___! The cake hit the floor and splattered everywhere.|Splat|Ring;Kaboom;Clack|Something soft hitting the floor: "Splat!"
+___! The ball flew higher and further than I expected.|Whoosh|Splat;Ring;Hiss|Something flying fast: "Whoosh!"
+___… ___… I heard a hissing sound from the bushes.|Hiss|Ring;Thud;Clack|A snake goes "Hiss…"
+___! The books and chair toppled as I fell to the ground.|Crash|Whoosh;Ring;Hiss|Things falling over: "Crash!"
+___… ___… Just then, we heard footsteps approaching.|Clack|Kaboom;Splat;Whoosh|Footsteps: "Clack… clack…"
+___! An angry screech pierced the air. It was the monkey!|Eeek|Ring;Clack;Whoosh|A monkey's screech: "Eeek!"
+___! The ball crashed into the flower pot by the door.|Bang|Hiss;Ring;Whoosh|A hard hit: "Bang!"
+"Sirens wailed in the distance." Which sense does this sentence use?|hearing|sight;smell;taste|Wailing sirens are heard.
+"Thick, black smoke billowed into the sky." Which sense does this sentence use?|sight|hearing;taste;touch|Smoke billowing is seen.
+"The air was scorching hot." Which sense does this sentence use?|touch|sight;hearing;taste|You feel heat on your skin.
+"Glass shattered with a deafening crash." Which sense does this sentence use?|hearing|smell;taste;touch|A deafening crash is heard.
+"The cookies smelt heavenly." Which sense does this sentence use?|smell|hearing;sight;touch|"Smelt" tells you it is smell.
+"Orange flames danced wildly in the windows." Which sense does this sentence use?|sight|smell;hearing;taste|Dancing flames are seen.
+"The choking smoke filled my lungs." What is the writer describing?|how hard it was to breathe|how bright the fire was;how loud the sirens were;how the crowd cheered|Choking smoke makes it hard to breathe.
+Which sentence describes <b>reaching safety</b> after a fire rescue?|We burst through the front door and fresh air rushed into my lungs.|Flames blocked our escape route.;The ceiling threatened to collapse.;Thick smoke stung my eyes.|Bursting out into fresh air means you have escaped.
+`);
+/* --- Oral Arena banks --- */
+const OTYP=PB(`
+"Which activity would you choose? Why?" What type of oral question is this?|Choice, preference or opinion|Solutions and suggestions;Picture analysis;Reading aloud|Choose one, then explain with PEEL.
+"How can we keep our classroom clean?" What type of oral question is this?|Solutions and suggestions|Choice, preference or opinion;Picture analysis;Reading aloud|Give ideas for you, those around you, the country (and the world).
+"What do you think the people in the photo are feeling?" What type of oral question is this?|Picture analysis|Solutions and suggestions;Choice, preference or opinion;Reading aloud|Describe faces, actions and details you see.
+"Do you think it is important to recycle?" What type of oral question is this?|Choice, preference or opinion|Picture analysis;Solutions and suggestions;Reading aloud|Give your opinion, explain, add an example, then link back.
+"What are some ways children can be healthy?" What type of oral question is this?|Solutions and suggestions|Picture analysis;Choice, preference or opinion;Reading aloud|"What are some ways…" asks for suggestions.
+"Is this a good place to play?" (with a photo) What type of oral question is this?|Picture analysis|Solutions and suggestions;Reading aloud;Choice, preference or opinion|Use evidence from the photo to answer.
+For a <b>choice or opinion</b> question, which method should you use?|PEEL: Point, Explain, Example, Link|You, Others, Country, World;Setting, Problem, Climax, Conclusion;Sound, Thought, Action, Reveal|PEEL works for choice, preference and opinion questions.
+For a <b>solutions</b> question, which method should you use?|You, those around you, the country, the world|PEEL;STAR;TTFL|Start with what you can do, then widen out.
+For a <b>picture analysis</b> question, what should you do?|Describe small details such as faces and actions, using precise words|Only say "good" or "bad";Talk about something unrelated;Answer in one word|Look closely at eyebrows, mouths and actions, and use strong vocabulary.
+In PEEL, how many reasons should you give in the Explain step?|2 to 3|none;exactly 10;only 1 word|Give 2 to 3 detailed reasons.
+Which reason is the <b>best</b> (most specific) for "Do you like swimming?"|I like swimming because I can bring my pool noodles and have water gun fights with my friends.|I like swimming because it is fun.;I like swimming because I like it.;Swimming is good.|Specific details make your answer stronger.
+In the PSLE picture questions, which kind of answer is allowed?|Positive, negative or neutral, as long as you explain it with evidence|Only positive answers;Only negative answers;Only "I don't know"|You may answer any way, as long as you back it up with evidence from the photo.
+`);
+const OPEL=PB(`
+"I would choose to join the students in cleaning the classroom." Which PEEL step is this?|Point|Explain;Example;Link|It answers the question directly: Point.
+"I can concentrate better when my surroundings are neat." Which PEEL step is this?|Explain|Point;Example;Link|It gives a reason: Explain.
+"I remember once my teacher asked us to clean the classroom before the holidays." Which PEEL step is this?|Example|Point;Explain;Link|"I remember once…" starts a story: Example.
+"That is why I would be happy to join them." Which PEEL step is this?|Link|Point;Explain;Example|"That is why…" finishes your answer: Link.
+"Once, I went to a carnival and spotted a huge blue shark soft toy at a game stall." Which PEEL step is this?|Example|Point;Link;Explain|A real experience is the Example or story.
+"Yes, I would want to go to the carnival with my family." Which PEEL step is this?|Point|Example;Link;Explain|It answers the question: Point.
+"In conclusion, I think everyone's effort counts." Which PEEL step is this?|Link|Point;Explain;Example|"In conclusion…" ends the answer: Link.
+"For me, I can throw my rubbish into the dustbin." Which level of ideas is this?|You (by yourself)|Those around you;The country;The world|"For me, I can…" is what you can do by yourself.
+"As a class, we can have a cleaning duty roster." Which level of ideas is this?|Those around you|You (by yourself);The country;The world|"As a class / family / neighbourhood…" is those around you.
+"As a nation, we can hold campaigns to keep Singapore clean." Which level of ideas is this?|The country|You (by yourself);Those around you;The world|"As a country / nation…" is the country level.
+"Globally, countries can work together to reduce plastic waste." Which level of ideas is this?|The world|The country;Those around you;You (by yourself)|"Globally…" is the world level (optional).
+Which order is best for a solutions answer?|You, then those around you, then the country|The country, then you, then the world;The world only;Those around you only|Start small with yourself, then widen out.
+Which phrase is the best way to start the <b>Example</b> step?|There was once I…|That's why…;In conclusion…;I would choose…|"There was once I…" or "I remember once…" begins a story.
+Which phrase is the best way to start the <b>Link</b> step?|That's why…|I remember once…;Because…;For example, my friend…|"That's why…" or "In conclusion…" links back to your point.
+"Is it the students' or the cleaners' responsibility to keep the school clean?" Which <b>Point</b> is strongest?|I think it is everyone's responsibility, but students should do their part.|I don't know.;Cleaners, because it is their job, that's all.;Maybe.|A clear, balanced point that you can explain is strongest.
+Which tip from the oral notes is correct?|Be honest and speak from your heart.|Memorise one answer and say it for every question.;Speak as fast as possible.;Answer every question with one word.|The examiner wants to hear what you really think and feel.
+`);
+const OWRD=PB(`
+Instead of "happy", which word best describes a girl who has just won first prize?|elated|exhausted;anxious;gullible|Elated means extremely happy and excited.
+Instead of "sad", which word best describes a boy whose best friend moved away?|heartbroken|delighted;curious;energetic|Heartbroken: extremely sad.
+Instead of "tired", which word best describes runners at the end of a 10 km race?|exhausted|elated;cautious;amiable|Exhausted: extremely tired.
+Instead of "scared", which word best describes a girl staring at a snake?|terrified|delighted;bored;proud|Terrified: extremely scared.
+In the photo, a boy's eyebrows are raised and his mouth is wide open. He is probably…|astonished|bored;sleepy;calm|Raised eyebrows and an open mouth show surprise.
+In the photo, a girl is frowning and her arms are crossed. She is probably feeling…|annoyed|cheerful;relaxed;grateful|A frown and crossed arms show she is annoyed.
+In the photo, a man is smiling and nodding as he helps an old lady with her bags. He looks…|kind-hearted|menacing;suspicious;exasperated|Helping others with a smile shows he is kind-hearted.
+A neighbour always greets you in the lift and holds the door for others. She is…|courteous|careless;gullible;unkempt|Courteous means polite and well-mannered.
+Someone who thinks about other people's feelings before acting is…|considerate|selfish;reckless;menacing|Considerate people think of others.
+A volunteer who gives up her weekends to help at a food bank is…|generous|stingy;lazy;careless|Generous people give their time or things freely.
+A pupil walks carefully, looking left and right before crossing. He is…|cautious|reckless;careless;gullible|Cautious means careful to avoid danger.
+A boy who keeps trying even when the puzzle is very difficult shows…|perseverance|laziness;carelessness;greed|Perseverance means not giving up.
+A good teammate who shakes hands with the other team after losing shows…|sportsmanship|selfishness;rudeness;laziness|Sportsmanship: being fair and polite whether you win or lose.
+Looking at old childhood photographs can make grandparents feel…|nostalgic|furious;terrified;exhausted|Nostalgic: warmly remembering the past.
+A family that is very close and spends a lot of time together is…|close-knit|far-flung;careless;unkempt|Close-knit means very close.
+An exhibit that lets you press buttons and try things yourself is…|interactive|inedible;invisible;invincible|Interactive exhibits respond when you touch or try them.
+The Science Centre trip was fun and you learnt a lot. It was…|educational|boring;menacing;temporary|Educational means you learn from it.
+After hours of trying, finally finishing a 1000-piece jigsaw puzzle feels…|satisfying|terrifying;frustrating;exhausting|Satisfying: pleasing because you achieved something.
+Which sentence describes a face in a picture most vividly?|Her eyes are sparkling and she is grinning from ear to ear.|She looks good.;She is happy.;She is nice.|Precise details (sparkling eyes, grinning) beat plain words like "good" and "happy".
+Which word is <b>more precise</b> than "nice" for a delicious-smelling bakery?|heavenly|okay;fine;good|"Heavenly" paints a much clearer picture than "nice".
+`);
+const OTOP=PB(`
+At a food donation drive, the families who receive the food are the…|beneficiaries|volunteers;competitors;pedestrians|Beneficiaries are the people who receive help.
+Giving your time to help at a charity without being paid is called…|volunteering|competing;rehearsing;littering|Volunteers help without pay.
+An event that raises money for a good cause is a…|fundraiser|tournament;reunion;exhibit|A fundraiser collects money for charity.
+People who are poor or need help are sometimes called…|less fortunate|close-knit;energetic;competitive|"Less fortunate" is a kind way to say people in need.
+Someone walking on the road is a…|pedestrian|passenger;driver;cyclist|A pedestrian travels on foot.
+At a zebra crossing, cars must ___ to pedestrians.|give way|race;honk;speed up|Cars must give way (stop) for pedestrians.
+In an emergency, the most important thing to do first is to…|remain calm and seek help from a responsible adult|run away and hide;post it online;ignore it|Stay calm and get help.
+Wearing a helmet and knee guards when cycling is wearing…|protective gear|costume;uniform;jewellery|Protective gear keeps you safe.
+Looking at a screen for too long can cause…|eye strain|stamina;hygiene;endurance|Eye strain is when your eyes feel tired and sore.
+To protect your eyes, you should…|take regular breaks and spend time outdoors|watch screens in the dark;sit very close to the screen;never blink|Eye breaks and outdoor time help your eyesight.
+Brushing your teeth twice a day is part of good…|oral hygiene|eye strain;sportsmanship;public transport|Oral hygiene means keeping your mouth and teeth clean.
+A small hole in a tooth caused by decay is a…|cavity|plaque;gum;filling|A cavity is a hole in the tooth.
+Washing your hands before eating helps to stop germs from…|spreading|growing taller;sleeping;singing|Good hygiene prevents germs spreading.
+The ability to keep running for a long time is called…|stamina|hygiene;origami;compassion|Stamina (or endurance) lets you keep going.
+Beating your own fastest time is getting a…|personal best|reunion;souvenir;fundraiser|A personal best is your own best result.
+Running a race in turns, passing a baton, is a…|relay|reunion;rehearsal;recital|In a relay, team members take turns.
+Taking care of a pet every day for years needs…|commitment|extravagance;mischief;gullibility|Commitment means promising to keep doing something.
+When working in pairs, if you each give up a little to agree, you…|compromise|compete;complain;abandon|To compromise is to meet halfway.
+Making new friends by finding things you both enjoy is finding…|common interests|personal bests;protective gear;beneficiaries|Common interests are things you both like.
+Racial Harmony Day helps us learn about different…|cultures and traditions|tournaments;receipts;ceilings|We learn about each other's cultures and customs.
+A Chinese New Year dinner with relatives is a…|reunion|tournament;fundraiser;relay|A reunion brings family together again.
+Folding paper into shapes like cranes is called…|origami|archery;ukulele;hip-hop|Origami is Japanese paper folding.
+A person who is just starting to learn a skill is a…|beginner|veteran;champion;professor|A beginner is new at something.
+Reduce, reuse and ___ are three ways to help the environment.|recycle|repeat;rewind;relax|Reduce, reuse, recycle.
+Leaving rubbish in a public place is called…|littering|recycling;volunteering;organising|Littering spoils public places and can be fined.
+`);
+const OPRO=PB(`
+How do we say <b>Wednesday</b>?|WENZ-day|WED-ness-day;WEDS-day;wed-NEZ-day|The first "d" is silent: WENZ-day.
+How do we say <b>receipt</b>?|ree-SEET|re-SEEPT;RES-ipt;ree-SEP-it|The "p" is silent: ree-SEET.
+How do we say <b>salmon</b>?|SAM-un|SAL-mon;sal-MON;SAL-moon|The "l" is silent: SAM-un.
+How do we say <b>debt</b>?|DET|DEBT (with a b sound);DEE-bit;DEB-ut|The "b" is silent: DET.
+How do we say <b>often</b>?|OFF-en|OFF-ten;of-TEN;OH-ften|In Singapore we use the UK way: OFF-en, with a silent "t".
+How do we say <b>soften</b>?|SOFF-en|SOFT-en;soft-TEN;SOH-ften|The "t" is silent: SOFF-en.
+How do we say <b>fasten</b>?|FAH-sen|FAST-en;fas-TEN;FAY-sten|The "t" is silent: FAH-sen.
+How do we say <b>aisle</b>?|I'll (like "I will")|EYES-leh;AY-sle;AISS-le|The "s" is silent: aisle sounds like "I'll".
+How do we say <b>yacht</b>?|YOT|YAHT;YATCH;YAKT|Yacht sounds like "yot".
+How do we say <b>women</b>?|WIM-in|WOO-men;WO-men;WOH-man|Women sounds like "wim-in".
+How do we say <b>colleague</b>?|KOL-eeg|ker-LEEG;col-LEEG-ee;KOL-ee-ag|Stress the first part: KOL-eeg.
+How do we say <b>flour</b>?|like "flower"|FLAH;FLOOR;FLOW-er (like slow)|Flour sounds the same as flower.
+How do we say <b>tuition</b>?|tew-ISH-un|TEW-shun;too-TAI-shun;TWIT-ion|Three beats: tew-ISH-un.
+How do we say <b>vomit</b>?|VOM-it|WOM-it;vo-MEET;VOH-mit|Start with a "v", not a "w".
+How do we say <b>photograph</b>?|FOH-toh-graf|foh-TOH-graf;foh-toh-GRAF;FOT-graf|Stress the first part: PHOTO-graph.
+How do we say <b>photography</b>?|fuh-TOG-ruh-fee|FOH-toh-graf-ee;foh-toh-GRAF-ee;FOT-graf-ee|The stress moves: pho-TOG-raphy.
+How do we say <b>lettuce</b>?|LET-iss|LET-ers;let-TOOSE;LET-uce (rhymes with juice)|Lettuce sounds like "let-iss".
+How do we say <b>subtle</b>?|SUT-ul|SUB-ter;SUB-tul;sub-TELL|The "b" is silent: SUT-ul.
+How do we say <b>schedule</b> in Singapore?|SHED-yool|SKED-jool;sky-DOOL;SHE-dool-ee|Singapore follows the UK way: SHED-yool.
+How do we say <b>comfortable</b>?|KUMF-tuh-bul|com-FOR-table;com-for-TAY-bul;KOM-fort-able|In the UK way it is short: KUMF-tuh-bul.
+How do we say <b>February</b>?|FEB-roo-ree|FEB-yoo-air-ee;feb-ROO-air-ee;FEB-ree|Singapore way: FEB-roo-ree.
+How do we say <b>debris</b>?|DEB-ree|day-BRIS;DEB-ris;dee-BRISE|The "s" is silent: DEB-ree.
+How do we say <b>buffet</b> (a meal)?|BOO-fay|BUFF-it;buff-ET;BUFF-ay|For food, buffet is BOO-fay.
+How do we say <b>croissant</b>?|KRWA-son|CROY-sant;cross-ANT;KRAY-sent|It is a French word: KRWA-son.
+How do we say <b>jewellery</b>?|JOOL-ree|JEW-el-rary;jool-ER-ree;JEW-ler-ee|Singapore way: JOOL-ree.
+How do we say <b>library</b>?|LIE-bruh-ree|LI-berry;lie-bur-RAR-ry;LIB-rar-ee|Keep the "r" sounds: LIE-bruh-ree.
+How do we say <b>medicine</b>?|MED-sin|MED-ee-seen;med-ISS-in;MED-ik-een|In the UK way: MED-sin.
+How do we say <b>mischievous</b>?|MIS-chiv-us|mis-CHEE-vee-us;MIS-chee-vee-us;mis-CHIEF-us|Only three beats: MIS-chiv-us.
+How do we say <b>vegetable</b>?|VEJ-tuh-bul|VEH-gee-table;veg-ee-TAY-bul;VEG-ee-tab-el|Usually three beats: VEJ-tuh-bul.
+How do we say <b>film</b>?|FILM (one beat)|FLEEM;FILL-um;FEELM|Film has one beat, with a short "i".
+How do we say <b>sword</b>?|SORD|SWORD (with a w);SWOD;SWAHD|The "w" is silent: SORD.
+How do we say <b>suite</b> (a set of hotel rooms)?|SWEET|SOOT;SUIT;SOO-eet|Suite sounds like "sweet".
+How do we say <b>Japanese</b>?|jap-uh-NEEZ|ja-PAN-ease;JAP-an-eez;jap-AN-ees|The stress is on the last part: jap-uh-NEEZ.
+How do we say <b>genre</b>?|ZHON-ruh|JEN-ree;GEN-er;JAHN-ree-ah|Genre is French: ZHON-ruh.
+How do we say <b>algae</b> (UK)?|AL-ghee|AL-geh;al-JAY;AL-gay|UK: AL-ghee, rhymes with key.
+`);
+/* --- Learn pages --- */
+const DET=(t,body)=>`<details class="dfold"><summary>${t}</summary>${body.includes(' · ')?'<ul>'+body.split(' · ').map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>'+body+'</p>'}</details>`;
+const eStoryLearn=()=>`<div class="card"><h1>The story mountain</h1><p class="lead">Every good composition climbs a mountain: set the scene, bring in a problem, build to the most exciting moment, then end with what you learnt.</p>${tableHTML(['Part','What to write','Example'],[['Setting','Weather or place, the 4Ws (who, what, when, where) and a feeling','The cool wind caressed my cheeks as I cycled to the park to meet Pang Pang. Excitement bubbled in me.'],['Problem (STAR)','Sound, Thought, Action, Reveal: a slow reveal','Thud! What was that? Looking down, I saw a wallet. My eyes grew wide.'],['Climax (FARTS)','Feelings, Actions, Reactions, Thoughts, Speech','Fear gripped my heart. Frantically, I searched my bag.'],['Conclusion (TTFL)','Tie up loose ends, Topic, Feelings, Lesson learnt','It was indeed a careless act and I learnt to look out for my surroundings.']],null,true)}</div>
+<div class="card"><h1>The moral dilemma</h1><p class="lead">For a kind act, a brave act or an act you regret, show the struggle in five steps.</p>${tableHTML(['Step','Good ending','Bad ending'],[['1. Temptation','Temptation crept into my heart. This was my only chance!','(same)'],['2. Conscience','Deep down, I knew this was wrong. My parents would be disappointed.','(same)'],['3. Struggle','There was a battle between my conscience and my desires.','(same)'],['4. Turning point','Just then, my parents\' words rang in my mind.','Looking around, I saw that no one was looking. It was now or never!'],['5. Decision','Taking a deep breath, I decided to do the right thing.','Quietly, I took it.']],null,true)}</div>
+<div class="card"><h1>Phrase bank</h1><p class="lead">Tap a feeling to see phrases you can use instead of plain words.</p>
+${DET('Excitement','Excitement bubbled in me as I… · Filled with excitement, I… · I could barely contain my anticipation.')}
+${DET('Fear and panic','Fear gripped my heart. · A cold fear seized me. · Fear, raw and intense, pulsated through my being. · Panic seized my heart. · My heart pounded wildly in my chest. · Hundreds of thoughts raced through my mind.')}
+${DET('Realisation and amazement','Realisation hit me like a twenty-pound sledgehammer. · My eyes grew wide with amazement.')}
+${DET('Temptation and struggle','Temptation weaved its way into my heart. · Temptation slithered into my heart like a serpent. · There was a fierce battle between my conscience and my desires.')}
+${DET('Pain and injury','A sharp pain shot through me like electricity. · "Ahh!" I screamed in agony. · Blood trickled down from a deep, raw cut on my knee.')}
+${DET('Regret, guilt and shame','Regret overwhelmed me. · Shame and regret filled my heart. · I hung my head in shame as I felt a deep sense of regret. · A wave of guilt came crashing down on me.')}
+${DET('Sadness and disappointment','The news hit me like a bucket of ice-cold water. · A wave of sadness crashed over me. · The look of disappointment in her eyes cut through me like a knife. · My aching heart felt as heavy as an anchor sinking into the deep, dark sea.')}
+${DET('Relief','I heaved a huge sigh of relief. · Relief washed over me like a wave.')}
+${DET('Running away','We ran pell-mell, helter-skelter, with our arms outstretched. · I could feel the muscles in my legs complaining and my chest burning.')}
+${DET('A fire and rescue','Thick, black smoke billowed into the sky. · The fire raged like a hungry beast. · Sirens wailed in the distance. · Thick smoke stung my eyes. · I gritted my teeth and pressed on. · We burst through the front door and fresh air rushed into my lungs.')}
+</div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+const eOralLearn=()=>`<div class="card"><h1>Three kinds of oral questions</h1>${tableHTML(['Type','Example','How to answer'],[['Choice, preference or opinion','Which would you choose? Do you think this is important?','PEEL: Point, Explain (2 to 3 reasons), Example or story, Link'],['Solutions and suggestions','How can we keep our classroom clean?','You → those around you → the country → the world'],['Picture analysis','What do you think the people are feeling?','Describe small details (faces, actions), use precise words, imagine a short story']],null,true)}</div>
+<div class="card"><h1>PEEL in action</h1>${tableHTML(['Step','Say','Example'],[['Point','I would choose… / I think…','Yes, I would want to join the students in cleaning the classroom.'],['Explain','Because…','A clean classroom is more comfortable. I can concentrate better.'],['Example','I remember once… / There was once I…','I remember once our teacher asked us to clean before the holidays.'],['Link','That\'s why… / In conclusion…','That is why I would be happy to join them.']],null,true)}<p class="say">Be specific. Not "swimming is fun", but "I can bring my pool noodles and have water gun fights with my friends."</p></div>
+<div class="card"><h1>Topic words</h1><p class="lead">Tap a theme for words that make your answers sound more mature.</p>
+${DET('Neighbours and community','neighbourhood, community, bond, interact, courteous, considerate, lend a hand, community spirit')}
+${DET('Safety and emergencies','emergency, remain calm, seek help, responsible adult, pedestrian, zebra crossing, cautious, protective gear')}
+${DET('Environment','recycle, reuse, reduce, conserve, environmentally friendly, littering, dispose of, do my part')}
+${DET('Helping others','donate, beneficiary, fundraiser, volunteer, less fortunate, compassion, make a difference, give back')}
+${DET('Sports','stamina, endurance, determination, personal best, persevere, teamwork, sportsmanship, relay')}
+${DET('Health','eye strain, screen time, take regular breaks, oral hygiene, cavity, plaque, germs, sanitise')}
+${DET('Hobbies','origami, creative, imagination, concentrate, patience, satisfying, beginner, give it a try')}
+${DET('Friendship and family','common interests, approachable, compromise, culture, tradition, reunion, close-knit, nostalgic, reminisce')}
+</div>
+<div class="card"><h1>Say it right</h1><p class="lead">Singapore uses the UK way of saying words. Watch out for silent letters: <b>Wed</b>nesday (WENZ-day), recei<b>p</b>t, sa<b>l</b>mon, de<b>b</b>t, of<b>t</b>en, ai<b>s</b>le, s<b>w</b>ord. You can check any word on the Cambridge Dictionary website (choose the UK voice).</p></div>
+<div class="center"><button class="go" data-sub="play">I'm ready, let's play</button></div>`;
+/* hear-it button for pronunciation answers (if the device has a voice) */
+const CANSAY=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
+const SAYBTN=w=>CANSAY?` <button class="ghost saybtn" data-say="${esc(w)}">Hear it</button>`:'';
+function proQ(){const it=pick(OPRO),i=OPRO.indexOf(it),[q,a,w,e]=it,word=q.replace(/.*<b>(.*?)<\/b>.*/,'$1');
+ return mcq({key:'opro'+i,ask:q,answer:a,wrong:w,explain:e+SAYBTN(word),hint:'Look for silent letters, and remember Singapore uses the UK way.',review:q.replace(/<[^>]+>/g,''),optClass:'txt'})}
+const NXLV={
+ tvoc:L5('tvoc','Tested vocabulary','Harder words and their meanings',[()=>bankMCQ(TVOC,'wtv',ENH.v)]),
+ spell2:L5('spell2','Spelling challenge','219 tricky words in sentences',[spellQ]),
+ pairs:L5('pairs','Tricky pairs','accept or except? conscious or conscience?',[()=>bankMCQ(TPAIR,'wpr',ENH.v)]),
+ estory:[L5('vivid','Show, don\'t tell','Pick the phrase that shows the feeling',[()=>bankMCQ(SVIV,'sviv','Match the feeling word in bold to the phrase.',{optClass:'txt'})]),L5('fin','Finish the phrase','Good phrases from your notes',[()=>bankMCQ(SFIN,'sfin','Picture the scene. Which word makes the strongest image?')]),L5('parts','Story parts','Setting, problem, climax or conclusion?',[partQ]),L5('plan','Planning tools','STAR, FARTS, TTFL and the moral dilemma',[()=>bankMCQ(SPLN,'spln','STAR = Sound, Thought, Action, Reveal. FARTS = Feelings, Actions, Reactions, Thoughts, Speech. TTFL = Tie up loose ends, Topic, Feelings, Lesson learnt.',{optClass:'txt'})]),L5('snd','Sounds and senses','Kaboom! Thud! Which sense?',[()=>bankMCQ(SSND,'ssnd','Say the sound word out loud. Does it match what is happening?')]),MIX('Story mix')],
+ eoral:[L5('otyp','Question types','Choice, solutions or picture?',[()=>bankMCQ(OTYP,'otyp','Choice questions ask "which" or "do you think". Solutions ask "how can we". Picture questions ask about the photo.',{optClass:'txt'})]),L5('opel','PEEL and big ideas','Point, Explain, Example, Link',[()=>bankMCQ(OPEL,'opel','PEEL = Point, Explain, Example, Link. Solutions go from you, to those around you, to the country.',{optClass:'txt'})]),L5('owrd','Say it better','Precise words instead of happy or sad',[()=>bankMCQ(OWRD,'owrd','Think about exactly what the person is feeling or doing.')]),L5('otop','Topic words','Words for common oral themes',[()=>bankMCQ(OTOP,'otop','Think about which theme the sentence is about.')]),L5('opro','Say it right','Silent letters and tricky words',[proQ]),MIX('Oral mix')]};
+const xPics={
+ estory:SP(`<path d="M20,118 L110,40 L150,72 L200,26 L285,118 Z" fill="#c9b07a" stroke="#14263a" stroke-width="3"/><path d="M200,26 l0,-18 l22,8 l-22,8" fill="#e8445a" stroke="#14263a" stroke-width="2"/>${[['Setting',40,108],['Problem',96,70],['Climax',178,50],['End',246,108]].map(([t,x,y])=>`<text x="${x}" y="${y}" font-family="Fredoka,sans-serif" font-weight="700" font-size="13" fill="#14263a">${t}</text>`).join('')}`),
+ eoral:SP(`<rect x="70" y="30" width="44" height="70" rx="22" fill="#2f62e8" stroke="#14263a" stroke-width="3"/><path d="M58,72 q34,40 68,0" fill="none" stroke="#14263a" stroke-width="4"/><path d="M92,108 v14 M76,124 h32" stroke="#14263a" stroke-width="4"/><path d="M140,40 h120 a12,12 0 0 1 12,12 v34 a12,12 0 0 1 -12,12 h-90 l-18,16 v-16 h-12 a12,12 0 0 1 -12,-12 v-34 a12,12 0 0 1 12,-12z" fill="#fff" stroke="#14263a" stroke-width="3"/><text x="200" y="76" font-family="Fredoka,sans-serif" font-weight="700" font-size="20" fill="#14263a" text-anchor="middle">PEEL</text>`)};
+
 const ELV={
  egram:[L5('tense','Tenses','Past, present, future and continuous',[()=>bankMCQ(EB.tense,'et',ENH.g)]),L5('sva','Subject–verb agreement','is/are, has/have, each, neither…nor',[()=>bankMCQ(EB.sva,'es',ENH.g)]),L5('pron','Pronouns','me/I, its/it’s, who/which/whose',[()=>bankMCQ(EB.pron,'ep',ENH.g)]),L5('prep','Prepositions and connectors','in/on/at, because/so/although',[()=>bankMCQ(EB.prep,'eo',ENH.g)]),MIX('Grammar mix')],
- evocab:[L5('vctx','Words in context','Pick the word that fits',[()=>bankMCQ(EB.vctx,'ev',ENH.v)]),L5('synant','Synonyms and antonyms','Same and opposite meanings',[()=>bankMCQ(EB.synant,'ey',ENH.v)]),L5('colphr','Collective nouns and phrases','A pride of lions, give up…',[()=>bankMCQ(EB.colphr,'ec',ENH.v)]),L5('spell','Spelling','Which word is spelt correctly?',[()=>bankMCQ(EB.spell,'ez',ENH.v)]),MIX('Word mix')],
+ evocab:[L5('vctx','Words in context','Pick the word that fits',[()=>bankMCQ(EB.vctx,'ev',ENH.v)]),L5('synant','Synonyms and antonyms','Same and opposite meanings',[()=>bankMCQ(EB.synant,'ey',ENH.v)]),L5('colphr','Collective nouns and phrases','A pride of lions, give up…',[()=>bankMCQ(EB.colphr,'ec',ENH.v)]),L5('spell','Spelling','Which word is spelt correctly?',[()=>bankMCQ(EB.spell,'ez',ENH.v)]),NXLV.tvoc,NXLV.spell2,NXLV.pairs,MIX('Word mix')],
+ estory:NXLV.estory,
+ eoral:NXLV.eoral,
  eedit:[L5('edspell','Spelling errors','Type the correct spelling',[()=>bankText(EDSPELL,'ed',ENH.e)]),L5('edgram','Grammar errors','Type the correct word',[()=>bankText(EDGRAM,'eg',ENH.e)]),L5('punct','Punctuation','Capitals, commas, apostrophes, speech marks',[()=>bankMCQ(EB.punct,'eu',ENH.e)]),MIX('Editing mix')],
  esynth:[L5('comb','Joining sentences','because, although, either…or',[()=>bankMCQ(EB.comb,'ej',ENH.s)]),L5('rel','who, which, whose, where','Relative pronouns',[()=>bankMCQ(EB.rel,'er',ENH.s)]),L5('trans','Transformation','too…to, so…that, reported speech',[()=>bankText(EB.trans,'ex',ENH.s)]),MIX('Synthesis mix')],
  eread:[L5('visual','Visual texts','Posters and notices',[posterQ]),L5('story','Story passages','Read and answer',[passageQ]),L5('ccloze','Comprehension cloze','Fill the gaps in a passage',[cclozeQ]),MIX('Reading mix')]};
@@ -3204,6 +3799,8 @@ const W={
   sheat:{name:'Heat',topics:'Temperature, heat flow, expansion and conductors',pic:heatPic,levels:SHTLV,learn:sHeatLearn,init:sInit.sheat,gen:sgen(SHTLV),is3d:true},
   egram:{name:'Grammar Grove',topics:'Tenses, subject–verb agreement, pronouns, prepositions and connectors',pic:engPics.egram,levels:ELV.egram,learn:eGramLearn,init:()=>drawTense(),gen:sgen(ELV.egram)},
   evocab:{name:'Word Workshop',topics:'Words in context, synonyms and antonyms, collective nouns, phrasal verbs, spelling',pic:engPics.evocab,levels:ELV.evocab,learn:eVocabLearn,init:()=>{},gen:sgen(ELV.evocab)},
+  estory:{name:'Story Studio',topics:'Vivid phrases, story parts, STAR, FARTS and TTFL, the moral dilemma, sounds and senses',pic:xPics.estory,levels:ELV.estory,learn:eStoryLearn,init:()=>{},gen:sgen(ELV.estory)},
+  eoral:{name:'Oral Arena',topics:'Question types, PEEL, precise words, topic vocabulary, saying tricky words',pic:xPics.eoral,levels:ELV.eoral,learn:eOralLearn,init:()=>{},gen:sgen(ELV.eoral)},
   eedit:{name:'Editing Station',topics:'Spot and correct spelling, grammar and punctuation errors',pic:engPics.eedit,levels:ELV.eedit,learn:eEditLearn,init:()=>{},gen:sgen(ELV.eedit)},
   esynth:{name:'Sentence Lab',topics:'Synthesis and transformation: joining and rewriting sentences',pic:engPics.esynth,levels:ELV.esynth,learn:eSynthLearn,init:()=>{},gen:sgen(ELV.esynth)},
   eread:{name:'Reading Room',topics:'Visual texts, story passages and comprehension cloze',pic:engPics.eread,levels:ELV.eread,learn:eReadLearn,init:()=>{},gen:sgen(ELV.eread)},
@@ -3222,13 +3819,13 @@ const chiPic=`<svg viewBox="0 0 300 130" aria-hidden="true"><rect width="300" he
 const SUBJ={
   math:{name:'Mathematics',lead:'Seven worlds covering the Primary 4 maths syllabus. Learn each topic, then take on the challenges.',note:'Topics follow the MOE 2021 Primary Mathematics syllabus for Primary 4.',worlds:['round','fm','ops','frac','dec','shape','data'],pic:mathPic},
   sci:{name:'Science',lead:'Five worlds with 3D models to explore, covering the Primary 4 science syllabus.',note:'Topics follow the MOE 2023 Primary Science syllabus for Primary 4.',worlds:['splant','sbody','smatter','slight','sheat'],pic:sciPic},
-  eng:{name:'English',lead:'Six skill worlds for Primary 4 English, including a step-by-step Grammar Cloze world, plus an Exam Hall with harder questions in the style of school papers.',note:'Skills follow the MOE 2020 English Language syllabus and the Primary 4 paper formats.',worlds:['egram','ecloze','evocab','eedit','esynth','eread','eexam'],pic:engPic},
+  eng:{name:'English',lead:'Eight skill worlds for Primary 4 English, including Grammar Cloze, Story Studio for composition and Oral Arena for the oral exam, plus an Exam Hall with harder questions in the style of school papers.',note:'Skills follow the MOE 2020 English Language syllabus and the Primary 4 paper formats.',worlds:['egram','ecloze','evocab','eedit','esynth','eread','estory','eoral','eexam'],pic:engPic},
   chi:{name:'Higher Chinese',sub:'高级华文',lead:'五个练习世界，加上更难的考试大厅。Five skill worlds plus an exam-level hall.',note:'内容参照小学华文课程《欢乐伙伴》四年级。Topics follow the MOE Primary Chinese (欢乐伙伴) Primary 4 curriculum.',worlds:['czi','cci','ccy','cju','cyd','cexam'],pic:chiPic}};
 const SORDER=['math','sci','eng','chi'];let curSubj='math';
 /* pictures are separate files in assets/ */
 const IMG=(p,alt,w=600,h=260,ext='svg')=>`<img src="assets/${p}.${ext}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
 const PAINTED=new Set(Object.keys(W));/* world ids that have painted assets/worlds/<id>.webp */
-const TINT={round:'#4fa85a',fm:'#46ad4b',ops:'#5aa64f',frac:'#ff8a1f',dec:'#2f9be0',shape:'#ee9a78',data:'#46ad4b',splant:'#4fa85a',sbody:'#d19a52',smatter:'#2fa88a',slight:'#6a6fe0',sheat:'#ff8a1f',egram:'#4fa85a',ecloze:'#d19a52',evocab:'#46ad4b',eedit:'#d19a52',esynth:'#2fa88a',eread:'#d19a52',eexam:'#4fa85a',czi:'#46ad4b',cci:'#e85c9c',ccy:'#d4302b',cju:'#d19a52',cyd:'#e85c9c',cexam:'#d4302b'};
+const TINT={round:'#4fa85a',fm:'#46ad4b',ops:'#5aa64f',frac:'#ff8a1f',dec:'#2f9be0',shape:'#ee9a78',data:'#46ad4b',splant:'#4fa85a',sbody:'#d19a52',smatter:'#2fa88a',slight:'#6a6fe0',sheat:'#ff8a1f',egram:'#4fa85a',ecloze:'#d19a52',evocab:'#46ad4b',eedit:'#d19a52',esynth:'#2fa88a',eread:'#d19a52',eexam:'#4fa85a',czi:'#46ad4b',cci:'#e85c9c',ccy:'#d4302b',cju:'#d19a52',cyd:'#e85c9c',cexam:'#d4302b',estory:'#d19a52',eoral:'#2f62e8'};
 Object.keys(W).forEach(id=>{W[id].pic=PAINTED.has(id)?IMG('worlds/'+id,'',800,800,'webp'):IMG('worlds/'+id,'');W[id].tint=TINT[id]});SORDER.forEach(k=>{SUBJ[k].pic=IMG('subjects/'+k,'',1000,553,'webp')});
 let curW='round';
 const avatar=(p,sz=34)=>p.eq&&p.eq.av&&p.eq.av!=='letter'?`<span class="av pic" style="width:${sz}px;height:${sz}px">${avSVG(p.eq.av,PCOL[p.col%PCOL.length],sz)}</span>`:`<span class="av" style="width:${sz}px;height:${sz}px;background:${PCOL[p.col%PCOL.length]};font-size:${Math.round(sz*.48)}px">${esc((p.name||'?').trim()[0]||'?').toUpperCase()}</span>`;
@@ -3587,7 +4184,7 @@ function reset(el){
   if(el.dataset.c){S.pts=0;S.best={};S.st={};S.miss={};S.days={};S.pbest={};S.coins=0;S.inv=null;S.eq=null;S.pu=null;S.tro={};S.cnt={};ensureR(S);S.coins=0;save();head();subjects();el.textContent='Reset this player’s points';delete el.dataset.c}
   else{el.dataset.c='1';el.textContent='Tap again to reset all points and stars'}
 }
-document.addEventListener('click',e=>{
+document.addEventListener('click',e=>{const sb=e.target.closest&&e.target.closest('[data-say]');if(sb){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sb.dataset.say);u.lang='en-GB';u.rate=.85;speechSynthesis.speak(u)}catch(_){}return}
   const el=e.target.closest('button');if(!el)return;const d=el.dataset;
   if(d.go)return d.go==='subjects'?subjects():d.go==='profiles'?profiles():d.go==='progress'?progress():d.go==='shop'?shop():d.go==='trophies'?trophies():home();
   if(d.paper)return startPaper(d.paper);
